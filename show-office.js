@@ -1108,7 +1108,7 @@
         classRow: row,
         entries,
         withEntries: Boolean(withEntries),
-        logoUrl: new URL('icons/logo-transparent.png', window.location.href).href
+        logoUrl: new URL('icons/logo-gold.png', window.location.href).href
       });
       printWindow.document.open();
       printWindow.document.write(documentHtml);
