@@ -1669,7 +1669,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.44.0 cache key',()=>{
+test('all app assets use the v4.45.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1681,10 +1681,10 @@ test('all app assets use the v4.44.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261129-4440/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261129-4440/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261129-4440/);
-  assert.equal(read('VERSION.txt').trim(),'4.44.0');
+  assert.ok((html.match(/20261129-4450/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261129-4450/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261129-4450/);
+  assert.equal(read('VERSION.txt').trim(),'4.45.0');
 });
 
 test('Dashboard lives under Finance as its first sub-tab',()=>{
@@ -2248,10 +2248,54 @@ test('Show Office course plan prints one sheet with the fence list and timing',(
   assert.doesNotMatch(joker,/Jump-Off · الجولة الفاصلة/);
 });
 
+test('Show Office course designer plan prints the drawn course and fence details',()=>{
+  const forms=showOfficeScoringForms();
+  const competition={competition_name:'Test Show',competition_date:'2026-12-11'};
+  const classRow={class_number:'2',class_name:'Jump off',allowed_time_seconds:45,time_limit_seconds:90,jump_off:true,fence_count:2,scoring_format:'table_a',
+    course_plan:{arena:{width:500,length:40},speed:350,length:280,fences:[
+      {no:'1',type:'oxer',height:90,spread:100,distance:21.5,x:999,y:5,angle:-90},
+      {no:'2<b>',type:'bogus',x:10,y:10}],jump_off:{fences:'1, 2',length:175}}};
+  const plan=forms.normalizeCoursePlan(classRow.course_plan);
+  assert.equal(plan.arena.width,200,'arena width is clamped');
+  assert.equal(plan.fences[0].x,200,'fences stay inside the arena');
+  assert.equal(plan.fences[0].angle,270);
+  assert.equal(plan.fences[1].type,'vertical');
+  assert.equal(forms.allowedTimeFor(280,350),48);
+  assert.equal(forms.normalizeCoursePlan([1]),null);
+  const saved=forms.buildDocument({competition,classRow,kind:'course',useSavedCourse:true});
+  assert.match(saved,/<div class="grid drawn"><svg/);
+  assert.match(saved,/Oxer · أوكسر/);
+  assert.match(saved,/90 cm/);
+  assert.match(saved,/21.5 m/);
+  assert.match(saved,/<i>1, 2<\/i>/);
+  assert.match(saved,/= 48 s/);
+  assert.doesNotMatch(saved,/2<b>/,'fence numbers are escaped');
+  const blank=forms.buildDocument({competition,classRow,kind:'course'});
+  assert.doesNotMatch(blank,/<svg xmlns/);
+  assert.doesNotMatch(blank,/Entry · المدخل/,'no fixed entry gate on the sheet');
+  const fresh=forms.defaultCoursePlan({fence_count:8,scoring_format:'accumulator_joker'});
+  assert.equal(fresh.fences.length,9);
+  assert.equal(fresh.fences[8].type,'joker');
+  assert.ok(forms.measuredLength(fresh)>0);
+});
+
+test('Show Office class service saves only the course plan',async()=>{
+  const calls=[];
+  const service=showOfficeClassService({sbPatch:async(table,id,data)=>{calls.push({table,id,data});return [{id,course_plan:data.course_plan}];}});
+  const saved=await service.saveCoursePlan(7,{arena:{width:60,length:40}});
+  assert.deepEqual(Object.keys(calls[0].data),['course_plan']);
+  assert.equal(calls[0].table,'show_office_classes');
+  assert.equal(saved.course_plan.arena.width,60);
+  await assert.rejects(service.saveCoursePlan(7,[1]),/must be an object/);
+});
+
 test('Classes list offers printable scoring forms for each class',()=>{
+  assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
+  assert.match(read('show-office.js'),/'course-saved'/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261129-4450/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261129-4440/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261129-4450/);
 });

@@ -186,6 +186,18 @@
     return normalize(rows[0]);
   }
 
+  // Saves only the class's course plan (designed in the course designer).
+  async function saveCoursePlan(id, plan, before = null) {
+    positiveInteger(id, 'Class');
+    if (plan != null && (typeof plan !== 'object' || Array.isArray(plan))) {
+      throw new Error('Course plan must be an object.');
+    }
+    if (plan != null && JSON.stringify(plan).length > 150000) throw new Error('Course plan is too large.');
+    const rows = await sbPatch(TABLE, id, {course_plan: plan == null ? null : plan}, {before});
+    if (!rows?.[0]) throw new Error('The class was not found or could not be updated.');
+    return normalize(rows[0]);
+  }
+
   async function remove(id, before = null) {
     if (!id) throw new Error('Class id is required.');
     await sbDel(TABLE, id, {before});
@@ -268,6 +280,7 @@
     listAll,
     create,
     update,
+    saveCoursePlan,
     remove,
     validateBackupPayload,
     backupRows,

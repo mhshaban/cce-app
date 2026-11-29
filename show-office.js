@@ -129,6 +129,9 @@
     if (/show_office_entries_class_pair_uidx|duplicate key.*pair/i.test(message)) {
       return 'This rider and horse are already entered in the selected class.';
     }
+    if (/show_office_entry_rounds_entry_id_fkey|show_office_entry_rounds/i.test(message)) {
+      return 'This entry already has a confirmed score. Reset its score in the Judge Panel before deleting the entry.';
+    }
     if (/show_office_entries.*foreign key|show_office_entries_class_id_fkey/i.test(message)) {
       return 'This class contains entries. Delete its entries before deleting the class.';
     }
@@ -305,6 +308,7 @@
     if (canViewEntries()) {
       actions.push(`<button class="action-btn so-class-link" onclick="openClassEntries('${attr(row.id)}')" title="Manage Entries">👥</button>`);
     }
+    actions.push(`<button class="action-btn so-class-course" onclick="openClassCourseDesigner('${attr(row.id)}')" title="Course designer">🗺️</button>`);
     actions.push(`<button class="action-btn so-class-print" onclick="openClassScoringForms('${attr(row.id)}')" title="Print scoring forms">🖨️</button>`);
     if (can('show_office.classes.update')) {
       actions.push(`<button class="action-btn" onclick="openClassEditor('${attr(row.id)}')" title="Edit">✏️</button>`);
@@ -1087,7 +1091,8 @@
       <div class="so-print-choices">
         ${withEntries}
         <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false)">📄 Blank<br><small>فاضية</small></button>
-        <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false, 'course')">🗺️ Course plan<br><small>ورقة رسم الكورس</small></button>
+        <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false, 'course-saved')" ${row.course_plan ? '' : 'disabled title="Design the course first with 🗺️"'}>🗺️ Course from app<br><small>الكورس من التطبيق</small></button>
+        <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false, 'course')">🗺️ Blank course plan<br><small>ورقة رسم كورس فاضية</small></button>
       </div>`);
   };
 
@@ -1109,7 +1114,8 @@
         classRow: row,
         entries,
         withEntries: Boolean(withEntries),
-        kind,
+        kind: kind === 'course-saved' ? 'course' : kind,
+        useSavedCourse: kind === 'course-saved',
         logoUrl: new URL('icons/logo-gold.png', window.location.href).href
       });
       printWindow.document.open();
@@ -1118,6 +1124,52 @@
       if (typeof window.closeModal === 'function') window.closeModal();
     } catch (error) {
       printWindow.close();
+      reportError('Show Office', error);
+    }
+  };
+
+  function printCoursePlan(row, plan) {
+    const forms = showOffice.scoringForms;
+    try {
+      const printWindow = forms.openPrintWindow('<!doctype html><title>Preparing course…</title>');
+      const documentHtml = forms.buildDocument({
+        competition: competitionById(row.competition_id) || {},
+        classRow: {...row, course_plan: plan},
+        kind: 'course',
+        useSavedCourse: true,
+        logoUrl: new URL('icons/logo-gold.png', window.location.href).href
+      });
+      printWindow.document.open();
+      printWindow.document.write(documentHtml);
+      printWindow.document.close();
+    } catch (error) {
+      reportError('Show Office', error);
+    }
+  }
+
+  window.openClassCourseDesigner = function openClassCourseDesigner(id) {
+    const row = classById(id);
+    const designer = showOffice.courseDesigner;
+    if (!row || !designer) return reportError('Show Office', new Error('Course designer is not available. Refresh and try again.'));
+    try {
+      designer.open({
+        classRow: row,
+        competition: competitionById(row.competition_id) || {},
+        canEdit: can('show_office.classes.update'),
+        onSave: async plan => {
+          try {
+            const saved = await classService().saveCoursePlan(row.id, plan, row);
+            const index = classRows.findIndex(item => String(item.id) === String(row.id));
+            if (index >= 0) classRows[index] = {...classRows[index], ...saved, course_plan: saved.course_plan ?? plan};
+            row.course_plan = saved.course_plan ?? plan;
+            render();
+          } catch (error) {
+            throw new Error(friendlyError(error));
+          }
+        },
+        onPrint: plan => printCoursePlan(row, plan)
+      });
+    } catch (error) {
       reportError('Show Office', error);
     }
   };
