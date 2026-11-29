@@ -1669,7 +1669,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.43.1 cache key',()=>{
+test('all app assets use the v4.44.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1681,10 +1681,10 @@ test('all app assets use the v4.43.1 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261129-4431/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261129-4431/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261129-4431/);
-  assert.equal(read('VERSION.txt').trim(),'4.43.1');
+  assert.ok((html.match(/20261129-4440/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261129-4440/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261129-4440/);
+  assert.equal(read('VERSION.txt').trim(),'4.44.0');
 });
 
 test('Dashboard lives under Finance as its first sub-tab',()=>{
@@ -2232,9 +2232,26 @@ test('Show Office scoring forms print 20 riders per sheet with entries or blank'
   assert.equal((manual.match(/class="f blank"/g)||[]).length,14);
 });
 
+test('Show Office course plan prints one sheet with the fence list and timing',()=>{
+  const forms=showOfficeScoringForms();
+  const competition={competition_name:'Test Show',competition_date:'2026-12-11'};
+  const classRow={class_number:'2',class_name:'Jump off',allowed_time_seconds:45,time_limit_seconds:90,jump_off:true,fence_count:12,scoring_format:'table_a'};
+  const plan=forms.buildDocument({competition,classRow,kind:'course'});
+  assert.equal((plan.match(/<section class="page">/g)||[]).length,1);
+  assert.match(plan,/Course Plan/);
+  assert.equal((plan.match(/<tr><td class="n">\d+<\/td>/g)||[]).length,12);
+  assert.match(plan,/<i>45 s<\/i>/);
+  assert.match(plan,/<i>90 s<\/i>/);
+  assert.match(plan,/Jump-Off · الجولة الفاصلة/);
+  const joker=forms.buildDocument({competition,classRow:{...classRow,jump_off:false,fence_count:8,scoring_format:'accumulator_joker'},kind:'course'});
+  assert.match(joker,/<td class="n jk">J<\/td>/);
+  assert.doesNotMatch(joker,/Jump-Off · الجولة الفاصلة/);
+});
+
 test('Classes list offers printable scoring forms for each class',()=>{
+  assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261129-4431/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261129-4440/);
 });

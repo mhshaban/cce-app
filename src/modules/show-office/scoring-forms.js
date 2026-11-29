@@ -109,6 +109,29 @@ td.sum{background:#f6f1e3}
 .lg .rtl{direction:rtl;text-align:right}
 .sig{display:flex;gap:5mm;font-size:2.8mm;font-weight:700}
 .sig div{width:46mm;border-top:.3mm solid var(--navy);padding-top:.5mm;text-align:center}
+.cp{display:flex;gap:4mm;margin-top:2.5mm;height:153mm}
+.arena{flex:1;display:flex;flex-direction:column;min-width:0}
+.arena-meta{display:flex;gap:4mm;font-size:2.8mm;font-weight:700;margin-bottom:1.2mm;white-space:nowrap}
+.arena-meta span{display:flex;gap:1mm;align-items:flex-end}
+.arena-meta i{display:inline-block;width:13mm;border-bottom:.3mm solid var(--line);height:3.6mm}
+.grid{flex:1;position:relative;border:.6mm solid var(--navy);border-radius:1.5mm;background-color:#fff;
+background-image:linear-gradient(rgba(30,43,74,.22) .25mm,transparent .25mm),linear-gradient(90deg,rgba(30,43,74,.22) .25mm,transparent .25mm),linear-gradient(rgba(30,43,74,.08) .2mm,transparent .2mm),linear-gradient(90deg,rgba(30,43,74,.08) .2mm,transparent .2mm);
+background-size:25mm 25mm,25mm 25mm,5mm 5mm,5mm 5mm;background-position:-.25mm -.25mm}
+.gate{position:absolute;bottom:-.6mm;left:12mm;width:22mm;height:2.4mm;background:var(--gold);border-radius:.6mm}
+.gate-l{position:absolute;bottom:3mm;left:12mm;font-size:2.4mm;font-weight:800;color:var(--gold-dark);background:#fff;padding:0 1mm}
+.cside{width:84mm;display:flex;flex-direction:column;gap:2.2mm}
+.cside table{margin-top:0}
+.cside th{height:7.5mm;font-size:2.5mm}
+.cside th small{font-size:2.2mm}
+.cside td{height:5.3mm;font-size:2.8mm}
+.box{border:.4mm solid var(--navy);border-radius:1.5mm;padding:1.4mm 2.5mm;font-size:2.75mm;font-weight:700;line-height:1.5}
+.box h3{font-size:3mm;font-weight:900;color:var(--gold-dark);margin-bottom:.4mm}
+.box .ln{display:flex;justify-content:space-between;gap:2mm;align-items:flex-end;white-space:nowrap}
+.box .ln i{flex:1;border-bottom:.3mm solid var(--line);height:3.4mm;font-style:normal;text-align:center;font-weight:800}
+.box small{display:block;font-size:2.35mm;color:#5a6680;font-weight:600;line-height:1.3}
+.sym{display:grid;grid-template-columns:1fr 1fr;gap:.6mm 2mm}
+.sym div{display:flex;align-items:center;gap:1.5mm;font-size:2.45mm;font-weight:700;white-space:nowrap}
+.sym svg{width:9mm;height:4.6mm;flex:none}
 `;
 
   function header(context, title, titleAr, sheetLabel) {
@@ -205,8 +228,54 @@ td.sum{background:#f6f1e3}
 <div class="sig"><div>Chief Judge<br>رئيس الحكام</div><div>Show Office<br>مكتب المسابقة</div></div></div></section>`;
   }
 
+
+  const SYMBOLS = [
+    ['Vertical · عمودي', '<line x1="6" y1="12" x2="34" y2="12" stroke="#1E2B4A" stroke-width="3"/>'],
+    ['Oxer · أوكسر', '<line x1="6" y1="7" x2="34" y2="7" stroke="#1E2B4A" stroke-width="3"/><line x1="6" y1="17" x2="34" y2="17" stroke="#1E2B4A" stroke-width="3"/>'],
+    ['Triple bar · ثلاثي', '<line x1="6" y1="4" x2="34" y2="4" stroke="#1E2B4A" stroke-width="2.5"/><line x1="6" y1="12" x2="34" y2="12" stroke="#1E2B4A" stroke-width="2.5"/><line x1="6" y1="20" x2="34" y2="20" stroke="#1E2B4A" stroke-width="2.5"/>'],
+    ['Water · ماء', '<path d="M4 12 q4 -6 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#2F7FC1" stroke-width="2.5"/>'],
+    ['Combination · مركب', '<line x1="4" y1="12" x2="12" y2="12" stroke="#1E2B4A" stroke-width="3"/><line x1="17" y1="12" x2="25" y2="12" stroke="#1E2B4A" stroke-width="3"/><line x1="30" y1="12" x2="38" y2="12" stroke="#1E2B4A" stroke-width="3"/><text x="8" y="23" font-size="7" text-anchor="middle" fill="#A8842F" font-weight="700">A</text><text x="21" y="23" font-size="7" text-anchor="middle" fill="#A8842F" font-weight="700">B</text><text x="34" y="23" font-size="7" text-anchor="middle" fill="#A8842F" font-weight="700">C</text>'],
+    ['Direction · الاتجاه', '<line x1="5" y1="12" x2="31" y2="12" stroke="#1E2B4A" stroke-width="2"/><path d="M29 6 L37 12 L29 18 Z" fill="#1E2B4A"/>'],
+    ['Start · البداية', '<line x1="20" y1="2" x2="20" y2="22" stroke="#1E2B4A" stroke-width="1.5" stroke-dasharray="2 2"/><text x="20" y="19" font-size="20" text-anchor="middle" fill="#1E7A46" font-weight="900" stroke="#fff" stroke-width="4" paint-order="stroke">S</text>'],
+    ['Finish · النهاية', '<line x1="20" y1="2" x2="20" y2="22" stroke="#1E2B4A" stroke-width="1.5" stroke-dasharray="2 2"/><text x="20" y="19" font-size="20" text-anchor="middle" fill="#B3202A" font-weight="900" stroke="#fff" stroke-width="4" paint-order="stroke">F</text>'],
+    ['Red flag right · الأحمر يمين', '<line x1="14" y1="3" x2="14" y2="22" stroke="#1E2B4A" stroke-width="1.5"/><path d="M14 3 L28 7 L14 11 Z" fill="#B3202A"/>'],
+    ['White flag left · الأبيض يسار', '<line x1="14" y1="3" x2="14" y2="22" stroke="#1E2B4A" stroke-width="1.5"/><path d="M14 3 L28 7 L14 11 Z" fill="#fff" stroke="#1E2B4A" stroke-width="1"/>']
+  ];
+
+  function coursePlanSheet(context) {
+    const {rules} = context;
+    const count = rules.fences || BLANK_FENCE_COLUMNS;
+    let rows = '';
+    for (let fence = 1; fence <= count; fence += 1) {
+      rows += `<tr><td class="n">${rules.fences ? fence : ''}</td><td></td><td></td><td></td><td></td></tr>`;
+    }
+    if (rules.accumulator) rows += '<tr><td class="n jk">J</td><td class="jk"></td><td class="jk"></td><td class="jk"></td><td class="jk"></td></tr>';
+    const allowed = rules.allowed ? `${esc(rules.allowed)} s` : '';
+    const limit = rules.limit ? `${esc(rules.limit)} s` : '';
+    const jumpOff = rules.jumpOff ? `<div class="box"><h3>Jump-Off · الجولة الفاصلة</h3>
+<div class="ln">Fences · الحواجز <i></i></div>
+<div class="ln">Length · الطول (m) <i></i> Allowed · المسموح (s) <i></i></div></div>` : '';
+    const symbols = SYMBOLS.map(([label, svg]) => `<div><svg viewBox="0 0 40 24">${svg}</svg>${label}</div>`).join('');
+    return `<section class="page">${header(context, 'Course Plan', 'مخطط الكورس', '')}
+<div class="cp"><div class="arena">
+<div class="arena-meta"><span>Arena · الساحة <i></i> × <i></i> m</span><span>1 square · المربع = <i></i> m</span><span>Speed · السرعة <i></i> m/min</span></div>
+<div class="grid"><span class="gate-l">Entry · المدخل</span><span class="gate"></span></div></div>
+<div class="cside">
+<table><tr><th style="width:9mm">No.<small>رقم</small></th><th>Type<small>النوع</small></th><th style="width:13mm">Height<small>الارتفاع</small></th><th style="width:13mm">Spread<small>العرض</small></th><th style="width:15mm">Distance<small>المسافة</small></th></tr>${rows}</table>
+<div class="box"><h3>Course · الكورس</h3>
+<div class="ln">Length · الطول (m) <i></i></div>
+<div class="ln">Speed · السرعة (m/min) <i></i></div>
+<div class="ln">Allowed time · الوقت المسموح <i>${allowed}</i> Limit · الحد <i>${limit}</i></div>
+<small>Allowed time = length ÷ speed × 60</small><small dir="rtl" style="text-align:right">الوقت المسموح = الطول ÷ السرعة × 60</small></div>
+${jumpOff}
+<div class="box"><div class="sym">${symbols}</div></div>
+<div class="sig" style="margin-top:auto"><div>Course Designer<br>مصمم الكورس</div></div>
+</div></div></section>`;
+  }
+
   // Returns the full printable HTML document for one class.
-  // options: {competition, classRow, entries, withEntries, logoUrl}
+  // options: {competition, classRow, entries, withEntries, logoUrl, kind}
+  // kind 'course' prints only the course plan; otherwise the scoring forms.
   function buildDocument(options = {}) {
     const rules = classRules(options.classRow);
     const competition = options.competition && typeof options.competition === 'object' ? options.competition : {};
@@ -215,11 +284,15 @@ td.sum{background:#f6f1e3}
     const groups = chunks(entries);
     const label = index => (groups.length > 1 ? `${index + 1} / ${groups.length}` : '');
     const pages = [];
-    groups.forEach((group, index) => pages.push(scoreSheet(context, group, 'first_round', label(index))));
-    if (rules.jumpOff) groups.forEach((group, index) => pages.push(scoreSheet(context, [], 'jump_off', label(index))));
-    groups.forEach((group, index) => pages.push(resultsSheet(context, label(index))));
+    const course = options.kind === 'course';
+    if (course) pages.push(coursePlanSheet(context));
+    else groups.forEach((group, index) => pages.push(scoreSheet(context, group, 'first_round', label(index))));
+    if (!course && rules.jumpOff) groups.forEach((group, index) => pages.push(scoreSheet(context, [], 'jump_off', label(index))));
+    if (!course) groups.forEach((group, index) => pages.push(resultsSheet(context, label(index))));
     const kind = options.withEntries ? 'with entries' : 'blank';
-    const title = `Class ${rules.number} ${rules.name} — scoring forms (${kind})`;
+    const title = course
+      ? `Class ${rules.number} ${rules.name} — course plan`
+      : `Class ${rules.number} ${rules.name} — scoring forms (${kind})`;
     return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=block" rel="stylesheet">
