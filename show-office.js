@@ -1083,14 +1083,15 @@
       ? `<button class="btn btn-amber" onclick="printClassScoringForms('${attr(row.id)}', true)">👥 With entries<br><small>مع أسماء المتسابقين</small></button>`
       : '';
     window.openModal('Print Scoring Forms', `
-      <div class="so-modal-intro"><span>🖨️</span><div><strong>Class ${html(row.class_number)} · ${html(row.class_name)}</strong><small>Paper forms for manual scoring alongside the Judge Panel: scoring sheet${row.jump_off ? ', jump-off sheet' : ''} and results sheet, ${html(showOffice.scoringForms?.ROWS_PER_SHEET || 20)} riders per sheet, A4 landscape.</small></div></div>
+      <div class="so-modal-intro"><span>🖨️</span><div><strong>Class ${html(row.class_number)} · ${html(row.class_name)}</strong><small>Paper forms for manual scoring alongside the Judge Panel: scoring sheet${row.jump_off ? ', jump-off sheet' : ''} and results sheet, ${html(showOffice.scoringForms?.ROWS_PER_SHEET || 20)} riders per sheet, A4 landscape. Course plan: arena grid, fence list and allowed-time calculation for the course designer.</small></div></div>
       <div class="so-print-choices">
         ${withEntries}
         <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false)">📄 Blank<br><small>فاضية</small></button>
+        <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false, 'course')">🗺️ Course plan<br><small>ورقة رسم الكورس</small></button>
       </div>`);
   };
 
-  window.printClassScoringForms = async function printClassScoringForms(id, withEntries) {
+  window.printClassScoringForms = async function printClassScoringForms(id, withEntries, kind = 'scoring') {
     const row = classById(id);
     const forms = showOffice.scoringForms;
     if (!row || !forms) return reportError('Show Office', new Error('Scoring forms are not available. Refresh and try again.'));
@@ -1108,6 +1109,7 @@
         classRow: row,
         entries,
         withEntries: Boolean(withEntries),
+        kind,
         logoUrl: new URL('icons/logo-gold.png', window.location.href).href
       });
       printWindow.document.open();
