@@ -5256,7 +5256,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261119-4420', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261129-4430', {scope:'./'})
       .then(reg => {
 
         reg.update();

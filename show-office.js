@@ -305,6 +305,7 @@
     if (canViewEntries()) {
       actions.push(`<button class="action-btn so-class-link" onclick="openClassEntries('${attr(row.id)}')" title="Manage Entries">👥</button>`);
     }
+    actions.push(`<button class="action-btn so-class-print" onclick="openClassScoringForms('${attr(row.id)}')" title="Print scoring forms">🖨️</button>`);
     if (can('show_office.classes.update')) {
       actions.push(`<button class="action-btn" onclick="openClassEditor('${attr(row.id)}')" title="Edit">✏️</button>`);
     }
@@ -1063,6 +1064,60 @@
     entryPage = 0;
     window.showDashPage('show-office-entries', document.getElementById('nav-show-office-entries'));
     await loadEntriesForClass(selectedEntryClassId, {force:true});
+  };
+
+  async function allClassEntries(classId) {
+    const rows = [];
+    for (let offset = 0; offset < 5000; offset += 200) {
+      const result = await entryService().page(classId, {limit: 200, offset});
+      rows.push(...result.rows);
+      if (!result.rows.length || rows.length >= result.total) break;
+    }
+    return rows;
+  }
+
+  window.openClassScoringForms = function openClassScoringForms(id) {
+    const row = classById(id);
+    if (!row) return reportError('Show Office', new Error('Class is not available. Refresh Show Office and try again.'));
+    const withEntries = canViewEntries()
+      ? `<button class="btn btn-amber" onclick="printClassScoringForms('${attr(row.id)}', true)">👥 With entries<br><small>مع أسماء المتسابقين</small></button>`
+      : '';
+    window.openModal('Print Scoring Forms', `
+      <div class="so-modal-intro"><span>🖨️</span><div><strong>Class ${html(row.class_number)} · ${html(row.class_name)}</strong><small>Paper forms for manual scoring alongside the Judge Panel: scoring sheet${row.jump_off ? ', jump-off sheet' : ''} and results sheet, ${html(showOffice.scoringForms?.ROWS_PER_SHEET || 20)} riders per sheet, A4 landscape.</small></div></div>
+      <div class="so-print-choices">
+        ${withEntries}
+        <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false)">📄 Blank<br><small>فاضية</small></button>
+      </div>`);
+  };
+
+  window.printClassScoringForms = async function printClassScoringForms(id, withEntries) {
+    const row = classById(id);
+    const forms = showOffice.scoringForms;
+    if (!row || !forms) return reportError('Show Office', new Error('Scoring forms are not available. Refresh and try again.'));
+    // Open the window synchronously (inside the click) so pop-up blockers allow it.
+    let printWindow;
+    try {
+      printWindow = forms.openPrintWindow('<!doctype html><title>Preparing forms…</title><p style="font-family:sans-serif;padding:24px">Preparing scoring forms…</p>');
+    } catch (error) {
+      return reportError('Show Office', error);
+    }
+    try {
+      const entries = withEntries ? await allClassEntries(row.id) : [];
+      const documentHtml = forms.buildDocument({
+        competition: competitionById(row.competition_id) || {},
+        classRow: row,
+        entries,
+        withEntries: Boolean(withEntries),
+        logoUrl: new URL('icons/logo-transparent.png', window.location.href).href
+      });
+      printWindow.document.open();
+      printWindow.document.write(documentHtml);
+      printWindow.document.close();
+      if (typeof window.closeModal === 'function') window.closeModal();
+    } catch (error) {
+      printWindow.close();
+      reportError('Show Office', error);
+    }
   };
 
   window.selectShowOfficeEntryCompetition = function selectShowOfficeEntryCompetition(id) {
