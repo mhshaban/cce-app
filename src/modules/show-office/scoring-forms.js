@@ -77,7 +77,7 @@ html,body{font-family:'Cairo',sans-serif;color:var(--navy);background:#e9ecf2;-w
 .page{width:297mm;height:210mm;padding:7mm 9mm;margin:8mm auto;position:relative;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 @media print{html,body{background:#fff}.toolbar{display:none}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
 .hd{display:flex;align-items:stretch;height:25mm;border:.5mm solid var(--navy);border-radius:2mm;overflow:hidden}
-.logo{width:30mm;background:var(--cream);display:flex;align-items:center;justify-content:center;border-right:.4mm solid var(--navy)}
+.logo{width:30mm;background:var(--navy);display:flex;align-items:center;justify-content:center}
 .logo img{max-height:21mm;max-width:26mm}
 .ttl{flex:1;min-width:0;padding:1.2mm 4mm;border-left:1.2mm solid var(--gold);display:flex;flex-direction:column;justify-content:center}
 .t1{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
@@ -210,7 +210,7 @@ td.sum{background:#f6f1e3}
   function buildDocument(options = {}) {
     const rules = classRules(options.classRow);
     const competition = options.competition && typeof options.competition === 'object' ? options.competition : {};
-    const context = {rules, competition, logoUrl: text(options.logoUrl) || 'icons/logo-transparent.png'};
+    const context = {rules, competition, logoUrl: text(options.logoUrl) || 'icons/logo-gold.png'};
     const entries = options.withEntries ? sortEntries(options.entries) : [];
     const groups = chunks(entries);
     const label = index => (groups.length > 1 ? `${index + 1} / ${groups.length}` : '');

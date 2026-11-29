@@ -1669,7 +1669,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.43.0 cache key',()=>{
+test('all app assets use the v4.43.1 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1681,10 +1681,10 @@ test('all app assets use the v4.43.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261129-4430/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261129-4430/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261129-4430/);
-  assert.equal(read('VERSION.txt').trim(),'4.43.0');
+  assert.ok((html.match(/20261129-4431/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261129-4431/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261129-4431/);
+  assert.equal(read('VERSION.txt').trim(),'4.43.1');
 });
 
 test('Dashboard lives under Finance as its first sub-tab',()=>{
@@ -2236,5 +2236,5 @@ test('Classes list offers printable scoring forms for each class',()=>{
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261129-4430/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261129-4431/);
 });
