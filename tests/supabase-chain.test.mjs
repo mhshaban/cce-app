@@ -3458,3 +3458,17 @@ test('v4.38.0 movement log: trainers and staff record, owners and reception cann
     await db.close();
   }
 });
+
+test('v4.45.0 course plan column and unscored entries cascade their fence marks',async()=>{
+  const db=await buildDatabase();
+  try{
+    const column=await db.query(`select data_type from information_schema.columns where table_schema='public' and table_name='show_office_classes' and column_name='course_plan'`);
+    assert.equal(column.rows[0]?.data_type,'jsonb');
+    const fk=await db.query(`select confdeltype from pg_constraint where conname='show_office_entry_fences_entry_id_fkey'`);
+    assert.equal(fk.rows[0]?.confdeltype,'c');
+    const rounds=await db.query(`select confdeltype from pg_constraint where conname='show_office_entry_rounds_entry_id_fkey'`);
+    assert.equal(rounds.rows[0]?.confdeltype,'r','confirmed scores still protect the entry');
+    const check=await db.query(`select pg_get_constraintdef(oid) as def from pg_constraint where conname='show_office_classes_course_plan_check'`);
+    assert.match(check.rows[0]?.def||'',/jsonb_typeof\(course_plan\) = 'object'/);
+  }finally{await db.close();}
+});

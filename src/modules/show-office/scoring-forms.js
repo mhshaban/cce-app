@@ -117,13 +117,13 @@ td.sum{background:#f6f1e3}
 .grid{flex:1;position:relative;border:.6mm solid var(--navy);border-radius:1.5mm;background-color:#fff;
 background-image:linear-gradient(rgba(30,43,74,.22) .25mm,transparent .25mm),linear-gradient(90deg,rgba(30,43,74,.22) .25mm,transparent .25mm),linear-gradient(rgba(30,43,74,.08) .2mm,transparent .2mm),linear-gradient(90deg,rgba(30,43,74,.08) .2mm,transparent .2mm);
 background-size:25mm 25mm,25mm 25mm,5mm 5mm,5mm 5mm;background-position:-.25mm -.25mm}
-.gate{position:absolute;bottom:-.6mm;left:12mm;width:22mm;height:2.4mm;background:var(--gold);border-radius:.6mm}
-.gate-l{position:absolute;bottom:3mm;left:12mm;font-size:2.4mm;font-weight:800;color:var(--gold-dark);background:#fff;padding:0 1mm}
+.grid.drawn{background:#fff;display:flex;align-items:center;justify-content:center;padding:1.5mm}
+.grid.drawn svg{width:100%;height:100%}
 .cside{width:84mm;display:flex;flex-direction:column;gap:2.2mm}
 .cside table{margin-top:0}
 .cside th{height:7.5mm;font-size:2.5mm}
 .cside th small{font-size:2.2mm}
-.cside td{height:5.3mm;font-size:2.8mm}
+.cside td{height:var(--rh,5.3mm);font-size:2.6mm}
 .box{border:.4mm solid var(--navy);border-radius:1.5mm;padding:1.4mm 2.5mm;font-size:2.75mm;font-weight:700;line-height:1.5}
 .box h3{font-size:3mm;font-weight:900;color:var(--gold-dark);margin-bottom:.4mm}
 .box .ln{display:flex;justify-content:space-between;gap:2mm;align-items:flex-end;white-space:nowrap}
@@ -229,6 +229,157 @@ background-size:25mm 25mm,25mm 25mm,5mm 5mm,5mm 5mm;background-position:-.25mm -
   }
 
 
+  // ---------- Course plan (designed in the app) ----------
+  const FENCE_TYPES = Object.freeze([
+    ['vertical', 'Vertical', 'عمودي'],
+    ['oxer', 'Oxer', 'أوكسر'],
+    ['triple_bar', 'Triple bar', 'ثلاثي'],
+    ['wall', 'Wall', 'جدار'],
+    ['water', 'Water', 'ماء'],
+    ['liverpool', 'Liverpool', 'ليفربول'],
+    ['joker', 'Joker', 'جوكر']
+  ]);
+  const FENCE_TYPE_IDS = FENCE_TYPES.map(([id]) => id);
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const optionalNumber = (value, min, max) => {
+    if (value == null || value === '') return null;
+    const number = Number(value);
+    return Number.isFinite(number) ? clamp(number, min, max) : null;
+  };
+  const round1 = value => Math.round(value * 10) / 10;
+
+  function fenceTypeLabel(type) {
+    const found = FENCE_TYPES.find(([id]) => id === type);
+    return found ? `${found[1]} · ${found[2]}` : '';
+  }
+
+  function normalizeCoursePlan(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const width = optionalNumber(raw.arena?.width, 10, 200) || 60;
+    const length = optionalNumber(raw.arena?.length, 10, 200) || 40;
+    const point = (source, fallbackX, fallbackY) => ({
+      x: round1(clamp(Number(source?.x ?? fallbackX) || 0, 0, width)),
+      y: round1(clamp(Number(source?.y ?? fallbackY) || 0, 0, length)),
+      angle: Math.round(((Number(source?.angle) || 0) % 360 + 360) % 360)
+    });
+    const fences = (Array.isArray(raw.fences) ? raw.fences : []).slice(0, 40).map((fence, index) => ({
+      no: text(fence?.no).slice(0, 6) || String(index + 1),
+      type: FENCE_TYPE_IDS.includes(fence?.type) ? fence.type : 'vertical',
+      height: optionalNumber(fence?.height, 0, 250),
+      spread: optionalNumber(fence?.spread, 0, 400),
+      distance: optionalNumber(fence?.distance, 0, 500),
+      ...point(fence, width / 2, length / 2)
+    }));
+    return {
+      version: 1,
+      arena: {width, length},
+      speed: optionalNumber(raw.speed, 100, 600),
+      length: optionalNumber(raw.length, 0, 5000),
+      fences,
+      start: point(raw.start, 6, length - 6),
+      finish: point(raw.finish, width - 6, length - 6),
+      jump_off: {
+        fences: text(raw.jump_off?.fences).slice(0, 120),
+        length: optionalNumber(raw.jump_off?.length, 0, 5000)
+      },
+      notes: text(raw.notes).slice(0, 300)
+    };
+  }
+
+  // A starting layout for a new course: fences spread around the arena.
+  function defaultCoursePlan(classRow) {
+    const rules = classRules(classRow);
+    const count = rules.fences || 8;
+    const width = 60;
+    const length = 40;
+    const fences = [];
+    for (let index = 0; index < count; index += 1) {
+      const t = (index + 0.5) / count;
+      const angle = t * Math.PI * 2;
+      fences.push({
+        no: String(index + 1), type: index % 3 === 1 ? 'oxer' : 'vertical',
+        x: width / 2 + Math.cos(angle) * width * 0.33,
+        y: length / 2 + Math.sin(angle) * length * 0.3,
+        angle: Math.round((angle * 180 / Math.PI + 90) / 15) * 15
+      });
+    }
+    if (rules.accumulator) fences.push({no: 'J', type: 'joker', x: width / 2, y: length / 2, angle: 0});
+    return normalizeCoursePlan({
+      arena: {width, length}, speed: 350, fences,
+      start: {x: 8, y: length - 5, angle: 90}, finish: {x: width - 8, y: length - 5, angle: 90}
+    });
+  }
+
+  // Straight-line distance start → fences in order → finish (metres).
+  function measuredLength(plan) {
+    const course = normalizeCoursePlan(plan);
+    if (!course || !course.fences.length) return 0;
+    const points = [course.start, ...course.fences.filter(fence => fence.type !== 'joker' || course.fences.length === 1), course.finish];
+    let total = 0;
+    for (let index = 1; index < points.length; index += 1) {
+      total += Math.hypot(points[index].x - points[index - 1].x, points[index].y - points[index - 1].y);
+    }
+    return Math.round(total);
+  }
+
+  function allowedTimeFor(length, speed) {
+    return length > 0 && speed > 0 ? Math.ceil(length / speed * 60) : null;
+  }
+
+  function fenceShape(type) {
+    const navy = '#1E2B4A';
+    const bar = (y, color = navy) => `<line x1="-1.75" y1="${y}" x2="1.75" y2="${y}" stroke="${color}" stroke-width=".32" stroke-linecap="round"/>`;
+    const poles = (y1, y2) => `<line x1="-1.9" y1="${y1}" x2="-1.9" y2="${y2}" stroke="${navy}" stroke-width=".22"/><line x1="1.9" y1="${y1}" x2="1.9" y2="${y2}" stroke="${navy}" stroke-width=".22"/>`;
+    switch (type) {
+      case 'oxer': return poles(-0.7, 0.7) + bar(-0.55) + bar(0.55);
+      case 'triple_bar': return poles(-1, 1) + bar(-0.85) + bar(0) + bar(0.85);
+      case 'wall': return `<rect x="-1.75" y="-.35" width="3.5" height=".7" fill="#B3202A" stroke="${navy}" stroke-width=".12"/>`;
+      case 'water': return `<rect x="-2" y="-1.4" width="4" height="2.8" rx=".3" fill="#cfe5f6" stroke="#2F7FC1" stroke-width=".18"/>`;
+      case 'liverpool': return `<rect x="-1.6" y="-.25" width="3.2" height="1.3" rx=".2" fill="#cfe5f6" stroke="#2F7FC1" stroke-width=".14"/>` + poles(-0.3, 0.3) + bar(0);
+      case 'joker': return poles(-0.3, 0.3) + bar(0, '#C9A24C') + `<line x1="-1.75" y1="0" x2="1.75" y2="0" stroke="${navy}" stroke-width=".08" stroke-dasharray=".3 .3"/>`;
+      default: return poles(-0.3, 0.3) + bar(0);
+    }
+  }
+
+  // Draws the course as SVG in metres. options: {interactive, selected}
+  function courseSvg(plan, options = {}) {
+    const course = normalizeCoursePlan(plan);
+    if (!course) return '';
+    const {width, length} = course.arena;
+    const pad = 1.5;
+    let grid = '';
+    for (let x = 5; x < width; x += 5) grid += `<line x1="${x}" y1="0" x2="${x}" y2="${length}" stroke="#1E2B4A" stroke-opacity="${x % 10 ? .07 : .16}" stroke-width=".08"/>`;
+    for (let y = 5; y < length; y += 5) grid += `<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#1E2B4A" stroke-opacity="${y % 10 ? .07 : .16}" stroke-width=".08"/>`;
+    const interactive = options.interactive === true;
+    const selected = text(options.selected);
+    const marker = (key, point, letter, color) => {
+      const active = selected === key;
+      return `<g data-drag="${key}" transform="translate(${point.x} ${point.y})" style="${interactive ? 'cursor:move' : ''}">
+<g transform="rotate(${point.angle})"><line x1="-2.2" y1="0" x2="2.2" y2="0" stroke="${color}" stroke-width=".22" stroke-dasharray=".5 .35"/></g>
+${active ? '<circle r="2.2" fill="none" stroke="#C9A24C" stroke-width=".25" stroke-dasharray=".4 .3"/>' : ''}
+<circle r="1.15" fill="#fff" stroke="${color}" stroke-width=".18"/><text y=".48" font-size="1.4" font-weight="900" text-anchor="middle" fill="${color}" font-family="Cairo,sans-serif">${letter}</text>
+${interactive ? '<circle r="2.6" fill="transparent"/>' : ''}</g>`;
+    };
+    const fences = course.fences.map((fence, index) => {
+      const key = `f${index}`;
+      const active = selected === key;
+      const radians = fence.angle * Math.PI / 180;
+      // Number badge sits beside the fence, on its right-hand end.
+      const lx = Math.cos(radians) * 3.1;
+      const ly = Math.sin(radians) * 3.1;
+      const badgeColor = fence.type === 'joker' ? '#C9A24C' : '#1E2B4A';
+      return `<g data-drag="${key}" transform="translate(${fence.x} ${fence.y})" style="${interactive ? 'cursor:move' : ''}">
+<g transform="rotate(${fence.angle})">${fenceShape(fence.type)}
+<line x1="0" y1="2.7" x2="0" y2="1.35" stroke="#1E2B4A" stroke-width=".16"/><path d="M-.45 1.75 L0 1.05 L.45 1.75 Z" fill="#1E2B4A"/></g>
+${active ? '<circle r="3.3" fill="none" stroke="#C9A24C" stroke-width=".25" stroke-dasharray=".4 .3"/>' : ''}
+<circle cx="${round1(lx)}" cy="${round1(ly)}" r="1.05" fill="${badgeColor}"/><text x="${round1(lx)}" y="${round1(ly + 0.42)}" font-size="${fence.no.length > 2 ? 0.85 : 1.15}" font-weight="900" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif">${esc(fence.no)}</text>
+${interactive ? '<circle r="3" fill="transparent"/>' : ''}</g>`;
+    }).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${width + pad * 2} ${length + pad * 2}" preserveAspectRatio="xMidYMid meet">
+<rect x="0" y="0" width="${width}" height="${length}" fill="#fdfbf5" stroke="#1E2B4A" stroke-width=".3" rx=".4"/>${grid}
+${marker('start', course.start, 'S', '#1E7A46')}${marker('finish', course.finish, 'F', '#B3202A')}${fences}</svg>`;
+  }
+
   const SYMBOLS = [
     ['Vertical · عمودي', '<line x1="6" y1="12" x2="34" y2="12" stroke="#1E2B4A" stroke-width="3"/>'],
     ['Oxer · أوكسر', '<line x1="6" y1="7" x2="34" y2="7" stroke="#1E2B4A" stroke-width="3"/><line x1="6" y1="17" x2="34" y2="17" stroke="#1E2B4A" stroke-width="3"/>'],
@@ -242,31 +393,53 @@ background-size:25mm 25mm,25mm 25mm,5mm 5mm,5mm 5mm;background-position:-.25mm -
     ['White flag left · الأبيض يسار', '<line x1="14" y1="3" x2="14" y2="22" stroke="#1E2B4A" stroke-width="1.5"/><path d="M14 3 L28 7 L14 11 Z" fill="#fff" stroke="#1E2B4A" stroke-width="1"/>']
   ];
 
-  function coursePlanSheet(context) {
+  function coursePlanSheet(context, plan) {
     const {rules} = context;
-    const count = rules.fences || BLANK_FENCE_COLUMNS;
+    const course = plan ? normalizeCoursePlan(plan) : null;
+    const cell = value => (value == null || value === '' ? '' : esc(value));
     let rows = '';
-    for (let fence = 1; fence <= count; fence += 1) {
-      rows += `<tr><td class="n">${rules.fences ? fence : ''}</td><td></td><td></td><td></td><td></td></tr>`;
+    let rowCount;
+    if (course) {
+      rowCount = Math.max(course.fences.length, 1);
+      course.fences.forEach(fence => {
+        const joker = fence.type === 'joker' ? ' jk' : '';
+        rows += `<tr><td class="n${joker}">${esc(fence.no)}</td><td class="${joker.trim()}">${esc(fenceTypeLabel(fence.type))}</td><td class="${joker.trim()}">${fence.height == null ? '' : `${cell(fence.height)} cm`}</td><td class="${joker.trim()}">${fence.spread == null ? '' : `${cell(fence.spread)} cm`}</td><td class="${joker.trim()}">${fence.distance == null ? '' : `${cell(fence.distance)} m`}</td></tr>`;
+      });
+    } else {
+      const count = rules.fences || BLANK_FENCE_COLUMNS;
+      rowCount = count + (rules.accumulator ? 1 : 0);
+      for (let fence = 1; fence <= count; fence += 1) {
+        rows += `<tr><td class="n">${rules.fences ? fence : ''}</td><td></td><td></td><td></td><td></td></tr>`;
+      }
+      if (rules.accumulator) rows += '<tr><td class="n jk">J</td><td class="jk"></td><td class="jk"></td><td class="jk"></td><td class="jk"></td></tr>';
     }
-    if (rules.accumulator) rows += '<tr><td class="n jk">J</td><td class="jk"></td><td class="jk"></td><td class="jk"></td><td class="jk"></td></tr>';
+    const rowHeight = clamp(74 / rowCount, 3.9, 5.3).toFixed(2);
     const allowed = rules.allowed ? `${esc(rules.allowed)} s` : '';
     const limit = rules.limit ? `${esc(rules.limit)} s` : '';
+    const courseLength = course?.length ? `${cell(course.length)}` : '';
+    const speed = course?.speed ? `${cell(course.speed)}` : '';
+    const calculated = course ? allowedTimeFor(course.length, course.speed) : null;
     const jumpOff = rules.jumpOff ? `<div class="box"><h3>Jump-Off · الجولة الفاصلة</h3>
-<div class="ln">Fences · الحواجز <i></i></div>
-<div class="ln">Length · الطول (m) <i></i> Allowed · المسموح (s) <i></i></div></div>` : '';
+<div class="ln">Fences · الحواجز <i>${course ? esc(course.jump_off.fences) : ''}</i></div>
+<div class="ln">Length · الطول (m) <i>${course?.jump_off.length ? cell(course.jump_off.length) : ''}</i> Allowed · المسموح (s) <i>${course && course.jump_off.length && course.speed ? allowedTimeFor(course.jump_off.length, course.speed) : ''}</i></div></div>` : '';
     const symbols = SYMBOLS.map(([label, svg]) => `<div><svg viewBox="0 0 40 24">${svg}</svg>${label}</div>`).join('');
+    const arenaW = course ? cell(course.arena.width) : '';
+    const arenaL = course ? cell(course.arena.length) : '';
+    const drawing = course
+      ? `<div class="grid drawn">${courseSvg(course)}</div>`
+      : '<div class="grid"></div>';
+    const notes = course?.notes ? `<small>${esc(course.notes)}</small>` : '';
     return `<section class="page">${header(context, 'Course Plan', 'مخطط الكورس', '')}
 <div class="cp"><div class="arena">
-<div class="arena-meta"><span>Arena · الساحة <i></i> × <i></i> m</span><span>1 square · المربع = <i></i> m</span><span>Speed · السرعة <i></i> m/min</span></div>
-<div class="grid"><span class="gate-l">Entry · المدخل</span><span class="gate"></span></div></div>
+<div class="arena-meta"><span>Arena · الساحة <i>${arenaW}</i> × <i>${arenaL}</i> m</span><span>1 square · المربع = <i>${course ? '5' : ''}</i> m</span><span>Speed · السرعة <i>${speed}</i> m/min</span></div>
+${drawing}</div>
 <div class="cside">
-<table><tr><th style="width:9mm">No.<small>رقم</small></th><th>Type<small>النوع</small></th><th style="width:13mm">Height<small>الارتفاع</small></th><th style="width:13mm">Spread<small>العرض</small></th><th style="width:15mm">Distance<small>المسافة</small></th></tr>${rows}</table>
+<table style="--rh:${rowHeight}mm"><tr><th style="width:9mm">No.<small>رقم</small></th><th>Type<small>النوع</small></th><th style="width:13mm">Height<small>الارتفاع</small></th><th style="width:13mm">Spread<small>العرض</small></th><th style="width:15mm">Distance<small>المسافة</small></th></tr>${rows}</table>
 <div class="box"><h3>Course · الكورس</h3>
-<div class="ln">Length · الطول (m) <i></i></div>
-<div class="ln">Speed · السرعة (m/min) <i></i></div>
+<div class="ln">Length · الطول (m) <i>${courseLength}</i></div>
+<div class="ln">Speed · السرعة (m/min) <i>${speed}</i></div>
 <div class="ln">Allowed time · الوقت المسموح <i>${allowed}</i> Limit · الحد <i>${limit}</i></div>
-<small>Allowed time = length ÷ speed × 60</small><small dir="rtl" style="text-align:right">الوقت المسموح = الطول ÷ السرعة × 60</small></div>
+<small>Allowed time = length ÷ speed × 60${calculated ? ` = ${calculated} s` : ''}</small><small dir="rtl" style="text-align:right">الوقت المسموح = الطول ÷ السرعة × 60</small>${notes}</div>
 ${jumpOff}
 <div class="box"><div class="sym">${symbols}</div></div>
 <div class="sig" style="margin-top:auto"><div>Course Designer<br>مصمم الكورس</div></div>
@@ -274,8 +447,10 @@ ${jumpOff}
   }
 
   // Returns the full printable HTML document for one class.
-  // options: {competition, classRow, entries, withEntries, logoUrl, kind}
-  // kind 'course' prints only the course plan; otherwise the scoring forms.
+  // options: {competition, classRow, entries, withEntries, logoUrl, kind, useSavedCourse}
+  // kind 'course' prints only the course plan (drawn from classRow.course_plan
+  // when useSavedCourse is true, otherwise blank); any other kind prints the
+  // scoring forms.
   function buildDocument(options = {}) {
     const rules = classRules(options.classRow);
     const competition = options.competition && typeof options.competition === 'object' ? options.competition : {};
@@ -285,7 +460,7 @@ ${jumpOff}
     const label = index => (groups.length > 1 ? `${index + 1} / ${groups.length}` : '');
     const pages = [];
     const course = options.kind === 'course';
-    if (course) pages.push(coursePlanSheet(context));
+    if (course) pages.push(coursePlanSheet(context, options.useSavedCourse ? options.classRow?.course_plan : null));
     else groups.forEach((group, index) => pages.push(scoreSheet(context, group, 'first_round', label(index))));
     if (!course && rules.jumpOff) groups.forEach((group, index) => pages.push(scoreSheet(context, [], 'jump_off', label(index))));
     if (!course) groups.forEach((group, index) => pages.push(resultsSheet(context, label(index))));
@@ -315,6 +490,12 @@ ${pages.join('\n')}
   showOffice.scoringForms = Object.freeze({
     ROWS_PER_SHEET,
     classRules,
+    FENCE_TYPES,
+    normalizeCoursePlan,
+    defaultCoursePlan,
+    measuredLength,
+    allowedTimeFor,
+    courseSvg,
     buildDocument,
     openPrintWindow
   });
