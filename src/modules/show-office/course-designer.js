@@ -90,11 +90,11 @@ ${selectedFence() ? '<button type="button" class="btn so-course-mini so-delete" 
       `<option value="${id}" title="${ar}"${fence.type === id ? ' selected' : ''}>${en}</option>`).join('');
     const active = state.selected === `f${index}` ? ' is-active' : '';
     return `<tr class="so-course-row${active}" onclick="courseDesignerSelect('f${index}', event)">
-<td><input class="so-course-no" value="${esc(fence.no)}" maxlength="6" oninput="courseDesignerField(${index},'no',this.value)"${disabled}></td>
-<td><select onchange="courseDesignerField(${index},'type',this.value)"${disabled}>${types}</select></td>
-<td><input type="number" min="0" max="250" step="5" value="${fence.height ?? ''}" placeholder="cm" oninput="courseDesignerField(${index},'height',this.value)"${disabled}></td>
-<td><input type="number" min="0" max="400" step="5" value="${fence.spread ?? ''}" placeholder="cm" oninput="courseDesignerField(${index},'spread',this.value)"${disabled}></td>
-<td><input type="number" min="0" max="500" step="0.5" value="${fence.distance ?? ''}" placeholder="m" oninput="courseDesignerField(${index},'distance',this.value)"${disabled}></td>
+<td data-label="No."><input class="so-course-no" value="${esc(fence.no)}" maxlength="6" oninput="courseDesignerField(${index},'no',this.value)"${disabled}></td>
+<td class="so-course-type" data-label="Type · النوع"><select onchange="courseDesignerField(${index},'type',this.value)"${disabled}>${types}</select></td>
+<td data-label="Height · الارتفاع"><input type="number" min="0" max="250" step="5" value="${fence.height ?? ''}" placeholder="cm" oninput="courseDesignerField(${index},'height',this.value)"${disabled}></td>
+<td data-label="Spread · العرض"><input type="number" min="0" max="400" step="5" value="${fence.spread ?? ''}" placeholder="cm" oninput="courseDesignerField(${index},'spread',this.value)"${disabled}></td>
+<td data-label="Distance · المسافة"><input type="number" min="0" max="500" step="0.5" value="${fence.distance ?? ''}" placeholder="m" oninput="courseDesignerField(${index},'distance',this.value)"${disabled}></td>
 ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move up" onclick="courseDesignerMove(${index},-1,event)">▲</button><button type="button" title="Move down" onclick="courseDesignerMove(${index},1,event)">▼</button></td>` : ''}
 </tr>`;
   }
