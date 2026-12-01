@@ -69,7 +69,13 @@ html.so-course-lock,html.so-course-lock body{overflow:hidden}
 .so-course-shell input:focus,.so-course-shell select:focus{outline:none;border-color:#C9A24C}
 .so-course-shell input:disabled,.so-course-shell select:disabled{opacity:.75}
 /* Course designer on tablets and phones: one scrolling column, arena keeps its own shape. */
-@media (max-width:900px){.so-course-body{display:flex;flex-direction:column;gap:12px}.so-course-left,.so-course-right{flex:none;min-height:auto}.so-course-arena{flex:none;min-height:0}.so-course-arena svg{height:auto;max-height:none}}
+@media (max-width:900px){.so-course-body{display:flex;flex-direction:column;gap:12px}.so-course-left,.so-course-right{flex:none;min-height:auto}.so-course-arena{flex:none;min-height:0}.so-course-arena svg{height:auto;max-height:none}
+.so-course-body{overflow-x:hidden}
+.so-course-body>*,.so-course-right>*,.so-course-left>*{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.so-course-box{min-width:0;min-inline-size:0}
+.so-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.so-course-box label,.so-course-notes,.so-course-grid>*{min-width:0}
+.so-course-shell input,.so-course-shell select{min-width:0;max-width:100%;box-sizing:border-box}}
 @media (max-width:640px){
 .so-course-overlay.is-open{padding:0}
 .so-course-shell{border-radius:0;height:100vh;height:100dvh}
@@ -86,9 +92,10 @@ html.so-course-lock,html.so-course-lock body{overflow:hidden}
 .so-course-summary{font-size:12px}
 .so-course-shell input,.so-course-shell select{font-size:16px;padding:8px 9px}
 .so-course-fences{overflow:visible;border:0}
-.so-course-table,.so-course-table tbody{display:block}
+.so-course-table,.so-course-table tbody{display:block;width:100%;table-layout:auto}
+.so-course-table tr.so-course-row td>input,.so-course-table tr.so-course-row td>select{width:100%}
 .so-course-table thead{display:none}
-.so-course-table tr.so-course-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;padding:8px;margin-bottom:8px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.so-course-table tr.so-course-row{display:grid;width:100%;box-sizing:border-box;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 8px;padding:8px;margin-bottom:8px;border:1px solid var(--border);border-radius:12px;background:#fff}
 .so-course-table tr.so-course-row.is-active{border-color:#C9A24C;background:#fff4d8}
 .so-course-table tr.so-course-row td{display:block;padding:0;border:0;background:transparent;min-width:0;text-align:left}
 .so-course-table td::before{content:attr(data-label);display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
