@@ -3472,3 +3472,55 @@ test('v4.45.0 course plan column and unscored entries cascade their fence marks'
     assert.match(check.rows[0]?.def||'',/jsonb_typeof\(course_plan\) = 'object'/);
   }finally{await db.close();}
 });
+
+test('v4.46.0 monthly salaries become Pending expenses once a month, skip months already entered, are cron-only, and rollback/reapply',async()=>{
+  const db=await buildDatabase();
+  const migration=read('supabase/migrations/20261201_monthly_recurring_expenses_v4460.sql');
+  const manager='00000000-0000-4000-8000-000000000446';
+  const month=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bahrain',year:'numeric',month:'2-digit'}).format(new Date());
+  try{
+    assert.equal((await db.query(`select count(*)::int n from public.recurring_expenses`)).rows[0].n,0,'no staff data in the repo');
+    await db.exec(`insert into public.recurring_expenses(category,supplier,amount_bd) values('Salary','Shakeel',120),('Salary','Lakh Singh',200)`);
+
+    await db.exec(`
+      delete from public.expenses;
+      insert into public.recurring_expenses(category,supplier,amount_bd,active) values('Rent','Landlord',600,false);
+      -- Last month's salaries, then an advance for this month paid by someone else.
+      insert into public.expenses(date,due_date,category,supplier,amount_bd,paid_bd,notes,status) values
+        ('2000-01-03','2000-01-01','Salary','Shakeel',120,120,null,'Paid'),
+        ('2000-01-15','2000-01-16','Salary','Mohamed',10,10,'Shakeel Advance next salary','Paid'),
+        ('${month}-01','${month}-01','Salary','Lakh Singh ',200,200,null,'Paid');
+    `);
+    assert.equal((await db.query(`select public.cce_create_monthly_recurring_expenses() as n`)).rows[0].n,1);
+    const pending=(await db.query(`select category,supplier,amount_bd::text a,paid_bd::text p,status,due_date::text d,notes from public.expenses where status='Pending'`)).rows;
+    assert.deepEqual(pending.map(r=>({...r})),[{category:'Salary',supplier:'Shakeel',a:'110.000',p:'0.000',status:'Pending',d:`${month}-01`,
+      notes:`Automatic monthly salary — Shakeel ${month} (120 − 10 advance)`}],'advance taken off; hand-entered salary not duplicated');
+
+    // Idempotent within the month; inactive items never raised.
+    assert.equal((await db.query(`select public.cce_create_monthly_recurring_expenses() as n`)).rows[0].n,0);
+    assert.equal((await db.query(`select count(*)::int n from public.expenses where category='Rent'`)).rows[0].n,0);
+
+    // Cron only: no client role can run it or read the settings table.
+    await db.exec(`
+      insert into auth.users(id,email) values('${manager}','recurring-expenses@example.com');
+      update public.profiles p set is_active=true,role_id=r.id from public.app_roles r where p.id='${manager}' and r.code='manager';
+    `);
+    await db.exec(`set "request.jwt.claim.sub"='${manager}'; set role authenticated`);
+    await assert.rejects(db.query(`select public.cce_create_monthly_recurring_expenses()`),/permission denied/i);
+    await assert.rejects(db.query(`select * from public.recurring_expenses`),/permission denied/i);
+    await db.exec('reset role');
+
+    // Re-running the migration keeps edited amounts.
+    await db.exec(`update public.recurring_expenses set amount_bd=130 where supplier='Shakeel'`);
+    await db.exec(migration);
+    assert.equal((await db.query(`select amount_bd::text a from public.recurring_expenses where supplier='Shakeel'`)).rows[0].a,'130.000');
+
+    await db.exec(read('supabase/rollback/rollback_v4460_compatibility.sql'));
+    assert.equal((await db.query(`select to_regclass('public.recurring_expenses') is null and to_regprocedure('public.cce_create_monthly_recurring_expenses()') is null as gone`)).rows[0].gone,true);
+    assert.equal((await db.query(`select count(*)::int n from public.expenses`)).rows[0].n,4,'rollback keeps expense rows');
+    await db.exec(migration);
+    assert.equal((await db.query(`select to_regclass('public.recurring_expenses') is not null as back`)).rows[0].back,true);
+  }finally{
+    await db.close();
+  }
+});
