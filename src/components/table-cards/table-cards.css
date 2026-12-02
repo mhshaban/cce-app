@@ -1,0 +1,25 @@
+/* Finance tables as cards on phones (see table-cards.js). Desktop keeps the table. */
+@media (max-width:700px){
+  html body .tbl-wrap:has(> table.tc-table),
+  html body #overdueList .tbl-wrap{overflow:visible!important;border:0!important;box-shadow:none!important;background:transparent!important}
+  html body table.tc-table{display:block!important;width:100%!important;min-width:0!important;border:0!important;background:transparent!important}
+  html body table.tc-table>thead{display:none!important}
+  html body table.tc-table>tbody{display:grid!important;gap:10px}
+  html body table.tc-table>tbody>tr{
+    display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;
+    background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:14px;padding:12px 14px!important;box-shadow:none!important
+  }
+  html body table.tc-table>tbody>tr>td{display:block;border:0!important;padding:0!important;background:transparent!important;white-space:normal!important;text-align:start!important;min-width:0}
+  html body table.tc-table td.tc-title{order:1;flex:1 1 55%;font-size:14px;font-weight:800;color:var(--ink)}
+  html body table.tc-table td.tc-amount{order:2;flex:0 0 auto;font-size:16px;font-weight:800;direction:ltr}
+  html body table.tc-table td.tc-date{order:3;flex:1 1 55%;font-size:12px;color:var(--muted)}
+  html body table.tc-table td.tc-status{order:4;flex:0 0 auto}
+  html body table.tc-table td.tc-detail{order:5;flex:1 1 100%;display:flex!important;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink);border-top:1px dashed var(--line)!important;padding-top:5px!important}
+  html body table.tc-table td.tc-detail::before{content:attr(data-label);color:var(--muted);font-weight:700;flex:0 0 auto}
+  html body table.tc-table td.tc-detail>*{text-align:end;min-width:0;overflow-wrap:anywhere}
+  html body table.tc-table td.tc-empty{display:none!important}
+  html body table.tc-table td.tc-actions{order:9;flex:1 1 100%;display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding-top:8px!important;border-top:1px solid var(--line)!important}
+  html body table.tc-table td.tc-actions .action-btn{margin:0!important;min-height:34px}
+  /* A row without a title column (e.g. installments) still reads well */
+  html body table.tc-table>tbody>tr:not(:has(> .tc-title)) td.tc-date{font-size:13px;font-weight:700;color:var(--ink)}
+}
