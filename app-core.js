@@ -2354,9 +2354,11 @@ function buildAlerts(){
   const openAdmin=page=>showDashPage(page,null);
 
   const scopedHorseRows=isOwner?(Array.isArray(ownerHorses)?ownerHorses:[]):horses;
+  // Horses that left the stable (Out, Sold, Dead) raise no alerts: only Available horses count.
+  const activeScopedHorses=window.CCE?.horses?.active?CCE.horses.active(scopedHorseRows):scopedHorseRows.filter(h=>h.status==='Available');
   const myHorses=window.CCE?.health?.mergeCompletedSummaries
-    ? CCE.health.mergeCompletedSummaries(scopedHorseRows,horse_health_events)
-    : scopedHorseRows;
+    ? CCE.health.mergeCompletedSummaries(activeScopedHorses,horse_health_events)
+    : activeScopedHorses;
 
   // Administration receives all unprocessed public requests.
   if(!isOwner&&!isTrainer){
@@ -2443,7 +2445,7 @@ function buildAlerts(){
         action:healthDestination(horse)
       });
     });
-    myHorses.filter(h=>h.status==='Available').forEach(h=>{
+    myHorses.forEach(h=>{
       const name=h.horse_name||'Unknown';
       const destination=isOwner?openOwner:()=>openAdmin('horses');
       const dateAlert=(field,daysLimit,type,icon,title,extra='')=>{
@@ -3961,25 +3963,25 @@ function buildNotifMessages(){
 
   // Health alerts
   if(notifGet('check_farrier')!==false){
-    notificationHorses.filter(h=>h.status==='Available'||h.status==='Out').forEach(h=>{
+    notificationHorses.filter(h=>h.status==='Available').forEach(h=>{
       const d=daysSince(h.farrier_date);
       if(d!==null&&d>30) msgs.push('🔧 Farrier: '+h.horse_name+' ('+d+' days)');
       if(!h.farrier_date) msgs.push('⚠️ No farrier date: '+h.horse_name);
     });
   }
   if(notifGet('check_deworm')!==false){
-    notificationHorses.filter(h=>h.status==='Available'||h.status==='Out').forEach(h=>{
+    notificationHorses.filter(h=>h.status==='Available').forEach(h=>{
       const d=daysSince(h.deworm_date);
       if(d!==null&&d>90) msgs.push('🐛 Deworm: '+h.horse_name+' ('+d+' days)');
     });
   }
   if(notifGet('check_vaccine')!==false){
-    notificationHorses.filter(h=>h.status==='Available'||h.status==='Out').forEach(h=>{
+    notificationHorses.filter(h=>h.status==='Available').forEach(h=>{
       const d=daysSince(h.vaccine_date);
       if(d!==null&&d>150) msgs.push('💉 Vaccine: '+h.horse_name+' ('+d+' days)');
     });
     // Scheduled doses (e.g. a second dose 21 days after the first): due within 3 days or overdue.
-    const doseHorses=new Map(notificationHorses.filter(h=>h.status==='Available'||h.status==='Out').map(h=>[String(h.id),h]));
+    const doseHorses=new Map(notificationHorses.filter(h=>h.status==='Available').map(h=>[String(h.id),h]));
     (horse_health_events||[]).filter(e=>e.event_scope==='vaccination'&&e.due_date&&!['Completed','Cancelled'].includes(e.status)&&doseHorses.has(String(e.horse_id))).forEach(e=>{
       const left=-daysSince(e.due_date);
       if(left>3)return;
@@ -3988,7 +3990,7 @@ function buildNotifMessages(){
     });
   }
   if(notifGet('check_teeth')!==false){
-    notificationHorses.filter(h=>h.status==='Available'||h.status==='Out').forEach(h=>{
+    notificationHorses.filter(h=>h.status==='Available').forEach(h=>{
       const d=daysSince(h.teeth_date);
       if(d!==null&&d>180) msgs.push('🦷 Teeth: '+h.horse_name+' ('+d+' days)');
     });
@@ -5256,7 +5258,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261201-4471', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261201-4480', {scope:'./'})
       .then(reg => {
 
         reg.update();

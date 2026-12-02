@@ -1669,7 +1669,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.47.1 cache key',()=>{
+test('all app assets use the v4.48.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1681,10 +1681,10 @@ test('all app assets use the v4.47.1 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261201-4471/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261201-4471/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261201-4471/);
-  assert.equal(read('VERSION.txt').trim(),'4.47.1');
+  assert.ok((html.match(/20261201-4480/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261201-4480/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261201-4480/);
+  assert.equal(read('VERSION.txt').trim(),'4.48.0');
 });
 
 test('Dashboard lives under Finance as its first sub-tab',()=>{
@@ -2292,10 +2292,19 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261201-4471/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261201-4480/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261201-4471/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261201-4480/);
+});
+
+test('alerts and daily notifications skip horses that left the stable',()=>{
+  const core=read('app-core.js');
+  const alerts=functionBlock(core,'buildAlerts','handleAlertClick');
+  assert.match(alerts,/CCE\.horses\.active\(scopedHorseRows\)/);
+  assert.match(alerts,/mergeCompletedSummaries\(activeScopedHorses,/);
+  const notif=functionBlock(core,'buildNotifMessages','sendAllNotifications');
+  assert.doesNotMatch(notif,/status==='Out'/);
 });
