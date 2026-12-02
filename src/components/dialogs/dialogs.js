@@ -4,6 +4,8 @@
      the code relied on: every call site returns right after it).
    - cceConfirm(message, opts) is a styled confirm dialog that returns a
      Promise<boolean>; callers use `if(!await cceConfirm(...))return;`.
+   - ccePrompt(message, default) is the same dialog with a text box and
+     returns the text, or null on cancel (like prompt()).
    Messages and buttons follow the app language (CCE.i18nDom.tr). */
 (function () {
   'use strict';
@@ -47,21 +49,33 @@
   }
 
   function cceConfirm(message, opts = {}) {
+    return dialog(message, opts, false);
+  }
+
+  // Styled replacement for prompt(): resolves to the typed text, or null on cancel.
+  function ccePrompt(message, defaultValue = '', opts = {}) {
+    return dialog(message, Object.assign({ danger: false, value: defaultValue }, opts), true);
+  }
+
+  function dialog(message, opts, withInput) {
     return new Promise(resolve => {
-      if (!document.body) { resolve(window.confirm(message)); return; }
+      if (!document.body) { resolve(withInput ? window.prompt(message, opts.value ?? '') : window.confirm(message)); return; }
       const text = tr(message);
       const danger = opts.danger ?? /delete|remove|reset|cancel|reject|clear|حذف|إلغاء|مسح/i.test(String(message));
-      const okLabel = opts.okLabel || (danger ? (ar() ? 'نعم، تابع' : 'Yes, continue') : (ar() ? 'تأكيد' : 'Confirm'));
+      const okLabel = opts.okLabel || (withInput ? (ar() ? 'موافق' : 'OK') : danger ? (ar() ? 'نعم، تابع' : 'Yes, continue') : (ar() ? 'تأكيد' : 'Confirm'));
       const cancelLabel = opts.cancelLabel || (ar() ? 'إلغاء' : 'Cancel');
       const wrap = document.createElement('div');
       wrap.className = 'cce-dialog-backdrop';
-      wrap.innerHTML = '<div class="cce-dialog" role="alertdialog" aria-modal="true"><div class="cce-dialog-text" dir="auto"></div><div class="cce-dialog-actions"><button type="button" class="cce-dialog-cancel"></button><button type="button" class="cce-dialog-ok"></button></div></div>';
+      wrap.innerHTML = '<div class="cce-dialog" role="alertdialog" aria-modal="true"><div class="cce-dialog-text" dir="auto"></div>' + (withInput ? '<input class="cce-dialog-input" type="text" dir="auto"/>' : '') + '<div class="cce-dialog-actions"><button type="button" class="cce-dialog-cancel"></button><button type="button" class="cce-dialog-ok"></button></div></div>';
       wrap.querySelector('.cce-dialog-text').textContent = text;
       const ok = wrap.querySelector('.cce-dialog-ok');
       const cancel = wrap.querySelector('.cce-dialog-cancel');
       ok.textContent = okLabel; cancel.textContent = cancelLabel;
+      const input = wrap.querySelector('.cce-dialog-input');
+      if (input) input.value = opts.value == null ? '' : String(opts.value);
       if (danger) ok.classList.add('is-danger');
-      const done = value => {
+      const done = confirmed => {
+        const value = withInput ? (confirmed ? input.value : null) : confirmed;
         document.removeEventListener('keydown', onKey, true);
         wrap.classList.remove('is-in');
         setTimeout(() => wrap.remove(), 180);
@@ -76,11 +90,12 @@
       wrap.addEventListener('click', e => { if (e.target === wrap) done(false); });
       document.addEventListener('keydown', onKey, true);
       document.body.appendChild(wrap);
-      requestAnimationFrame(() => { wrap.classList.add('is-in'); ok.focus(); });
+      requestAnimationFrame(() => { wrap.classList.add('is-in'); if (input) { input.focus(); input.select(); } else ok.focus(); });
     });
   }
 
   window.cceToast = toast;
   window.cceConfirm = cceConfirm;
+  window.ccePrompt = ccePrompt;
   window.alert = message => { toast(message); };
 })();
