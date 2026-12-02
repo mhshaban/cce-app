@@ -364,8 +364,14 @@
     return order.find(canOpenDashPage) || null;
   }
 
+  window.cceCanOpenDashPage = canOpenDashPage;
+  // A tab that holds several pages (v4.56.0 inner tabs) opens the first one this account may see.
+  function innerPagesOf(id) { return (window.CCE_INNER_TABS || {})[id] || [id]; }
+
   window.showDashPage = function guardedDashPage(id, btn) {
     if (!canOpenDashPage(id)) {
+      const sibling = innerPagesOf(id).find(canOpenDashPage);
+      if (sibling && sibling !== id) return window.showDashPage(sibling, btn);
       const first = firstAllowedDashboardPage();
       if (first && first !== id) return window.showDashPage(first, document.getElementById('nav-' + first));
       return;
@@ -394,7 +400,7 @@
     syncMemberLogoutButtons();
     document.querySelectorAll('#dashSubNav .nav-btn').forEach(button => {
       const id = button.id.replace(/^nav-/, '');
-      button.style.display = canOpenDashPage(id) ? '' : 'none';
+      button.style.display = innerPagesOf(id).some(canOpenDashPage) ? '' : 'none';
     });
     document.querySelectorAll('#dashGroupNav .nav-group-btn').forEach(groupButton => {
       const group = groupButton.id.replace('dash-group-', '');

@@ -16,8 +16,8 @@ const CCE_I18N={
     hdrTitle:'Country Club Equestrian',grp_finance:'Finance',grp_operations:'Operations',grp_horses:'Horses',grp_showoffice:'Show Office',grp_management:'Management',
     nav_dashboard:'Dashboard',nav_income:'Income',nav_expenses:'Expenses',nav_overdue:'Overdue',nav_receipts:'Receipts',nav_reports:'Reports',nav_bookings:'Bookings',nav_schedule:'Schedule',nav_instructors:'Instructors',
     nav_horses:'Horses',nav_health:'Horse Health',nav_movement:'Movement',nav_breeding:'Breeding',nav_paddocks:'Paddocks',nav_bran:'Bran',
-    nav_show_office:'Overview',nav_competitions:'Competitions',nav_show_office_classes:'Classes',nav_show_office_entries:'Entries',nav_show_office_judge:'Judge Panel',nav_show_office_results:'Live Results',
-    nav_users:'Users & Permissions',nav_notifications:'Notifications',nav_audit:'Audit Log',nav_tools:'Tools',
+    nav_show_office:'Overview',nav_shows:'Shows',nav_competitions:'Competitions',nav_show_office_classes:'Classes',nav_show_office_entries:'Entries',nav_show_office_judge:'Judge Panel',nav_show_office_results:'Live Results',
+    nav_users:'Users & Permissions',nav_settings:'Settings',nav_notifications:'Notifications',nav_audit:'Audit Log',nav_tools:'Tools',
     dashNetProfit:'Stable net profit',dashCollected:'Income collected',dashPaidExp:'Expenses paid',dashPendingInc:'Pending income',dashUnpaidExp:'Unpaid expenses',dashRecent:'Recent activity',dashAllTime:'All time',dashNoRecords:'No records',dashMore:'more than',dashLess:'less than',dashThisMonth:'This month',language:'العربية',
     dash_dashboard:'Dashboard',dash_income:'Income',dash_expenses:'Expenses',dash_overdue:'Overdue',dash_horses:'Horses',dash_breeding:'Breeding',dash_bookings:'Bookings',dash_notifications:'Notifications',dash_schedule:'Schedule',dash_instructors:'Instructors',
     homeTrainingTitle:'Horse Riding Training',homeTrainingSub:'Private and group sessions for beginners and advanced riders',registerNow:'🎯 Register Now',
@@ -64,8 +64,8 @@ const CCE_I18N={
     hdrTitle:'نادي الريف للفروسية',grp_finance:'المالية',grp_operations:'العمليات',grp_horses:'الخيل',grp_showoffice:'البطولات',grp_management:'الإدارة',
     nav_dashboard:'الملخص',nav_income:'الدخل',nav_expenses:'المصروفات',nav_overdue:'المتأخرات',nav_receipts:'الإيصالات',nav_reports:'التقارير',nav_bookings:'الحجوزات',nav_schedule:'الجدول',nav_instructors:'المدربون',
     nav_horses:'الخيل',nav_health:'صحة الخيل',nav_movement:'الحركة والعرج',nav_breeding:'التناسل',nav_paddocks:'البادوك',nav_bran:'النخالة',
-    nav_show_office:'نظرة عامة',nav_competitions:'المسابقات',nav_show_office_classes:'الأشواط',nav_show_office_entries:'التسجيلات',nav_show_office_judge:'لجنة التحكيم',nav_show_office_results:'النتائج المباشرة',
-    nav_users:'المستخدمون والصلاحيات',nav_notifications:'التنبيهات',nav_audit:'سجل التعديلات',nav_tools:'الأدوات',
+    nav_show_office:'نظرة عامة',nav_shows:'البطولات',nav_competitions:'المسابقات',nav_show_office_classes:'الأشواط',nav_show_office_entries:'التسجيلات',nav_show_office_judge:'لجنة التحكيم',nav_show_office_results:'النتائج المباشرة',
+    nav_users:'المستخدمون والصلاحيات',nav_settings:'الإعدادات',nav_notifications:'التنبيهات',nav_audit:'سجل التعديلات',nav_tools:'الأدوات',
     dashNetProfit:'صافي ربح الإسطبل',dashCollected:'الدخل المحصّل',dashPaidExp:'المصروفات المدفوعة',dashPendingInc:'دخل معلّق',dashUnpaidExp:'مصروفات غير مدفوعة',dashRecent:'آخر الحركات',dashAllTime:'كل الفترات',dashNoRecords:'لا توجد سجلات',dashMore:'أكثر من',dashLess:'أقل من',dashThisMonth:'هذا الشهر',language:'English',
     dash_dashboard:'لوحة التحكم',dash_income:'الإيرادات',dash_expenses:'المصروفات',dash_overdue:'المتأخرات',dash_horses:'الخيل',dash_breeding:'التناسل',dash_bookings:'الحجوزات',dash_notifications:'التنبيهات',dash_schedule:'الجدول',dash_instructors:'المدربون',
     homeTrainingTitle:'تدريب ركوب الخيل',homeTrainingSub:'للمبتدئين والمحترفين — حصص فردية وجماعية',registerNow:'🎯 التسجيل الآن',
@@ -132,6 +132,7 @@ function applyLanguage(lang){
   if(window.CCE&&CCE.bran)CCE.bran.render();
   if(window.CCE&&CCE.movement)CCE.movement.render();
   if(document.getElementById('dashHero')&&typeof income!=='undefined'&&(income.length||expenses.length))try{buildDash();}catch(e){}
+  if(currentPage==='dashboard'&&window.cceDashPage&&typeof renderInnerTabs==='function')renderInnerTabs(window.cceDashPage);
   if(window.CCE&&CCE.i18nDom)CCE.i18nDom.refresh();
   tagArabicLeafText();
 }
@@ -297,12 +298,54 @@ function logoutAdmin() {
 // DASHBOARD INTERNAL NAV
 // ══════════════════════════════════════════════════════════
 const DASH_GROUPS={
-  finance:['dashboard','income','expenses','overdue','receipts','reports'],
-  operations:['bookings','schedule','instructors'],
-  horses:['horses','health','movement','breeding','paddocks','bran'],
+  finance:['dashboard','income','receipts','expenses','overdue','reports'],
+  operations:['schedule','bookings','instructors','paddocks'],
+  horses:['horses','health','movement','breeding','bran'],
   showoffice:['show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results'],
   management:['users','notifications','audit','tools']
 };
+// v4.56.0: 25 sub-tabs became 14. Close pages share one tab and switch
+// between each other with a row of inner tabs at the top of the page.
+// The first page of each list owns the tab in the sub-nav.
+const INNER_TABS={
+  income:['income','receipts'],
+  schedule:['schedule','bookings'],
+  health:['health','movement'],
+  'show-office':['show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results'],
+  users:['users','notifications','audit','tools']
+};
+window.CCE_INNER_TABS=INNER_TABS;
+function innerTabParent(id){
+  for(const [parent,pages] of Object.entries(INNER_TABS)) if(pages.includes(id)) return parent;
+  return id;
+}
+function renderInnerTabs(id){
+  const parent=innerTabParent(id);
+  const section=document.getElementById('page-'+(id==='dashboard'?'main-dashboard':id));
+  if(!section)return;
+  section.querySelectorAll(':scope > .inner-tabs').forEach(n=>n.remove());
+  const can=typeof window.cceCanOpenDashPage==='function'?window.cceCanOpenDashPage:()=>true;
+  const pages=(INNER_TABS[parent]||[]).filter(can);
+  if(pages.length<2)return;
+  const bar=document.createElement('div');
+  bar.className='inner-tabs';
+  bar.setAttribute('role','tablist');
+  pages.forEach(page=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='inner-tab'+(page===id?' active':'');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected',page===id?'true':'false');
+    const icon=document.querySelector('#nav-'+page+' .nv-ic');
+    if(icon){const ic=document.createElement('span');ic.className='nv-ic';ic.setAttribute('aria-hidden','true');ic.textContent=icon.textContent;b.appendChild(ic);}
+    b.appendChild(document.createTextNode(t('nav_'+page.replace(/-/g,'_'))));
+    const badge=page==='bookings'?(booking_requests||[]).filter(r=>String(r.status||'').toLowerCase()==='requested').length:0;
+    if(badge){const s=document.createElement('span');s.className='inner-tab-badge';s.textContent=badge;b.appendChild(s);}
+    b.onclick=()=>showDashPage(page,document.getElementById('nav-'+parent));
+    bar.appendChild(b);
+  });
+  section.prepend(bar);
+}
 function dashGroupForPage(id){
   for(const [group,pages] of Object.entries(DASH_GROUPS)) if(pages.includes(id)) return group;
   return 'finance';
@@ -312,10 +355,12 @@ function updateDashGroupedNav(id){
   window.cceDashPage=id;
   if(typeof updateHeaderLanguage==='function')updateHeaderLanguage();
   document.querySelectorAll('.nav-group-btn').forEach(b=>b.classList.toggle('active',b.id==='dash-group-'+group));
+  const parent=innerTabParent(id);
   document.querySelectorAll('#dashSubNav .nav-btn').forEach(b=>{
-    const inGroup=b.dataset.dashGroup===group;
+    const page=b.id.replace(/^nav-/,'');
+    const inGroup=b.dataset.dashGroup===group&&innerTabParent(page)===page;
     b.classList.toggle('sub-hidden',!inGroup);
-    b.classList.toggle('active',b.id==='nav-'+id);
+    b.classList.toggle('active',b.id==='nav-'+parent);
   });
 }
 function showDashGroup(group){
@@ -327,8 +372,9 @@ function showDashPage(id, btn) {
   document.querySelectorAll('#dashSubNav .nav-btn').forEach(b=>b.classList.remove('active'));
   const el = document.getElementById('page-'+( id==='dashboard'?'main-dashboard':id ));
   if(el) el.classList.add('active');
-  const nb=btn||document.getElementById('nav-'+id);if(nb)nb.classList.add('active');
+  const nb=document.getElementById('nav-'+innerTabParent(id));if(nb)nb.classList.add('active');
   updateDashGroupedNav(id);
+  renderInnerTabs(id);
   if(id==='reports') renderAdvancedReports();
   if(id==='receipts') renderReceipts();
   if(id==='health') renderHorseHealth();
@@ -466,14 +512,7 @@ function populateDashPeriodFilters(){
   const years=[...new Set(keys.map(k=>k.slice(0,4)))].sort();
   ySel.innerHTML='<option value="">All Years</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');
   mSel.innerHTML='<option value="">All Months</option>'+MN.slice(1).map((name,i)=>`<option value="${String(i+1).padStart(2,'0')}">${name}</option>`).join('');
-  if(!window.cceDashPeriodSet && keys.length){
-    // First open lands on the current month; "All Years / All Months" stay one tap away.
-    window.cceDashPeriodSet=true;
-    const now=currentMonthKey();
-    if(!years.includes(now.slice(0,4))) ySel.insertAdjacentHTML('beforeend',`<option value="${now.slice(0,4)}">${now.slice(0,4)}</option>`);
-    ySel.value=now.slice(0,4); mSel.value=now.slice(5,7);
-    return;
-  }
+  // Opens on All Years / All Months (user's choice, v4.56.0); "This month" is one tap away.
   if(years.includes(curY)) ySel.value=curY;
   if(curM) mSel.value=curM;
 }
@@ -644,10 +683,24 @@ function alertConflicts(conflicts){
 // DASHBOARD SCRIPT (from dashboard.html)
 // ══════════════════════════════════════════════════════════
 
+// The Excel library (~900KB) loads only when an Excel backup is asked for.
+let xlsxLoading=null;
+function ensureXlsx(){
+  if(window.XLSX)return Promise.resolve(window.XLSX);
+  if(!xlsxLoading)xlsxLoading=new Promise((resolve,reject)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    sc.onload=()=>resolve(window.XLSX);
+    sc.onerror=()=>{xlsxLoading=null;reject(new Error('Could not load the Excel library. Check the connection and try again.'));};
+    document.head.appendChild(sc);
+  });
+  return xlsxLoading;
+}
 async function downloadBackup(){
   const btn=document.getElementById('backupBtn');
   btn.textContent='⏳ Preparing...';btn.disabled=true;
   try{
+    await ensureXlsx();
     // Fetch all data
     const moduleBackupProviders=Object.entries(window.CCE?.backupProviders||{});
     const [inc,exp,hor,bre,moduleBackups]=await Promise.all([
@@ -826,80 +879,88 @@ async function checkAndCreateLiveryNotifications(){
 
 // ── One-time seeding of horse End Dates (runs once per browser) ──
 
+// Loads every table in parallel. The first load shows the loading screen;
+// later refreshes (after a save, or every 10 minutes) run quietly in the
+// background so the page you are working on stays put (v4.56.0).
+let loadAllRunning=null;
 async function loadAll(){
   if(!isAdminAuthed()){
     const ov0=document.getElementById('loadingOverlay');
     if(ov0) ov0.style.display='none';
     return;
   }
+  if(loadAllRunning)return loadAllRunning;
+  loadAllRunning=runLoadAll().finally(()=>{loadAllRunning=null;});
+  return loadAllRunning;
+}
+async function runLoadAll(){
+  const firstLoad=!(income.length||expenses.length||horses.length);
   const ov=document.getElementById('loadingOverlay');
   const msg=document.getElementById('loadingMsg');
-  ov.style.display='flex';
-  const dbg = document.getElementById('debugInfo');
-  const setMsg = (m,d='') => { msg.textContent=m; if(d&&dbg) dbg.textContent=d; };
-  
+  const dbg=document.getElementById('debugInfo');
+  const sync=document.getElementById('syncStatus');
+  const setMsg=(m,d='')=>{if(msg)msg.textContent=m;if(d&&dbg)dbg.textContent=d;};
+  if(firstLoad&&ov){
+    ov.style.display='flex';
+    const spin=document.getElementById('spinner');if(spin)spin.style.display='';
+    const retry=document.getElementById('retryBtn');if(retry)retry.style.display='none';
+  }
+  if(sync)sync.textContent='\u27F3';
   try{
-    setMsg('Step 1: Checking connection...','Testing network...');
-    
-    // Simple fetch test with 12s timeout
-    const ctrl = new AbortController();
-    const tid  = setTimeout(()=>ctrl.abort(), 12000);
-    let testRes;
-    try {
-      testRes = await fetch(`${SB_URL}/rest/v1/income?select=id&limit=1`, {headers:HDR, signal:ctrl.signal});
-      clearTimeout(tid);
-    } catch(fetchErr) {
-      clearTimeout(tid);
-      if(fetchErr.name==='AbortError') throw new Error('Timeout after 12s — slow connection?');
-      throw new Error('Network error: '+fetchErr.message);
-    }
-    
-    if(!testRes.ok) throw new Error('Auth error '+testRes.status+' — check API key');
-    setMsg('Step 2: Loading income...','Connection OK ✓');
-    
-    income   = await sbGetAll('income',  'select=*');
+    setMsg('Loading data...','Income, expenses, horses, breeding, schedule, instructors and health load together');
+    const [inc,exp,hor,bre,sch,ins,healthLoaded]=await Promise.all([
+      sbGetAll('income','select=*'),
+      sbGetAll('expenses','select=*'),
+      sbGetAll('horses','select=*'),
+      sbGetAll('breeding','select=*'),
+      sbGetAll('schedule','select=*&order=date.asc,start_time.asc'),
+      sbGet('instructors','select=*&order=name.asc'),
+      CCE.health.load()
+    ]);
+    income=inc;expenses=exp;breeding=bre;schedule_data=sch;instructors_data=ins;
     normalizeLoadedPaymentStatuses(income);
-    setMsg('Step 3: Loading expenses...',income.length+' income records loaded');
-    
-    expenses = await sbGetAll('expenses','select=*');
     normalizeLoadedPaymentStatuses(expenses);
     // Normalize category labels for display and filters only; no DB migrations run at startup.
     expenses.forEach(r=>{r.category=normalizeActivityCategory(r.category);});
     income.forEach(r=>{r.activity=normalizeActivityCategory(r.activity);});
-    setMsg('Step 4: Loading horses...',expenses.length+' expenses loaded');
-    
-    horses   = await sbGetAll('horses',  'select=*');
-    if(window.CCE&&CCE.store)CCE.store.set('horses',horses);
-    setMsg('Step 5: Loading breeding...',horses.length+' horses loaded');
-    
-    breeding = await sbGetAll('breeding','select=*');
-    setMsg('Step 6: Loading schedule...',breeding.length+' breeding records loaded');
-
-    schedule_data = await sbGetAll('schedule','select=*&order=date.asc,start_time.asc');
-    setMsg('Step 7: Loading instructors...',schedule_data.length+' schedule records loaded');
-
-    instructors_data = await sbGet('instructors','select=*&order=name.asc');
-    setMsg('Step 8: Loading horse health...',instructors_data.length+' instructors loaded');
-    const healthLoaded=await CCE.health.load();
     horse_health_profiles=healthLoaded.profiles;
     horse_health_events=healthLoaded.events;
-    horses=CCE.health.mergeCompletedSummaries(horses,horse_health_events);
+    horses=CCE.health.mergeCompletedSummaries(hor,horse_health_events);
+    if(window.CCE&&CCE.store)CCE.store.set('horses',horses);
     deriveHealthCollections();
-    setMsg('Done!',horse_health_profiles.length+' health profiles and '+horse_health_events.length+' events loaded');
+    setMsg('Done!',income.length+' income, '+expenses.length+' expenses, '+horses.length+' horses loaded');
 
-    document.getElementById('syncStatus').textContent='\u2713 '+new Date().toLocaleTimeString('en-GB');
+    if(sync)sync.textContent='\u2713 '+new Date().toLocaleTimeString('en-GB');
     await checkAndCreateLiveryNotifications();
-    populateDashPeriodFilters();buildDash();buildAlerts();renderIncome();renderExpenses();renderHorses();renderBreeding();renderOverdue();renderBookings();renderSchedule();renderInstructors();renderAuditLog();renderAdvancedReports();renderReceipts();renderHorseHealth();renderToolsPanel();populateLists();initNotifications();checkScheduledNotifications();dailyBackupSnapshot();
-    ov.style.display='none';
-
+    // Pages that are cheap or feed other screens render now; the heavy ones
+    // (reports, receipts, health, tools, audit) render when they are opened.
+    populateDashPeriodFilters();buildDash();buildAlerts();renderIncome();renderExpenses();renderHorses();renderBreeding();renderOverdue();renderBookings();renderSchedule();renderInstructors();populateLists();initNotifications();checkScheduledNotifications();
+    renderOpenDeferredPage();
+    if(ov)ov.style.display='none';
   }catch(e){
     console.error('Load error:',e);
-    setMsg('&#10007; '+userSafeError(e),'Tap Retry to try again');
+    if(sync)sync.textContent='\u2717 Error';
+    if(!firstLoad){
+      // A background refresh keeps the data already on screen.
+      if(typeof window.cceToast==='function')window.cceToast('⚠️ '+userSafeError(e));
+      return;
+    }
+    setMsg('\u2717 '+userSafeError(e),'Tap Retry to try again');
     if(dbg) dbg.style.color='#ff9999';
     document.getElementById('spinner').style.display='none';
     document.getElementById('retryBtn').style.display='block';
-    document.getElementById('syncStatus').textContent='\u2717 Error';
   }
+}
+const DEFERRED_PAGE_RENDER={
+  reports:()=>renderAdvancedReports(),
+  receipts:()=>renderReceipts(),
+  health:()=>renderHorseHealth(),
+  tools:()=>renderToolsPanel(),
+  audit:()=>renderAuditLog()
+};
+function renderOpenDeferredPage(){
+  const id=window.cceDashPage;
+  if(currentPage==='dashboard'&&DEFERRED_PAGE_RENDER[id])DEFERRED_PAGE_RENDER[id]();
 }
 function showPage(id,btn){
   showDashPage(id,btn);
@@ -5178,219 +5239,8 @@ function resetLease(){
 
 
 
-// ══════════════════════════════════════════════════════════
-// ADVANCED REPORTS / RECEIPTS / BACKUP / HEALTH / TOOLS
-// ══════════════════════════════════════════════════════════
-function monthKeyFromDate(d){return String(d||'').slice(0,7);}
-function currentMonthKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
-function previousMonthKey(k=currentMonthKey()){
-  const [y,m]=k.split('-').map(Number); const d=new Date(y,m-2,1);
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-}
-function periodStatsForMonth(k,maxDay=null){
-  const inPeriod=r=>monthKeyFromDate(r.date)===k&&(!maxDay||parseInt(String(r.date).slice(8,10),10)<=maxDay);
-  const inc=income.filter(inPeriod);
-  const exp=expenses.filter(inPeriod);
-  const grossCollected=calcGrossIncomeReceived(inc);
-  const cashRevenue=calcIncomeReceived(inc);
-  const instructorShares=calcInstructorShares(inc);
-  const paidExp=calcPaidExpenses(exp);
-  const pendingIncome=calcIncomePending(inc);
-  const unpaidExp=calcPendingAmount(exp);
-  const netCash=cashRevenue-paidExp;
-  const expected=(inc.reduce((s,r)=>s+incomeStableExpected(r),0))-exp.reduce((s,r)=>s+moneyNum(r.amount_bd),0);
-  const collectionBase=inc.reduce((s,r)=>s+moneyNum(r.amount_bd),0);
-  return {inc,exp,grossCollected,cashRevenue,instructorShares,paidExp,pendingIncome,unpaidExp,netCash,expected,collectionBase,collectionRate:collectionBase?grossCollected/collectionBase*100:0,expenseRatio:cashRevenue?paidExp/cashRevenue*100:0};
-}
-function pctDelta(cur,prev){ if(!prev) return cur?'+100%':'0%'; const v=((cur-prev)/Math.abs(prev))*100; return (v>=0?'+':'')+v.toFixed(1)+'%';}
-function topBy(rows,keyFn,valFn,n=8){const m={};rows.forEach(r=>{const k=normalizeActivityCategory(keyFn(r));m[k]=(m[k]||0)+(valFn(r)||0);});return Object.entries(m).sort(([,a],[,b])=>b-a).slice(0,n);}
-function renderMiniTable(rows,title,color='var(--ink,#1E2B4A)'){
-  const content=rows.length?rows.map(([k,v],i)=>`<div class="report-rank-row"><span class="report-rank">${i+1}</span><span class="report-rank-name">${esc(k)}</span><strong class="report-rank-value">${BD(v)}</strong></div>`).join(''):'<p class="report-no-data">No data</p>';
-  return `<div class="report-list-card"><div class="report-list-title" style="--report-accent:${color}">${title}</div><div class="report-rank-list">${content}</div></div>`;
-}
-function renderAdvancedReports(){
-  const el=document.getElementById('advancedReports'); if(!el)return;
-  const curK=currentMonthKey(), prevK=previousMonthKey(curK);
-  // Fair comparison: the running month against the same days of last month.
-  const today=new Date().getDate();
-  const cur=periodStatsForMonth(curK), prev=periodStatsForMonth(prevK,today);
-  const prevLabel=`1–${today} ${MN[parseInt(prevK.slice(5,7),10)]}`;
-  const topCustomers=topBy(income,r=>(r.customer_name||'').split('|')[0].trim(),r=>moneyNum(r.paid_bd),10);
-  const topServices=topBy(income,r=>r.activity,r=>incomeStableShare(r),10);
-  const topExpenses=topBy(expenses,r=>r.category,r=>calcPaidExpenseAmount(r),10);
-  const svcProfit=Object.entries(income.reduce((m,r)=>{const k=normalizeActivityCategory(r.activity);m[k]=(m[k]||0)+incomeStableShare(r);return m;},{})).map(([k,v])=>[k, v-(expenses.filter(x=>normalizeActivityCategory(x.category)===k).reduce((s,x)=>s+calcPaidExpenseAmount(x),0))]).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  const metric=(tone,label,value,sub,icon)=>`<article class="report-metric ${tone}"><div class="report-metric-icon">${icon}</div><div class="report-metric-copy"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div></article>`;
-  el.innerHTML=`
-    <div class="report-metrics">
-      ${metric('positive','Stable cash profit',BD(cur.netCash),`vs ${prevLabel}: ${pctDelta(cur.netCash,prev.netCash)}`,'↗')}
-      ${metric('navy','Gross collected',BD(cur.grossCollected),'Full customer payments before training split','◎')}
-      ${metric('gold','Instructor shares',BD(cur.instructorShares),'Immediate 50% of paid training cash','½')}
-      ${metric('navy','Expected profit',BD(cur.expected),'Includes pending and unpaid totals','◎')}
-      ${metric('gold','Collection rate',cur.collectionRate.toFixed(1)+'%','Cash received from invoiced value','✓')}
-      ${metric('danger','Expense ratio',cur.expenseRatio.toFixed(1)+'%','Paid expenses against cash revenue','%')}
-      ${metric('soft','Pending income',BD(cur.pendingIncome),'Remaining to collect','◷')}
-      ${metric('soft','Unpaid expenses',BD(cur.unpaidExp),'Remaining to pay','!')}
-    </div>
-    <div class="report-insight-strip">
-      <div><span>Current month</span><strong>${curK}</strong></div>
-      <p>Prioritize collections when pending income rises, and review service profitability before expanding costs.</p>
-    </div>
-    <div class="report-grid">
-      <section class="report-panel">${renderMiniTable(topCustomers,'Top Customers — Paid','var(--green)')}</section>
-      <section class="report-panel">${renderMiniTable(topServices,'Top Services — Stable Revenue','var(--amber)')}</section>
-      <section class="report-panel">${renderMiniTable(topExpenses,'Top Expense Categories','var(--red)')}</section>
-      <section class="report-panel">${renderMiniTable(svcProfit,'Estimated Service Profit','var(--ink,#1E2B4A)')}</section>
-    </div>`;
-}
-function receiptNo(r){return 'CCE-'+String(r.date||'0000-00-00').replace(/-/g,'')+'-'+String(r.id||'').padStart(5,'0');}
-function receiptHtml(r,mode='receipt'){
-  const total=moneyNum(r.amount_bd), paid=moneyNum(r.paid_bd), remaining=Math.max(0,total-paid);
-  const qr=encodeURIComponent(receiptNo(r));
-  return `<div style="font-family:Arial,sans-serif;color:var(--ink,#1E2B4A);max-width:760px;margin:auto;padding:24px;border:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));border-radius:14px">
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid var(--gold,#C9A24C);padding-bottom:12px;margin-bottom:16px">
-      <div><h2 style="margin:0">Country Club Equestrian</h2><div style="color:var(--muted,#7A8399)">Receipt / إيصال</div></div>
-      <div style="text-align:right"><strong>${receiptNo(r)}</strong><br><span style="color:var(--muted,#7A8399)">${fmt(r.date)}</span></div>
-    </div>
-    <table style="width:100%;border-collapse:collapse;margin-bottom:16px"><tbody>
-      <tr><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">Customer</td><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));font-weight:bold">${esc(r.customer_name||'—')}</td></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">Horse</td><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.horse_name||'—')}</td></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">Service</td><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.activity||'—')}</td></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">Due Date</td><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${fmt(r.due_date)}</td></tr>
-    </tbody></table>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
-      <div style="background:color-mix(in srgb,#F6F2E8 var(--tint,100%),var(--surface,#fff));padding:12px;border-radius:10px"><div style="font-size:12px;color:var(--muted,#7A8399)">Total</div><strong>${BD(total)}</strong></div>
-      <div style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));padding:12px;border-radius:10px"><div style="font-size:12px;color:var(--muted,#7A8399)">Paid</div><strong>${BD(paid)}</strong></div>
-      <div style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));padding:12px;border-radius:10px"><div style="font-size:12px;color:var(--muted,#7A8399)">Remaining</div><strong>${BD(remaining)}</strong></div>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
-      <div style="font-size:12px;color:var(--muted,#7A8399);line-height:1.7">Thank you for choosing Country Club Equestrian.<br>شكراً لاختياركم نادي الريف للفروسية.</div>
-      <img alt="QR" style="width:96px;height:96px;border:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${qr}">
-    </div>
-  </div>`;
-}
-function printReceipt(id){const r=income.find(x=>String(x.id)===String(id));if(!r)return;const w=window.open('','_blank');w.document.write('<html><head><title>'+receiptNo(r)+'</title></head><body>'+receiptHtml(r)+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();}
-async function whatsappReceipt(id){const r=income.find(x=>String(x.id)===String(id));if(!r)return;let phone=findContactForIncome(r);if(!phone){const entered=await ccePrompt('Enter WhatsApp number (e.g. 39001234):');if(!entered)return;phone=waPhone(entered);}if(!phone){alert('Invalid phone number');return;}const total=moneyNum(r.amount_bd),paid=moneyNum(r.paid_bd),rem=Math.max(0,total-paid);const msg='🐴 *Country Club Equestrian*\nReceipt: '+receiptNo(r)+'\nCustomer: '+(r.customer_name||'—')+'\nService: '+(r.activity||'—')+(r.horse_name?' — '+r.horse_name:'')+'\nTotal: '+BD(total)+'\nPaid: '+BD(paid)+'\nRemaining: '+BD(rem)+'\nThank you 🙏';window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');}
-function renderReceipts(){
-  const el=document.getElementById('receiptsTable'); if(!el)return;
-  const q=(document.getElementById('receiptSearch')?.value||'').toLowerCase(); const st=document.getElementById('receiptStatusFilter')?.value||'';
-  const rows=[...income].reverse().filter(r=>(!st||r.status===st)&&(!q||[r.customer_name,r.horse_name,r.activity,r.notes,receiptNo(r)].join(' ').toLowerCase().includes(q))).slice(0,200);
-  if(!rows.length){el.innerHTML='<p style="color:var(--muted);padding:12px">No receipts found</p>';return;}
-  el.innerHTML='<table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Horse</th><th>Service</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Actions</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><strong>${receiptNo(r)}</strong></td><td>${fmt(r.date)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td>${esc(r.activity||'—')}</td><td>${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td>${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="printReceipt(${r.id})">Print/PDF</button> <button class="action-btn" style="background:#25D366;color:#fff" onclick="whatsappReceipt(${r.id})">WhatsApp</button></td></tr>`).join('')+'</tbody></table>';
-}
-async function openCustomerStatement(){
-  const name=await ccePrompt('Customer name contains:'); if(!name)return;
-  const rows=income.filter(r=>(r.customer_name||'').toLowerCase().includes(name.toLowerCase())).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  if(!rows.length){alert('No records found');return;}
-  const total=rows.reduce((s,r)=>s+moneyNum(r.amount_bd),0), paid=rows.reduce((s,r)=>s+moneyNum(r.paid_bd),0), rem=Math.max(0,total-paid);
-  const html=`<div style="font-family:Arial,sans-serif;padding:24px"><h2>Country Club Equestrian — Customer Statement</h2><p><strong>Customer:</strong> ${esc(name)}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Date</th><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Service</th><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Horse</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Total</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Paid</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Remaining</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${fmt(r.date)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.activity||'')}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.horse_name||'')}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(r.amount_bd)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(r.paid_bd)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(calcRemaining(r))}</td></tr>`).join('')}</tbody></table><h3>Total: ${BD(total)} &nbsp; Paid: ${BD(paid)} &nbsp; Remaining: ${BD(rem)}</h3></div>`;
-  const w=window.open('','_blank');w.document.write('<html><head><title>Customer Statement</title></head><body>'+html+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();
-}
-function asCsv(rows){
-  if(!rows.length)return '';
-  const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];
-  const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  return keys.map(cell).join(',')+'\n'+rows.map(r=>keys.map(k=>cell(r[k])).join(',')).join('\n');
-}
-function downloadTextFile(name,text,type='application/json'){
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
-}
-async function backupObject(){
-  if(!window.CCE?.backupRuntime)throw new Error('Backup runtime is unavailable.');
-  return window.CCE.backupRuntime.createJsonBackup({app:'Country Club Equestrian',version:'4.38.0',created_at:new Date().toISOString(),income,expenses,horses,breeding,schedule:schedule_data,instructors:instructors_data,booking_requests,audit_logs:readAuditLog()});
-}
-async function downloadJsonBackup(){
-  try{
-    const data=await backupObject();
-    downloadTextFile('CCE_Backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json');
-    queueAudit('export','backup','json',null,{rows:income.length+expenses.length+horses.length,modules:Object.keys(data.modules||{})});
-  }catch(error){alert('Backup failed: '+userSafeError(error));}
-}
-function exportCsvBundle(){
-  downloadTextFile('CCE_income.csv',asCsv(income),'text/csv');
-  downloadTextFile('CCE_expenses.csv',asCsv(expenses),'text/csv');
-  downloadTextFile('CCE_horses.csv',asCsv(horses),'text/csv');
-  downloadTextFile('CCE_schedule.csv',asCsv(schedule_data),'text/csv');
-  queueAudit('export','backup','csv',null,{tables:4});
-}
-async function dailyBackupSnapshot(){
-  try{
-    const today=new Date().toISOString().slice(0,10), last=localStorage.getItem('cce_daily_snapshot_date');
-    if(last===today)return;
-    localStorage.setItem('cce_daily_snapshot',JSON.stringify(await backupObject()));
-    localStorage.setItem('cce_daily_snapshot_date',today);
-  }catch(error){console.warn('[CCE] daily backup aborted',error?.message||error);}
-}
-function downloadLocalDailySnapshot(){
-  const snap=localStorage.getItem('cce_daily_snapshot'); if(!snap){alert('No local snapshot found yet. Open dashboard after loading data to create one.');return;}
-  downloadTextFile('CCE_Local_Daily_Snapshot_'+(localStorage.getItem('cce_daily_snapshot_date')||'latest')+'.json',snap,'application/json');
-}
-let restoreInProgress=false;
-async function restoreBackupFile(input){
-  // Two overlapping restores each append a full copy of the backup.
-  if(restoreInProgress){alert('A restore is already running. Please wait for it to finish.');if(input)input.value='';return;}
-  restoreInProgress=true;
-  if(input)input.disabled=true;
-  try{await runRestoreBackupFile(input);}
-  finally{restoreInProgress=false;if(input){input.disabled=false;input.value='';}}
-}
-async function runRestoreBackupFile(input){
-  const file=input.files&&input.files[0]; if(!file)return;
-  const text=await file.text(); let data;
-  try{data=JSON.parse(text);}catch(e){alert('Invalid JSON backup');return;}
-  let restorePlan;
-  try{restorePlan=window.CCE?.backupRestore?.plan(data);}catch(error){alert('Invalid backup: '+userSafeError(error));return;}
-  if(!restorePlan){alert('Backup restore service is unavailable.');return;}
-  const scope=[
-    restorePlan.tables.length?restorePlan.tables.length+' legacy table(s)':'',
-    restorePlan.modules.length?restorePlan.modules.length+' module(s)':''
-  ].filter(Boolean).join(' and ');
-  if(!await cceConfirm('Restore will add missing records from '+scope+' to Supabase. Records that already exist (same ID) are skipped, so nothing is duplicated and existing data is not deleted or changed. Legacy tables are best-effort and may partially complete. Continue?'))return;
-  let result;
-  try{result=await window.CCE.backupRestore.execute(restorePlan);}catch(error){alert('Restore failed: '+userSafeError(error));return;}
-  const moduleImported=result.modules.reduce((sum,item)=>sum+Number(item.imported||0),0);
-  const moduleDuplicates=result.modules.reduce((sum,item)=>sum+Number(item.duplicates||0),0);
-  const imported=result.legacy.imported+moduleImported;
-  queueAudit('restore','backup','json',null,{legacy:result.legacy,modules:result.modules,ignored_modules:result.ignoredModules,count:imported,module_duplicates:moduleDuplicates});
-  const moduleDetail=result.modules.map(item=>{
-    const label=item.module==='showOffice'?'Show Office':String(item.module||'Module');
-    const entities=item.entities&&typeof item.entities==='object'
-      ? Object.entries(item.entities).map(([name,summary])=>`${name}: ${summary.imported} imported, ${summary.duplicates} duplicates`).join('; ')
-      : '';
-    return `${label}: ${item.imported} imported, ${item.duplicates} duplicate${item.duplicates===1?'':'s'} skipped.${entities?' '+entities+'.':''}`;
-  }).join('\n');
-  const legacyDetail=(result.legacy.duplicates?`\nAlready existed (skipped): ${result.legacy.duplicates}.`:'')
-    +(result.legacy.failed?`\nLegacy rows failed: ${result.legacy.failed}. Legacy table restore is best-effort; review the console for row errors.`:'');
-  alert('Restore completed. Imported '+imported+' rows.'+legacyDetail+(moduleDetail?'\n'+moduleDetail:''));
-  await loadAll();
-}
-function renderToolsPanel(){
-  const el=document.getElementById('toolsPanel'); if(!el)return;
-  const authStatus=hasSupabaseSession()?'Supabase Auth session active':'Emergency static login / anon API mode';
-  const lastSnap=localStorage.getItem('cce_daily_snapshot_date')||'Not created yet';
-  el.innerHTML=`
-    <div class="stats-grid" style="margin-bottom:14px">
-      <div class="stat-card navy"><div class="stat-label">Security Mode</div><div class="stat-value" style="font-size:18px">${esc(authStatus)}</div><div class="stat-sub">Data access is controlled by Supabase row-level security</div></div>
-      <div class="stat-card green"><div class="stat-label">Loaded Rows</div><div class="stat-value">${income.length+expenses.length+horses.length+schedule_data.length}</div><div class="stat-sub">income / expenses / horses / schedule</div></div>
-      <div class="stat-card amber"><div class="stat-label">Local Daily Snapshot</div><div class="stat-value" style="font-size:20px">${esc(lastSnap)}</div><div class="stat-sub">created when dashboard opens</div></div>
-    </div>
-    <div class="two-col">
-      <div class="card" style="box-shadow:none;border:1px solid var(--line,#E3D9C6)">
-        <div class="card-title">Backup / Export</div>
-        <div class="btn-row"><button class="btn btn-green" onclick="downloadJsonBackup()">Download JSON Backup</button><button class="btn btn-amber" onclick="downloadBackup()">Download Excel Backup</button><button class="btn btn-navy" onclick="exportCsvBundle()">Export CSV</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="downloadLocalDailySnapshot()">Download Daily Snapshot</button></div>
-      </div>
-      <div class="card" style="box-shadow:none;border:1px solid var(--line,#E3D9C6)">
-        <div class="card-title">Restore</div>
-        <p style="font-size:12px;color:var(--muted);line-height:1.6">Show Office restore is atomic. Legacy tables are best-effort and may be partially restored. Existing rows are not deleted.</p>
-        <input type="file" accept="application/json,.json" onchange="restoreBackupFile(this)">
-      </div>
-    </div>
-    <div class="card" style="box-shadow:none;border:1px solid var(--line,#E3D9C6);margin-top:14px">
-      <div class="card-title">Supabase Auth / RLS</div>
-      <p style="font-size:12px;color:var(--muted);line-height:1.7">Create users in Supabase Auth, insert roles in <code>app_users</code>, then enable the SQL policies from the supplied migration file. Once RLS is enabled, use email + password on the admin login screen.</p>
-      <button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:9px 14px" onclick="downloadRlsSql()">Download RLS SQL</button>
-    </div>`;
-}
-function downloadRlsSql(){downloadTextFile('supabase_auth_rls_setup.sql',window.CCE_RLS_SQL||'-- RLS SQL file is included separately.','text/sql');}
+// Advanced reports, receipts, backup/restore and the tools page live in
+// src/modules/finance/reports-tools.js (moved out of this file in v4.56.0).
 // ══════════════════════════════════════════════════════════
 // PWA — Service Worker & Install Prompt
 // ══════════════════════════════════════════════════════════
@@ -5399,7 +5249,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4550', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4560', {scope:'./'})
       .then(reg => {
 
         reg.update();
