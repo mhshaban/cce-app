@@ -85,7 +85,7 @@
 /* Small round icon buttons */
 :root body .modal-close,:root body #alertsPanel .alerts-panel-header button{border-radius:50%!important}
 
-/* ───────────────────────── 3. Phone header ───────────────────────── */
+/* ───────────────────────── 3. Header (all widths) ───────────────────────── */
 .cce-header-more{display:none!important}
 .cce-more-menu{
   position:fixed;z-index:10050;min-width:210px;padding:6px;
@@ -102,7 +102,26 @@
 .cce-more-ic{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px}
 .cce-more-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-@media (max-width:700px){
+/* Same header on every width (v4.57.1): light bar, logo, group over page title, bell + "⋯" */
+html body.member-authenticated #globalHeader.cce-workspace-header{
+  background:var(--page)!important;background-color:var(--page)!important;background-image:none!important;color:var(--ink)!important;
+  box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions"!important;align-items:center!important;
+  min-height:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-left:clamp(16px,3vw,30px)!important;padding-right:clamp(16px,3vw,30px)!important
+}
+html body.member-authenticated #globalHeader .cce-header-brand{
+  grid-area:brand!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+  display:flex!important;flex-direction:row-reverse!important;justify-content:flex-end!important;align-items:center!important;min-width:0!important;width:auto!important
+}
+html body.member-authenticated #globalHeader .cce-header-brand img{filter:none!important}
+html body.member-authenticated #globalHeader .cce-header-actions{grid-area:actions!important;width:auto!important;justify-content:flex-end!important}
+html body.member-authenticated #globalHeader .cce-header-action-label,
+html body.member-authenticated #globalHeader .cce-header-sync{display:none!important}
+html body.member-authenticated #globalHeader .cce-header-action{padding:0!important}
+html body.member-authenticated #globalHeader .cce-header-user{
+  min-height:40px!important;border-radius:var(--pill)!important;background:var(--surface)!important;border:1px solid var(--line)!important;padding:4px 16px!important
+}
+@media (max-width:700px){html body.member-authenticated #globalHeader .cce-header-user{display:none!important}}
   html body.member-authenticated #globalHeader.cce-workspace-header{gap:10px!important;padding-bottom:10px!important}
   /* Only the bell and "more" stay in the bar */
   html body.member-authenticated #globalHeader #langBtn,
@@ -135,7 +154,6 @@
     white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
   }
   html body.member-authenticated #globalHeader .alert-bell-badge{top:-4px!important;right:-4px!important}
-}
 
 /* ───────────────────────── 4. Public pages: light theme ───────────────────────── */
 .cce-top-tint{background-color:var(--page)!important}
@@ -276,3 +294,52 @@ body.page-admin #globalHeader .cce-header-action{
 /* Status filters: each pill fits its word (e.g. "Scheduled", "Cancelled") */
 :root body .schedule-status-filter button,:root body .instructor-status-switch button{flex:1 0 auto!important;padding:0 8px!important;font-size:12px!important}
 :root body .schedule-status-filter,:root body .instructor-status-switch{gap:0!important;padding:3px!important}
+
+/* ───────────────────────── 7. Computer widths ───────────────────────── */
+@media (min-width:701px){
+  /* Section row and sub-tabs: the same pills as the phone */
+  html body.member-authenticated .dash-nav-wrap{background:var(--page)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;padding:8px clamp(16px,3vw,30px)!important}
+  html body.member-authenticated #dashGroupNav.nav-groups{display:flex!important;gap:6px!important;background:transparent!important;border:0!important;padding:0!important;margin:0 0 6px!important;box-shadow:none!important}
+  html body.member-authenticated #dashGroupNav .nav-group-btn{
+    min-height:38px!important;padding:0 16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;
+    box-shadow:none!important;transform:none!important;font:700 14px/1 'Cairo',system-ui,sans-serif!important;border-radius:var(--pill)!important;display:inline-flex!important;align-items:center;gap:6px
+  }
+  html body.member-authenticated #dashGroupNav .nav-group-btn.active{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+  html body.member-authenticated .nav-subtabs{display:flex!important;gap:6px!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+  html body.member-authenticated .nav-subtabs .nav-btn{
+    min-height:34px!important;padding:0 16px!important;border:0!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;
+    font:700 14px/1 'Cairo',system-ui,sans-serif!important;border-radius:var(--pill)!important
+  }
+  html body.member-authenticated .nav-subtabs .nav-btn.active{background:var(--gold)!important;color:var(--navy)!important}
+  html body.member-authenticated .nav-subtabs .nv-ic{display:none}
+
+  /* Schedule toolbar on one or two rows instead of full-width bars */
+  :root body .schedule-toolbar>.schedule-segmented,:root body .schedule-toolbar>.schedule-status-filter,
+  :root body .instructor-schedule-toolbar>.instructor-view-switch,:root body .instructor-schedule-toolbar>.instructor-status-switch,:root body .instructor-schedule-toolbar>.instructor-scope-switch{flex:0 0 auto!important;width:auto!important}
+  :root body .schedule-segmented button,:root body .schedule-status-filter button,
+  :root body .instructor-view-switch button,:root body .instructor-status-switch button,:root body .instructor-scope-switch button{flex:0 0 auto!important;padding:0 16px!important}
+  :root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-date-label{flex:1 1 auto!important;min-width:200px!important}
+  :root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-add-btn{flex:0 0 auto!important}
+}
+
+/* Login page: the Home button is a round icon on every width */
+body.page-admin #globalHeader .cce-header-action-label{display:none!important}
+body.page-admin #globalHeader .cce-header-sync,body.page-admin #globalHeader .cce-header-user{display:none!important}
+/* Brand sits at the start of the bar on every width */
+html body.member-authenticated #globalHeader .cce-header-brand{justify-self:stretch!important;width:100%!important;direction:ltr!important;flex-direction:row!important;justify-content:flex-start!important}
+html body.member-authenticated #globalHeader .cce-header-brand img{order:-1}
+html body.member-authenticated #globalHeader .cce-header-brand>div{text-align:left!important}
+/* The schedule toolbar reads in the page's language direction */
+html[dir="ltr"] :root body .schedule-toolbar,html[dir="ltr"] body .schedule-toolbar,html[dir="ltr"] body .instructor-schedule-toolbar{direction:ltr}
+html[dir="rtl"] body .schedule-toolbar,html[dir="rtl"] body .instructor-schedule-toolbar{direction:rtl}
+
+/* ───────────────────────── 8. Steady screen on iPhone (v4.57.1) ─────────────────────────
+   Header and tab row stay put together while the page scrolls, and dragging past the
+   edges no longer pulls the whole app (rubber-band) or slides it sideways. */
+html,body{overscroll-behavior:none}
+html,body{overflow-x:clip}
+.nav-subtabs,.inner-tabs,.schedule-status-filter,.schedule-segmented,.member-admin-tabs,.table-wrap,.tbl-wrap{overscroll-behavior-x:contain}
+@media (max-width:700px){
+  html body.member-authenticated #globalHeader.cce-workspace-header{position:sticky!important;top:0!important;z-index:3000!important}
+  html body.member-authenticated .dash-nav-wrap{position:sticky!important;top:var(--cce-header-h,0px)!important;z-index:2990!important}
+}

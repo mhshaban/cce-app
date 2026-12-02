@@ -240,6 +240,9 @@
       ? Math.max(0, Math.round(header.getBoundingClientRect().bottom))
       : 0;
     document.documentElement.style.setProperty('--cce-header-bottom', `${bottom}px`);
+    // Height of the workspace header, so the tab row can stick right under it (v4.57.1).
+    const height = header && getComputedStyle(header).display !== 'none' ? Math.round(header.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--cce-header-h', `${height}px`);
   }
 
   function refresh() {
