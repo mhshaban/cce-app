@@ -134,7 +134,7 @@
       <div class="form-group" style="grid-column:1/-1"><label>${t.owners}</label><input type="text" id="bs-acc-owners" list="bs-owner-list" value="${h((a.owners||[]).join(', '))}"><datalist id="bs-owner-list">${ownerNames.map(o=>`<option value="${h(o)}">`).join('')}</datalist></div>
       <div class="form-group"><label>${t.fixed}</label><input type="number" step="0.5" min="0" id="bs-acc-alloc" value="${a.monthly_allocation==null?'':h(a.monthly_allocation)}"></div>
       <div class="form-group"><label><input type="checkbox" id="bs-acc-active" ${a.active!==false?'checked':''}> ${t.active}</label></div>
-    </div><div class="btn-row"><button class="btn btn-amber" onclick="CCE.bran.saveAccount(${Number(a.id)||0})">${t.save}</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">${t.cancel}</button></div>`);
+    </div><div class="btn-row"><button class="btn btn-amber" onclick="CCE.bran.saveAccount(${Number(a.id)||0})">${t.save}</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">${t.cancel}</button></div>`);
   }
   async function saveAccount(id){
     const name=document.getElementById('bs-acc-name').value.trim();

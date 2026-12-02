@@ -453,7 +453,7 @@ function resetDashPeriod(){
 
 const fmt=d=>{if(!d)return '—';try{return new Date(d+'T00:00:00').toLocaleDateString('en-GB');}catch(e){return d;}};
 const MN=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const PC=['#1E7D4E','#C8923A','#2471A3','#8E44AD','#C0392B','#1A2744','#17A589','#E67E22'];
+const PC=['#1E7D4E','#C9A24C','#2471A3','#8E44AD','#C0392B','#5B7DB1','#17A589','#E67E22'];
 
 // Security / rendering helpers
 function decodeLegacyEntities(v){
@@ -878,7 +878,7 @@ function buildDash(){
   const canSeeFinancialSummary=typeof window.canUser==='function'&&window.canUser('dashboard.financial_summary.view');
   const stats=[
     ...(canSeeFinancialSummary?[
-      {l:'Gross Collected',v:BD(gross),c:'var(--navy)'},
+      {l:'Gross Collected',v:BD(gross),c:'var(--ink,#1E2B4A)'},
       {l:'Stable Revenue',v:BD(rev),c:'var(--green)'},
       {l:'Instructor Shares',v:BD(trainerShares),c:'var(--amber)'},
       {l:'Total Expenses',v:BD(exp),c:'var(--red)'},
@@ -887,10 +887,10 @@ function buildDash(){
     {l:'Pending Income',v:BD(pendInc),c:'var(--amber)'},
     {l:'Unpaid Expenses',v:BD(pend),c:'var(--amber)'},
     ...(canSeeFinancialSummary?[{l:'Net Overdue',v:BD(netOverdue),c:netOverdue>=0?'var(--green)':'var(--red)'}]:[]),
-    {l:'Horses (Active)',v:actH,c:'var(--navy)'},
+    {l:'Horses (Active)',v:actH,c:'var(--ink,#1E2B4A)'},
     ...(canSeeFinancialSummary?[
-      {l:'Total Lessons',v:totL,c:'var(--navy)'},
-      {l:'Total Hack',v:totH,c:'var(--navy)'},
+      {l:'Total Lessons',v:totL,c:'var(--ink,#1E2B4A)'},
+      {l:'Total Hack',v:totH,c:'var(--ink,#1E2B4A)'},
     ]:[]),
   ];
   document.getElementById('statsGrid').innerHTML=stats.map(s=>`<div class="stat-box"><div class="stat-label">${s.l}</div><div class="stat-value" style="color:${s.c}">${s.v}</div></div>`).join('');
@@ -924,10 +924,10 @@ function renderDashboardOverdueSummary(canSeeFinancialSummary){
     el.innerHTML='<div class="card"><div class="card-title">&#9888;&#65039; Overdue</div><p style="color:var(--green);font-weight:700;padding:12px">&#10003; No overdue payments!</p></div>';
     return;
   }
-  const incTable=incData.length?'<div style="font-weight:700;color:var(--navy);margin:10px 0 6px">Overdue Income</div><div class="tbl-wrap"><table><thead><tr><th>Due Date</th><th>Customer</th><th>Horse</th><th>Category</th><th>Details</th><th>Remaining</th></tr></thead><tbody>'+
+  const incTable=incData.length?'<div style="font-weight:700;color:var(--ink,#1E2B4A);margin:10px 0 6px">Overdue Income</div><div class="tbl-wrap"><table><thead><tr><th>Due Date</th><th>Customer</th><th>Horse</th><th>Category</th><th>Details</th><th>Remaining</th></tr></thead><tbody>'+
     incData.map(r=>`<tr><td>${fmt(r.due_date||r.date)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td><span class="badge badge-amber">${esc(r.activity||'—')}</span></td><td>${esc(r.notes||'—')}</td><td class="money-red">${BD(calcRemaining(r))}</td></tr>`).join('')+
     '</tbody></table></div>':'';
-  const expTable=expData.length?'<div style="font-weight:700;color:var(--navy);margin:14px 0 6px">Overdue Expenses</div><div class="tbl-wrap"><table><thead><tr><th>Due Date</th><th>Supplier</th><th>Category</th><th>Details</th><th>Remaining</th></tr></thead><tbody>'+
+  const expTable=expData.length?'<div style="font-weight:700;color:var(--ink,#1E2B4A);margin:14px 0 6px">Overdue Expenses</div><div class="tbl-wrap"><table><thead><tr><th>Due Date</th><th>Supplier</th><th>Category</th><th>Details</th><th>Remaining</th></tr></thead><tbody>'+
     expData.map(r=>`<tr><td>${fmt(r.due_date||r.date)}</td><td>${esc(r.supplier||'—')}</td><td><span class="badge badge-amber">${esc(r.category||'—')}</span></td><td style="font-size:11px;color:var(--muted)">${expenseDetailsPreview(r)}</td><td class="money-red">${BD(expenseOverdueAmount(r))}</td></tr>`).join('')+
     '</tbody></table></div>':'';
   el.innerHTML='<div class="card"><div class="card-title">&#9888;&#65039; Overdue</div>'+incTable+expTable+'</div>';
@@ -992,9 +992,9 @@ function incTblHTML(data){
         '<td>'+trainingSplitHTML(r)+'</td>'+
         '<td><span class="badge '+(r.status==='Paid'?'badge-green':'badge-red')+'">'+esc(r.status||'Pending')+'</span></td>'+ 
         '<td style="white-space:nowrap">'+
-          '<button class="action-btn" style="background:#E8EAF0;color:var(--navy)" onclick="editIncome('+r.id+')">&#9999;&#65039;</button>'+ '<button class="action-btn" style="background:#E8F5EE;color:var(--green)" onclick="printReceipt('+r.id+')">&#129534;</button>'+ 
-          (r.status!=='Paid'?'<button class="action-btn" style="background:#E8F5EE;color:var(--green)" onclick="markPaid(&apos;income&apos;,'+r.id+','+r.amount_bd+')">&#9989;</button>':'')+
-          '<button class="action-btn" style="background:#FDECEA;color:var(--red)" onclick="delRec(&apos;income&apos;,'+r.id+')">&#128465;&#65039;</button>'+ 
+          '<button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="editIncome('+r.id+')">&#9999;&#65039;</button>'+ '<button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="printReceipt('+r.id+')">&#129534;</button>'+ 
+          (r.status!=='Paid'?'<button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="markPaid(&apos;income&apos;,'+r.id+','+r.amount_bd+')">&#9989;</button>':'')+
+          '<button class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" onclick="delRec(&apos;income&apos;,'+r.id+')">&#128465;&#65039;</button>'+ 
         '</td>'+ 
       '</tr>';
     }).join('')+'</tbody></table>';
@@ -1147,13 +1147,13 @@ function expenseDetailsPreview(r,max=70){
 function expenseDetailsCell(r){
   const has=expenseHasDetails(r);
   return '<div style="min-width:170px">'+
-    '<button class="action-btn" '+(has?'':'disabled')+' style="background:'+(has?'#EEF3FF':'#f3f3f3')+';color:'+(has?'var(--navy)':'#999')+';padding:6px 12px" onclick="viewExpenseDetails('+r.id+')">&#128196; Details</button>'+ 
+    '<button class="action-btn" '+(has?'':'disabled')+' style="background:'+(has?'color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff))':'color-mix(in srgb,#F3F3F3 var(--tint,100%),var(--surface,#fff))')+';color:'+(has?'var(--navy)':'var(--muted,#7A8399)')+';padding:6px 12px" onclick="viewExpenseDetails('+r.id+')">&#128196; Details</button>'+ 
     '<div style="margin-top:5px;color:var(--muted);font-size:11px;white-space:normal;max-width:260px">'+expenseDetailsPreview(r)+'</div>'+ 
   '</div>';
 }
 function invoiceLineHTML(scope,line={}){
   const l=normalizeInvoiceLine(line);
-  return '<tr class="invoice-line"><td><input type="text" class="invoice-desc" value="'+escAttr(l.description)+'" placeholder="Invoice item / description"></td><td><input type="number" step="0.001" class="invoice-amount" value="'+(l.amount?l.amount.toFixed(3):'')+'" placeholder="0.000" oninput="updateInvoiceTotal(\''+scope+'\')"></td><td><button type="button" class="action-btn" style="background:#FDECEA;color:var(--red)" onclick="removeInvoiceLine(this,\''+scope+'\')">&#128465;&#65039;</button></td></tr>';
+  return '<tr class="invoice-line"><td><input type="text" class="invoice-desc" value="'+escAttr(l.description)+'" placeholder="Invoice item / description"></td><td><input type="number" step="0.001" class="invoice-amount" value="'+(l.amount?l.amount.toFixed(3):'')+'" placeholder="0.000" oninput="updateInvoiceTotal(\''+scope+'\')"></td><td><button type="button" class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" onclick="removeInvoiceLine(this,\''+scope+'\')">&#128465;&#65039;</button></td></tr>';
 }
 function renderInvoiceEditor(scope,invoice){
   const inv=normalizeExpenseInvoice(invoice);
@@ -1209,7 +1209,7 @@ function updateInvoiceAttachmentLabel(scope){
   if(!out)return;
   const att=normalizeInvoiceAttachment(window.CCE_INVOICE_ATTACHMENTS[scope]);
   out.textContent=att?att.name:'No invoice attached';
-  out.style.color=att?'var(--navy)':'var(--muted)';
+  out.style.color=att?'var(--ink,#1E2B4A)':'var(--muted)';
 }
 function handleInvoiceAttachment(scope,input){
   const file=input&&input.files&&input.files[0];
@@ -1237,7 +1237,7 @@ function collectInvoiceData(scope){
 function invoiceAttachmentHTML(att){
   const a=normalizeInvoiceAttachment(att);
   if(!a)return '<span style="color:var(--muted)">No attachment</span>';
-  if(a.data_url)return '<a class="action-btn" style="background:#EEF3FF;color:var(--navy);display:inline-block;text-decoration:none;padding:7px 10px" href="'+escAttr(a.data_url)+'" download="'+escAttr(a.name)+'">&#128206; '+esc(a.name)+'</a>';
+  if(a.data_url)return '<a class="action-btn" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);display:inline-block;text-decoration:none;padding:7px 10px" href="'+escAttr(a.data_url)+'" download="'+escAttr(a.name)+'">&#128206; '+esc(a.name)+'</a>';
   return '<span>&#128206; '+esc(a.name)+'</span>';
 }
 function invoiceTableHTML(invoice){
@@ -1314,18 +1314,18 @@ function viewExpenseDetails(id){
       <span><strong>Invoice Total:</strong> ${BD(invoiceTotal(inv))}</span>
       <span><strong>Installments:</strong> ${plan.count}</span>
     </div>
-    <div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff">
-      <div style="font-weight:700;color:var(--navy);margin-bottom:8px">Agreement / Details</div>
+    <div style="border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:12px;background:var(--surface,#fff)">
+      <div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:8px">Agreement / Details</div>
       <div style="white-space:pre-wrap;max-height:28vh;overflow:auto;font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif">${esc(agreement)}</div>
     </div>
-    <div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fff">
+    <div style="border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:12px;background:var(--surface,#fff)">
       <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px">
-        <div style="font-weight:700;color:var(--navy)">Invoice</div>
+        <div style="font-weight:700;color:var(--ink,#1E2B4A)">Invoice</div>
         <div>${invoiceAttachmentHTML(inv.attachment)}</div>
       </div>
       ${invoiceTableHTML(inv)}
     </div>
-    <div class="btn-row"><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Close</button><button class="btn" style="background:#EEF3FF;color:var(--navy)" onclick="closeModal();viewExpenseInstallments(${id})">Installments</button><button class="btn btn-red" onclick="closeModal();editExpense(${id})">Edit Details</button></div>
+    <div class="btn-row"><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Close</button><button class="btn" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal();viewExpenseInstallments(${id})">Installments</button><button class="btn btn-red" onclick="closeModal();editExpense(${id})">Edit Details</button></div>
   </div>`);
 }
 function viewExpenseInstallments(id){
@@ -1347,10 +1347,10 @@ function viewExpenseInstallments(id){
       <td style="white-space:normal;min-width:160px">${esc(i.note||'—')}</td>
       <td style="white-space:normal;min-width:150px;font-size:12px">${installmentPaymentsHTML(i)}</td>
       <td style="white-space:nowrap">
-        ${st!=='Paid'?`<button class="action-btn" style="background:#E8F5EE;color:var(--green)" onclick='payExpenseInstallment(${expenseArg},${instArg})'>&#9989; Pay</button>`:''}
-        <button class="action-btn" style="background:#EEF3FF;color:var(--navy)" onclick='manageExpenseInstallmentPayments(${expenseArg},${instArg})'>&#128176; Payments</button>
-        <button class="action-btn" style="background:#E8EAF0;color:var(--navy)" onclick='editExpenseInstallment(${expenseArg},${instArg})'>&#9999;&#65039; Edit</button>
-        <button class="action-btn" style="background:#FDECEA;color:var(--red)" onclick='deleteExpenseInstallment(${expenseArg},${instArg})'>&#128465;&#65039;</button>
+        ${st!=='Paid'?`<button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick='payExpenseInstallment(${expenseArg},${instArg})'>&#9989; Pay</button>`:''}
+        <button class="action-btn" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick='manageExpenseInstallmentPayments(${expenseArg},${instArg})'>&#128176; Payments</button>
+        <button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick='editExpenseInstallment(${expenseArg},${instArg})'>&#9999;&#65039; Edit</button>
+        <button class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" onclick='deleteExpenseInstallment(${expenseArg},${instArg})'>&#128465;&#65039;</button>
       </td>
     </tr>`;
   }).join(''):'<tr><td colspan="8" style="color:var(--muted);padding:12px">No installments yet. Add variable installments below.</td></tr>';
@@ -1362,19 +1362,19 @@ function viewExpenseInstallments(id){
       <span><strong>Plan Remaining:</strong> ${BD(t.planRemaining)}</span>
       <span><strong>Unplanned:</strong> ${BD(t.unplannedRemaining)}</span>
       <span><strong>Installments Paid:</strong> ${BD(t.paid)}</span>
-      ${Math.abs(t.paid-moneyNum(r.paid_bd))>0.0004?`<span style="color:var(--red);font-weight:700">Paid mismatch: Expense ${BD(r.paid_bd)} / Plan ${BD(t.paid)}</span><button class="action-btn" style="background:#EEF3FF;color:var(--navy)" onclick="syncExpensePaidIntoInstallments(${id})">Sync Paid → Installments</button>`:''}
+      ${Math.abs(t.paid-moneyNum(r.paid_bd))>0.0004?`<span style="color:var(--red);font-weight:700">Paid mismatch: Expense ${BD(r.paid_bd)} / Plan ${BD(t.paid)}</span><button class="action-btn" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="syncExpensePaidIntoInstallments(${id})">Sync Paid → Installments</button>`:''}
       ${t.overPlanned>0.0004?`<span style="color:var(--red);font-weight:700">Over planned: ${BD(t.overPlanned)}</span>`:''}
     </div>
     <div class="tbl-wrap"><table><thead><tr><th>Due Date</th><th>Installment Amount</th><th>Paid</th><th>Remaining</th><th>Status</th><th>Note</th><th>Payment History</th><th>Actions</th></tr></thead><tbody>${body}</tbody></table></div>
-    ${canAddPlan?`<div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fafafa">
-      <div style="font-weight:700;color:var(--navy);margin-bottom:8px">Add Variable Installment</div>
+    ${canAddPlan?`<div style="border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:12px;background:var(--surface,#fff)">
+      <div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:8px">Add Variable Installment</div>
       <div class="form-grid">
         <div class="form-group"><label>Due Date *</label><input type="date" id="inst-due"></div>
         <div class="form-group"><label>Installment Amount BD *</label><input type="number" step="0.001" id="inst-amount" placeholder="0.000"></div>
         <div class="form-group" style="grid-column:1/-1"><label>Note</label><input type="text" id="inst-note" placeholder="Example: reimbursement deduction, supplier payment, etc."></div>
       </div>
-      <div class="btn-row"><button class="btn btn-red" onclick="addExpenseInstallment(${id})">Add Installment</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Close</button></div>
-    </div>`:`<div style="border:1px solid #B8DDC7;border-radius:10px;padding:12px;background:#E8F5EE;color:var(--green);font-weight:700">&#10003; This expense is fully paid. No additional installment plan is needed.<div class="btn-row"><button class="btn" style="background:#fff;color:var(--navy)" onclick="closeModal()">Close</button></div></div>`}
+      <div class="btn-row"><button class="btn btn-red" onclick="addExpenseInstallment(${id})">Add Installment</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Close</button></div>
+    </div>`:`<div style="border:1px solid color-mix(in srgb,#B8DDC7 var(--tint,100%),var(--line,#E3D9C6));border-radius:10px;padding:12px;background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);font-weight:700">&#10003; This expense is fully paid. No additional installment plan is needed.<div class="btn-row"><button class="btn" style="background:var(--surface,#fff);color:var(--ink,#1E2B4A)" onclick="closeModal()">Close</button></div></div>`}
   </div>`);
 }
 async function saveExpenseMetaPatch(expenseId,details,installments,paidOverride,invoiceOverride){
@@ -1435,7 +1435,7 @@ function paymentLineHTML(p={}){
     '<td><input type="date" class="pay-date" value="'+escAttr(date)+'"></td>'+ 
     '<td><input type="number" step="0.001" class="pay-amount" value="'+escAttr(amount)+'" placeholder="0.000"></td>'+ 
     '<td><input type="text" class="pay-note" value="'+escAttr(note)+'" placeholder="Payment note"></td>'+ 
-    '<td><button type="button" class="action-btn" style="background:#FDECEA;color:var(--red)" onclick="removePaymentLine(this)">&#128465;&#65039;</button></td>'+ 
+    '<td><button type="button" class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" onclick="removePaymentLine(this)">&#128465;&#65039;</button></td>'+ 
   '</tr>';
 }
 function addPaymentLine(p={}){
@@ -1465,9 +1465,9 @@ function manageExpenseInstallmentPayments(expenseId,instId){
     <div class="tbl-wrap"><table><thead><tr><th>Payment Date</th><th>Amount BD</th><th>Note</th><th></th></tr></thead><tbody id="inst-payment-lines">${body}</tbody></table></div>
     <div style="font-size:12px;color:var(--muted)">Saving these rows will update Expense Paid BD automatically from all installment payments.</div>
     <div class="btn-row">
-      <button class="btn" style="background:#E8F5EE;color:var(--green)" onclick="addPaymentLine({date:todayISOForInstallment(),amount:0,note:''})">+ Add Payment Row</button>
+      <button class="btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="addPaymentLine({date:todayISOForInstallment(),amount:0,note:''})">+ Add Payment Row</button>
       <button class="btn btn-red" onclick="saveExpenseInstallmentPayments('${String(expenseId).replace(/'/g,"\'")}','${String(instId).replace(/'/g,"\'")}')">Save Payments</button>
-      <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="viewExpenseInstallments('${String(expenseId).replace(/'/g,"\'")}')">Back</button>
+      <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="viewExpenseInstallments('${String(expenseId).replace(/'/g,"\'")}')">Back</button>
     </div>
   </div>`);
 }
@@ -1552,9 +1552,9 @@ function expTblHTML(data){
         '<td>'+expenseDetailsCell(r)+'</td>'+ 
         '<td>'+expenseInstallmentsCell(r)+'</td>'+ 
         '<td style="white-space:nowrap">'+
-          '<button class="action-btn" style="background:#E8EAF0;color:var(--navy)" onclick="editExpense('+r.id+')">&#9999;&#65039;</button>'+ 
-          (r.status!=='Paid'?'<button class="action-btn" style="background:#E8F5EE;color:var(--green)" onclick="markPaid(&apos;expenses&apos;,'+r.id+','+r.amount_bd+')">&#9989;</button>':'')+
-          '<button class="action-btn" style="background:#FDECEA;color:var(--red)" onclick="delRec(&apos;expenses&apos;,'+r.id+')">&#128465;&#65039;</button>'+ 
+          '<button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="editExpense('+r.id+')">&#9999;&#65039;</button>'+ 
+          (r.status!=='Paid'?'<button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="markPaid(&apos;expenses&apos;,'+r.id+','+r.amount_bd+')">&#9989;</button>':'')+
+          '<button class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" onclick="delRec(&apos;expenses&apos;,'+r.id+')">&#128465;&#65039;</button>'+ 
         '</td>'+ 
       '</tr>';
     }).join('')+'</tbody></table>';
@@ -1705,10 +1705,10 @@ function startWaBroadcast(){
   if(!groups.length){alert('✅ No pending overdue payments!');return;}
   const rows=groups.map((g,i)=>{
     const remaining=Math.max(0,g.total-g.paid);
-    const phoneBadge=g.phone?'':'<span style="font-size:10px;background:#FDECEA;color:var(--red);border-radius:6px;padding:2px 6px">no phone</span>';
-    return `<div id="wa-row-${i}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px">
+    const phoneBadge=g.phone?'':'<span style="font-size:10px;background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);border-radius:6px;padding:2px 6px">no phone</span>';
+    return `<div id="wa-row-${i}" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid var(--line,#E3D9C6);border-radius:10px;margin-bottom:8px">
       <div style="min-width:0">
-        <div style="font-weight:700;font-size:13px;color:var(--navy)">${esc(g.name)} ${phoneBadge}</div>
+        <div style="font-weight:700;font-size:13px;color:var(--ink,#1E2B4A)">${esc(g.name)} ${phoneBadge}</div>
         <div style="font-size:11px;color:var(--muted)">${g.items.length} payment(s) — remaining <b style="color:var(--red)">${BD(remaining)}</b></div>
       </div>
       <button class="action-btn" style="background:#25D366;color:#fff;padding:8px 14px;flex-shrink:0" onclick="waSendGroup(${i})">&#128172; Send</button>
@@ -1716,11 +1716,11 @@ function startWaBroadcast(){
   }).join('');
   window._waGroups=groups;
   openModal('&#128172; Send to All — '+groups.length+' customer(s)',`
-    <div style="font-size:12px;color:var(--muted);background:var(--sand);border-radius:8px;padding:10px;margin-bottom:12px">
+    <div style="font-size:12px;color:var(--muted);background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;padding:10px;margin-bottom:12px">
       ℹ️ WhatsApp opens one chat at a time. Tap <b>Send</b> for each customer — one combined message covers all their payments.
     </div>
     <div style="max-height:50vh;overflow-y:auto">${rows}</div>
-    <div class="btn-row" style="margin-top:10px"><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Done</button></div>`);
+    <div class="btn-row" style="margin-top:10px"><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Done</button></div>`);
 }
 function waSendGroup(i){
   const g=window._waGroups&&window._waGroups[i];
@@ -1735,7 +1735,7 @@ function waSendGroup(i){
   }
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(waGroupMessage(g)),'_blank');
   const row=document.getElementById('wa-row-'+i);
-  if(row){row.style.background='#E8F5EE';row.style.borderColor='var(--green)';
+  if(row){row.style.background='color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff))';row.style.borderColor='var(--green)';
     const btn=row.querySelector('button');if(btn){btn.textContent='✓ Sent';btn.style.background='var(--green)';}}
 }
 
@@ -1750,17 +1750,17 @@ function renderOverdue(){
     html='<p style="color:var(--green);font-weight:700;padding:12px">&#10003; No overdue payments!</p>';
   } else {
     if(incData.length){
-      html+='<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px"><div style="font-weight:700;color:var(--navy);font-size:14px">&#128176; Overdue Income</div><button class="action-btn" style="background:#25D366;color:#fff;padding:7px 16px;font-weight:700" onclick="startWaBroadcast()">&#128172; Send to All</button></div>';
+      html+='<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px"><div style="font-weight:700;color:var(--ink,#1E2B4A);font-size:14px">&#128176; Overdue Income</div><button class="action-btn" style="background:#25D366;color:#fff;padding:7px 16px;font-weight:700" onclick="startWaBroadcast()">&#128172; Send to All</button></div>';
       html+='<div style="margin-bottom:10px"><span class="badge badge-amber" style="font-size:13px;padding:5px 14px">Remaining Total: '+BD(totalInc)+'</span></div>';
       html+='<div class="tbl-wrap" style="margin-bottom:20px"><table><thead><tr><th>Date</th><th>Due Date</th><th>Customer</th><th>Horse</th><th>Category</th><th>Amount</th><th>Paid</th><th>Remaining</th><th>Action</th></tr></thead><tbody>'+
-        incData.map(r=>`<tr><td>${fmt(r.date)}</td><td style="color:var(--red);font-weight:700">${expenseOverdueDueHTML(r)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td><span class="badge badge-amber">${esc(r.activity||'')}</span></td><td class="money-green">${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td class="money-red">${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:#E8F5EE;color:var(--green);padding:6px 12px" onclick="markPaid('income',${r.id},${r.amount_bd})">&#9989; Mark Paid</button> <button class="action-btn" style="background:#25D366;color:#fff;padding:6px 12px" title="Send WhatsApp reminder" onclick="sendWhatsAppReminder('${r.id}')">&#128172; Remind</button></td></tr>`).join('')+
+        incData.map(r=>`<tr><td>${fmt(r.date)}</td><td style="color:var(--red);font-weight:700">${expenseOverdueDueHTML(r)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td><span class="badge badge-amber">${esc(r.activity||'')}</span></td><td class="money-green">${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td class="money-red">${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);padding:6px 12px" onclick="markPaid('income',${r.id},${r.amount_bd})">&#9989; Mark Paid</button> <button class="action-btn" style="background:#25D366;color:#fff;padding:6px 12px" title="Send WhatsApp reminder" onclick="sendWhatsAppReminder('${r.id}')">&#128172; Remind</button></td></tr>`).join('')+
         '</tbody></table></div>';
     }
     if(expData.length){
-      html+='<div style="font-weight:700;color:var(--navy);margin-bottom:8px;font-size:14px">&#128184; Overdue Expenses</div>';
+      html+='<div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:8px;font-size:14px">&#128184; Overdue Expenses</div>';
       html+='<div style="margin-bottom:10px"><span class="badge badge-red" style="font-size:13px;padding:5px 14px">Due Now Total: '+BD(totalExp)+'</span></div>';
       html+='<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Due Date</th><th>Category</th><th>Supplier</th><th>Amount</th><th>Paid</th><th>Remaining</th><th>Due Now</th><th>Details</th><th>Installments</th><th>Action</th></tr></thead><tbody>'+
-        expData.map(r=>`<tr><td>${fmt(r.date)}</td><td style="color:var(--red);font-weight:700">${expenseOverdueDueHTML(r)}</td><td><span class="badge badge-amber">${esc(r.category||'')}</span></td><td>${esc(r.supplier||'—')}</td><td class="money-red">${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td class="money-red">${BD(calcRemaining(r))}</td><td class="money-red">${BD(expenseOverdueAmount(r))}</td><td>${expenseDetailsCell(r)}</td><td>${expenseInstallmentsCell(r)}</td><td><button class="action-btn" style="background:#E8F5EE;color:var(--green);padding:6px 12px" onclick="markPaid('expenses',${r.id},${r.amount_bd})">&#9989; Mark Paid</button></td></tr>`).join('')+
+        expData.map(r=>`<tr><td>${fmt(r.date)}</td><td style="color:var(--red);font-weight:700">${expenseOverdueDueHTML(r)}</td><td><span class="badge badge-amber">${esc(r.category||'')}</span></td><td>${esc(r.supplier||'—')}</td><td class="money-red">${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td class="money-red">${BD(calcRemaining(r))}</td><td class="money-red">${BD(expenseOverdueAmount(r))}</td><td>${expenseDetailsCell(r)}</td><td>${expenseInstallmentsCell(r)}</td><td><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);padding:6px 12px" onclick="markPaid('expenses',${r.id},${r.amount_bd})">&#9989; Mark Paid</button></td></tr>`).join('')+
         '</tbody></table></div>';
     }
   }
@@ -1814,14 +1814,14 @@ function renderHorses(){
     const fDays=daysSince(h.farrier_date); const wDays=daysSince(h.deworm_date); const vDays=daysSince(h.vaccine_date);
     const fOver=fDays!==null&&fDays>30; const wOver=wDays!==null&&wDays>90; const vOver=vDays!==null&&vDays>150;
     const chips=[
-      parseFloat(h.livery_bd)>0?'<span style="font-size:11px;background:#EEF2FF;color:#1A2744;border-radius:6px;padding:2px 7px;font-weight:600">&#127968; '+BD(h.livery_bd)+'</span>':'',
-      parseFloat(h.ac_livery_bd)>0?'<span style="font-size:11px;background:#EEF2FF;color:#1A2744;border-radius:6px;padding:2px 7px;font-weight:600">&#10052; '+BD(h.ac_livery_bd)+'</span>':'',
-      h.end_date?'<span style="font-size:11px;background:#FDECEA;color:#C0392B;border-radius:6px;padding:2px 7px;font-weight:600">&#128682; End: '+fmt(h.end_date)+'</span>':'',
-      h.farrier_date?'<span style="font-size:11px;background:'+(fOver?'#FDECEA':'#F0F4F0')+';color:'+(fOver?'#C0392B':'#2E7D52')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128295; '+fmt(h.farrier_date)+(fOver?' &#9888;':'')+'</span>':'',
-      h.deworm_date?'<span style="font-size:11px;background:'+(wOver?'#FDECEA':'#F0F4F0')+';color:'+(wOver?'#C0392B':'#2E7D52')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128027; '+fmt(h.deworm_date)+(wOver?' &#9888;':'')+'</span>':'',
-      h.vaccine_date?'<span style="font-size:11px;background:'+(vOver?'#FDECEA':'#F0F4F0')+';color:'+(vOver?'#C0392B':'#2E7D52')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128137; '+fmt(h.vaccine_date)+(vOver?' &#9888;':'')+'</span>':'',
+      parseFloat(h.livery_bd)>0?'<span style="font-size:11px;background:color-mix(in srgb,#EEF2FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:6px;padding:2px 7px;font-weight:600">&#127968; '+BD(h.livery_bd)+'</span>':'',
+      parseFloat(h.ac_livery_bd)>0?'<span style="font-size:11px;background:color-mix(in srgb,#EEF2FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:6px;padding:2px 7px;font-weight:600">&#10052; '+BD(h.ac_livery_bd)+'</span>':'',
+      h.end_date?'<span style="font-size:11px;background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:color-mix(in srgb,#C0392B var(--fgk,100%),#fff);border-radius:6px;padding:2px 7px;font-weight:600">&#128682; End: '+fmt(h.end_date)+'</span>':'',
+      h.farrier_date?'<span style="font-size:11px;background:'+(fOver?'color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff))':'color-mix(in srgb,#F0F4F0 var(--tint,100%),var(--surface,#fff))')+';color:'+(fOver?'color-mix(in srgb,#C0392B var(--fgk,100%),#fff)':'color-mix(in srgb,#2E7D52 var(--fgk,100%),#fff)')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128295; '+fmt(h.farrier_date)+(fOver?' &#9888;':'')+'</span>':'',
+      h.deworm_date?'<span style="font-size:11px;background:'+(wOver?'color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff))':'color-mix(in srgb,#F0F4F0 var(--tint,100%),var(--surface,#fff))')+';color:'+(wOver?'color-mix(in srgb,#C0392B var(--fgk,100%),#fff)':'color-mix(in srgb,#2E7D52 var(--fgk,100%),#fff)')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128027; '+fmt(h.deworm_date)+(wOver?' &#9888;':'')+'</span>':'',
+      h.vaccine_date?'<span style="font-size:11px;background:'+(vOver?'color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff))':'color-mix(in srgb,#F0F4F0 var(--tint,100%),var(--surface,#fff))')+';color:'+(vOver?'color-mix(in srgb,#C0392B var(--fgk,100%),#fff)':'color-mix(in srgb,#2E7D52 var(--fgk,100%),#fff)')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128137; '+fmt(h.vaccine_date)+(vOver?' &#9888;':'')+'</span>':'',
     ].filter(Boolean).join('');
-    return `<div class="horse-card" style="display:flex;align-items:center;gap:12px;padding:12px 14px"><div style="font-size:26px;flex-shrink:0">&#128052;</div><div style="flex:1;min-width:0"><div class="horse-name" style="font-size:14px">${esc(h.horse_name)}</div><div class="horse-meta">${esc(h.owner||'—')} &middot; #${esc(h.stable_no||'—')}</div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px"><span class="badge ${stBadge}" style="cursor:pointer" title="Operational status — click to change" onclick="toggleHorse(${hid},${jsStr(st)})">${esc(st||'—')}</span>${horseMicrochipChipHTML(h)}${healthChip}${chips}</div></div><div style="display:flex;gap:6px;flex-shrink:0;align-items:center"><button class="action-btn horse-profile-btn" title="Health Profile" onclick="openHorseHealthProfile(${hid})">&#129658;</button><button class="action-btn" style="background:#F6F2E8;color:#C8923A;padding:8px 10px;font-size:15px" title="Print Livery Contract" onclick="printLiveryContract(${hid})">&#128196;</button>${h.lease_active?'<button class="action-btn" style="background:#EEF3FF;color:var(--navy);padding:8px 10px;font-size:15px" title="Print Lease Contract" onclick="printLeaseContract('+hid+')">&#128220;</button>':''}<button class="action-btn" style="background:#E8EAF0;color:var(--navy);padding:8px 10px;font-size:15px" title="Edit" onclick="editHorse(${hid})">&#9999;&#65039;</button><button class="action-btn" style="background:#FDECEA;color:var(--red);padding:8px 10px;font-size:15px" title="Delete" onclick="delRec('horses',${hid})">&#128465;&#65039;</button></div></div></div>`;
+    return `<div class="horse-card" style="display:flex;align-items:center;gap:12px;padding:12px 14px"><div style="font-size:26px;flex-shrink:0">&#128052;</div><div style="flex:1;min-width:0"><div class="horse-name" style="font-size:14px">${esc(h.horse_name)}</div><div class="horse-meta">${esc(h.owner||'—')} &middot; #${esc(h.stable_no||'—')}</div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px"><span class="badge ${stBadge}" style="cursor:pointer" title="Operational status — click to change" onclick="toggleHorse(${hid},${jsStr(st)})">${esc(st||'—')}</span>${horseMicrochipChipHTML(h)}${healthChip}${chips}</div></div><div style="display:flex;gap:6px;flex-shrink:0;align-items:center"><button class="action-btn horse-profile-btn" title="Health Profile" onclick="openHorseHealthProfile(${hid})">&#129658;</button><button class="action-btn" style="background:color-mix(in srgb,#F6F2E8 var(--tint,100%),var(--surface,#fff));color:var(--gold,#C9A24C);padding:8px 10px;font-size:15px" title="Print Livery Contract" onclick="printLiveryContract(${hid})">&#128196;</button>${h.lease_active?'<button class="action-btn" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 10px;font-size:15px" title="Print Lease Contract" onclick="printLeaseContract('+hid+')">&#128220;</button>':''}<button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 10px;font-size:15px" title="Edit" onclick="editHorse(${hid})">&#9999;&#65039;</button><button class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:8px 10px;font-size:15px" title="Delete" onclick="delRec('horses',${hid})">&#128465;&#65039;</button></div></div></div>`;
   }).join('')||'<p style="color:var(--muted);padding:12px">No horses found</p>';
 }
 async function addHorse(){
@@ -1848,16 +1848,16 @@ async function toggleHorse(id,cur){
 }
 function liveryContractNo(h){return 'CCE-LIV-'+String(h.id||'').padStart(5,'0');}
 function liveryContractField(labelEn,labelAr,value,strong){
-  return `<div style="display:flex;justify-content:space-between;gap:10px;padding:3.5px 0;border-bottom:1px solid #E3D9C6;font-size:11px;line-height:1.35">
-    <span style="color:#7A8399;flex-shrink:0">${labelEn}${labelAr?' <span style="opacity:.75">/ '+labelAr+'</span>':''}</span>
-    <span style="text-align:right;${strong?'font-weight:800;color:#1A2744':'font-weight:600;color:#1A2744'}">${value}</span>
+  return `<div style="display:flex;justify-content:space-between;gap:10px;padding:3.5px 0;border-bottom:1px solid color-mix(in srgb,#E3D9C6 var(--tint,100%),var(--line,#E3D9C6));font-size:11px;line-height:1.35">
+    <span style="color:var(--muted,#7A8399);flex-shrink:0">${labelEn}${labelAr?' <span style="opacity:.75">/ '+labelAr+'</span>':''}</span>
+    <span style="text-align:right;${strong?'font-weight:800;color:var(--ink,#1E2B4A)':'font-weight:600;color:var(--ink,#1E2B4A)'}">${value}</span>
   </div>`;
 }
 function liveryContractCard(titleEn,titleAr,rowsHtml,dir){
-  const title=titleAr?`${titleEn} <span style="color:#7A8399;font-weight:600">/ ${titleAr}</span>`:titleEn;
+  const title=titleAr?`${titleEn} <span style="color:var(--muted,#7A8399);font-weight:600">/ ${titleAr}</span>`:titleEn;
   const accentSide=dir==='rtl'?'right':'left';
-  return `<div style="background:#fff;border:1px solid #E3D9C6;border-radius:12px;padding:10px 12px">
-    <div style="font-size:12px;font-weight:800;color:#1A2744;border-${accentSide}:3px solid #C8923A;padding-${accentSide}:8px;margin-bottom:4px">${title}</div>
+  return `<div style="background:var(--surface,#fff);border:1px solid color-mix(in srgb,#E3D9C6 var(--tint,100%),var(--line,#E3D9C6));border-radius:12px;padding:10px 12px">
+    <div style="font-size:12px;font-weight:800;color:var(--ink,#1E2B4A);border-${accentSide}:3px solid #C8923A;padding-${accentSide}:8px;margin-bottom:4px">${title}</div>
     ${rowsHtml}
   </div>`;
 }
@@ -1907,7 +1907,7 @@ function liveryPricingRows(h){
   const addonsTotal=liveryFixedAddonsTotal(h);
   if(liveryIsAC(h))return [
     liveryContractField('Livery Type','نوع الإيواء','AC Livery'),
-    liveryContractField('Seasonal Fee (Winter / Summer, Oct&#8211;Apr / May&#8211;Sep)','الرسوم الموسمية (شتوي / صيفي)',BD(h.livery_bd)+' / '+BD(h.ac_livery_bd)+' <span style="font-weight:400;color:#7A8399">(A/C in summer)</span>'),
+    liveryContractField('Seasonal Fee (Winter / Summer, Oct&#8211;Apr / May&#8211;Sep)','الرسوم الموسمية (شتوي / صيفي)',BD(h.livery_bd)+' / '+BD(h.ac_livery_bd)+' <span style="font-weight:400;color:var(--muted,#7A8399)">(A/C in summer)</span>'),
     liveryContractField('Standard Package Included','الباقة العادية المشمولة',esc(liveryStandardSummary(h,'A/C in summer'))),
     addonsRow,feedRow,
     liveryContractField('Total Monthly (Winter / Summer)','الإجمالي الشهري (شتوي / صيفي)',BD(moneyNum(h.livery_bd)+addonsTotal)+' / '+BD(moneyNum(h.ac_livery_bd)+addonsTotal),true),
@@ -1931,16 +1931,16 @@ function contractDocumentHtml(opts){
   const align=dir==='rtl'?'right':'left';
   const accentSide=dir==='rtl'?'right':'left';
   const subtitle=opts.subtitleAr&&opts.subtitleEn?`${opts.subtitleAr} &middot; ${opts.subtitleEn}`:(opts.subtitleAr||opts.subtitleEn);
-  const termsTitle=opts.termsTitleAr?`${opts.termsTitleEn} <span style="color:#7A8399;font-weight:600">/ ${opts.termsTitleAr}</span>`:opts.termsTitleEn;
+  const termsTitle=opts.termsTitleAr?`${opts.termsTitleEn} <span style="color:var(--muted,#7A8399);font-weight:600">/ ${opts.termsTitleAr}</span>`:opts.termsTitleEn;
   const termsBody=opts.termsArHtml
     ?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div dir="ltr" style="font-size:8px;line-height:1.45;text-align:left;color:#444;border-right:1px solid #E3D9C6;padding-right:12px">${opts.termsEnHtml}</div>
-          <div dir="rtl" style="font-size:8px;line-height:1.45;text-align:right;color:#444">${opts.termsArHtml}</div>
+          <div dir="ltr" style="font-size:8px;line-height:1.45;text-align:left;color:var(--ink,#1E2B4A);border-right:1px solid color-mix(in srgb,#E3D9C6 var(--tint,100%),var(--line,#E3D9C6));padding-right:12px">${opts.termsEnHtml}</div>
+          <div dir="rtl" style="font-size:8px;line-height:1.45;text-align:right;color:var(--ink,#1E2B4A)">${opts.termsArHtml}</div>
         </div>`
-    :`<div style="font-size:8px;line-height:1.45;text-align:${align};color:#444">${opts.termsEnHtml}</div>`;
-  return `<div dir="${dir}" style="font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif;color:#1A2744;max-width:190mm;margin:auto;text-align:${align}">
-    <div style="background:#1A2744;color:#fff;padding:10px 16px;border-radius:14px 14px 0 0;display:flex;align-items:center;gap:12px">
-      <img src="${opts.logoUrl}" alt="Country Club Equestrian" style="width:40px;height:40px;object-fit:contain;background:#fff;border-radius:9px;padding:3px;flex-shrink:0">
+    :`<div style="font-size:8px;line-height:1.45;text-align:${align};color:var(--ink,#1E2B4A)">${opts.termsEnHtml}</div>`;
+  return `<div dir="${dir}" style="font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif;color:var(--ink,#1E2B4A);max-width:190mm;margin:auto;text-align:${align}">
+    <div style="background:var(--navy,#1E2B4A);color:#fff;padding:10px 16px;border-radius:14px 14px 0 0;display:flex;align-items:center;gap:12px">
+      <img src="${opts.logoUrl}" alt="Country Club Equestrian" style="width:40px;height:40px;object-fit:contain;background:var(--surface,#fff);border-radius:9px;padding:3px;flex-shrink:0">
       <div style="flex:1;min-width:0">
         <div style="font-size:15px;font-weight:800">Country Club Equestrian</div>
         <div style="font-size:10.5px;color:#E3D9C6">${subtitle}</div>
@@ -1950,10 +1950,10 @@ function contractDocumentHtml(opts){
         <div>${opts.dateStr}</div>
       </div>
     </div>
-    <div style="border:1px solid #E3D9C6;border-top:none;border-radius:0 0 14px 14px;padding:12px 16px;background:#FDFAF4">
+    <div style="border:1px solid color-mix(in srgb,#E3D9C6 var(--tint,100%),var(--line,#E3D9C6));border-top:none;border-radius:0 0 14px 14px;padding:12px 16px;background:var(--surface,#fff)">
       ${opts.cardsHtml}
-      <div style="background:#F5EDD8;border-radius:10px;padding:8px 10px;margin-top:8px">
-        <div style="font-size:10.5px;font-weight:800;color:#1A2744;border-${accentSide}:3px solid #C8923A;padding-${accentSide}:8px;margin-bottom:4px">${termsTitle}</div>
+      <div style="background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px;padding:8px 10px;margin-top:8px">
+        <div style="font-size:10.5px;font-weight:800;color:var(--ink,#1E2B4A);border-${accentSide}:3px solid #C8923A;padding-${accentSide}:8px;margin-bottom:4px">${termsTitle}</div>
         ${termsBody}
       </div>
       <div style="display:flex;justify-content:space-between;gap:24px;margin-top:14px">
@@ -1995,11 +1995,11 @@ function liveryContractHtml(h,logoUrl){
         ${liveryContractCard('Horse Details','بيانات الحصان',horseRows)}
       </div>
       ${liveryContractCard('Livery Terms','شروط الإيواء',termsRows)}`;
-  const termsEnHtml=`<div style="font-weight:800;color:#1A2744;margin-bottom:2px">First: Stable Services</div>
+  const termsEnHtml=`<div style="font-weight:800;color:var(--ink,#1E2B4A);margin-bottom:2px">First: Stable Services</div>
             &bull; Suitable, safe housing (A/C or non-A/C) as agreed.<br>
             &bull; Feed &amp; water provided regularly; dietary changes are at the owner's expense.<br>
             &bull; Stable kept clean; horses washed once daily, more if needed.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">Second: Lessee Obligations</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">Second: Lessee Obligations</div>
             &bull; Maintain cleanliness &amp; safety of the facilities.<br>
             &bull; Follow all internal rules and regulations.<br>
             &bull; Use equipment responsibly and return it to its place.<br>
@@ -2007,18 +2007,18 @@ function liveryContractHtml(h,logoUrl){
             &bull; Treat all staff and visitors with respect.<br>
             &bull; Report any incident or issue concerning the horse immediately.<br>
             &bull; If the horse or its owner causes any damage to the stable facilities, the owner shall bear the full cost of repairs.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">Third: Financial Obligations</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">Third: Financial Obligations</div>
             &bull; Rent is paid in advance and is non-refundable.<br>
             &bull; If dues accumulate for more than 3 months, the club may take necessary measures, including selling the horse.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">Fourth: Scheduling &amp; Rules</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">Fourth: Scheduling &amp; Rules</div>
             &bull; Gatherings by non-horse-owners inside the stable are prohibited.<br>
             &bull; Schedules and timings set by management must be followed.<br>
             &bull; Exceptional cases require prior coordination and approval from the manager.`;
-  const termsArHtml=`<div style="font-weight:800;color:#1A2744;margin-bottom:2px">أولاً: توفير الإيواء والخدمات</div>
+  const termsArHtml=`<div style="font-weight:800;color:var(--ink,#1E2B4A);margin-bottom:2px">أولاً: توفير الإيواء والخدمات</div>
             &bull; يلتزم النادي بتوفير مكان مناسب وآمن لإيواء الخيل (مكيف أو غير مكيف) وفقاً للاتفاق.<br>
             &bull; يلتزم النادي بتوفير الغذاء والماء بانتظام. أي إضافة أو تعديل في النظام الغذائي يتحمله المالك.<br>
             &bull; يلتزم النادي بالحفاظ على نظافة الإسطبل وتجهيزه، ويتم تسبيح الخيل مرة يومياً وعند الضرورة أكثر.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">ثانياً: التزامات المستأجر</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">ثانياً: التزامات المستأجر</div>
             &bull; الالتزام بالمحافظة على نظافة وسلامة المرافق داخل الإسطبل.<br>
             &bull; الالتزام بجميع القوانين واللوائح الداخلية.<br>
             &bull; استخدام المعدات بمسؤولية وإعادتها لأماكنها المخصصة.<br>
@@ -2026,10 +2026,10 @@ function liveryContractHtml(h,logoUrl){
             &bull; احترام جميع العاملين والزوار والتعامل معهم بلطف.<br>
             &bull; الإبلاغ الفوري عن أي حادث أو مشكلة تتعلق بالخيل.<br>
             &bull; في حال تسبب الخيل أو صاحبه بأي تلف أو أضرار في مرافق الإسطبل، يتحمل مالك الخيل كامل تكاليف الإصلاح.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">ثالثاً: الالتزامات المالية</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">ثالثاً: الالتزامات المالية</div>
             &bull; يلتزم المستأجر بسداد الإيجار مقدماً وهو غير قابل للاسترداد.<br>
             &bull; في حال تراكم المستحقات لأكثر من 3 أشهر، يحق للنادي اتخاذ الإجراءات اللازمة بما فيها بيع الخيل.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">رابعاً: المواعيد والتنظيم</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">رابعاً: المواعيد والتنظيم</div>
             &bull; يُمنع تنظيم أي تجمعات داخل الإسطبل من قِبل غير مالكي الخيول.<br>
             &bull; يجب الالتزام بالمواعيد والجداول الزمنية المحددة من الإدارة.<br>
             &bull; في الحالات الاستثنائية يجب التنسيق المسبق مع المدير والحصول على موافقته.`;
@@ -2139,13 +2139,13 @@ function rideContractHtml(request,safety,logoUrl){
   const termsEnHtml=`1. The renter must wear appropriate clothing (protective helmet and shoes with a small heel).<br>
             2. The renter is responsible for the horse's safety throughout the rental (avoiding speed and movements causing injury).<br>
             3. The renter must follow the code of conduct to ensure safety of themselves and others.<br>
-            4. <strong style="color:#C0392B">The renter is liable for veterinary treatment costs if the horse is injured due to non-compliance with the stated terms and conditions.</strong><br>
+            4. <strong style="color:color-mix(in srgb,#C0392B var(--fgk,100%),#fff)">The renter is liable for veterinary treatment costs if the horse is injured due to non-compliance with the stated terms and conditions.</strong><br>
             5. The club is not responsible for any injury to the renter.<br>
             6. Non-compliance means the renter bears full responsibility.`;
   const termsArHtml=`١. يلتزم المستأجر بارتداء الملابس المناسبة (خوذة واقية وحذاء مع كعب صغير لتجنب الانزلاق).<br>
             ٢. يلتزم المستأجر بسلامة الخيل طوال فترة الاستئجار (تجنب السرعة والحركات التي تتسبب في إصابة الخيل أو الفارس).<br>
             ٣. يلتزم المستأجر بالالتزام بقواعد السلوك لضمان سلامته وسلامة الآخرين.<br>
-            ٤. <strong style="color:#C0392B">يلتزم المستأجر بدفع تكاليف علاج الخيل في حال التسبب بإصابته نتيجة عدم الالتزام بالشروط المذكورة.</strong><br>
+            ٤. <strong style="color:color-mix(in srgb,#C0392B var(--fgk,100%),#fff)">يلتزم المستأجر بدفع تكاليف علاج الخيل في حال التسبب بإصابته نتيجة عدم الالتزام بالشروط المذكورة.</strong><br>
             ٥. النادي لا يتحمل إصابة المستأجر.<br>
             ٦. في حال عدم الالتزام بالشروط المذكورة يتحمل المستأجر المسؤولية الكاملة.`;
   return contractDocumentHtml({
@@ -2172,9 +2172,9 @@ const LEASE_TERMS=[{"title":"A. LEASE TERM, FEES, AND RESTRICTIONS ON USE","clau
 function leaseTermsPanelHtml(){
   // Inline direction: app-core.css's `* {direction:inherit}` overrides dir attributes.
   return '<div dir="ltr" style="direction:ltr;text-align:left">'+LEASE_TERMS.map(section=>
-    `<div style="font-weight:800;color:var(--navy);margin:12px 0 6px">${esc(section.title)}</div>`+
+    `<div style="font-weight:800;color:var(--ink,#1E2B4A);margin:12px 0 6px">${esc(section.title)}</div>`+
     section.clauses.map(clause=>
-      `<div style="font-weight:700;color:var(--navy);margin:8px 0 2px">${esc(clause.title)}</div>`+clause.body.map(p=>`<p style="margin:0 0 6px">${esc(p)}</p>`).join('')
+      `<div style="font-weight:700;color:var(--ink,#1E2B4A);margin:8px 0 2px">${esc(clause.title)}</div>`+clause.body.map(p=>`<p style="margin:0 0 6px">${esc(p)}</p>`).join('')
     ).join('')
   ).join('')+'</div>';
 }
@@ -2186,9 +2186,9 @@ renderLeaseTermsPanel();
 function leaseContractTermsHtml(){
   const keep='break-inside:avoid;page-break-inside:avoid';
   return '<div style="column-count:2;column-gap:14px">'+LEASE_TERMS.map(section=>
-    `<div style="font-weight:800;color:#C8923A;font-size:9px;margin:5px 0 2px;border-bottom:1px solid #E3D9C6;padding-bottom:1px;break-after:avoid;${keep}">${esc(section.title)}</div>`+
+    `<div style="font-weight:800;color:var(--gold,#C9A24C);font-size:9px;margin:5px 0 2px;border-bottom:1px solid color-mix(in srgb,#E3D9C6 var(--tint,100%),var(--line,#E3D9C6));padding-bottom:1px;break-after:avoid;${keep}">${esc(section.title)}</div>`+
     section.clauses.map(clause=>
-      `<div style="margin-bottom:3px;${keep}"><div style="font-weight:800;color:#1A2744">${esc(clause.title)}</div>`+clause.body.map(p=>`<div style="margin-top:1px">${esc(p)}</div>`).join('')+'</div>'
+      `<div style="margin-bottom:3px;${keep}"><div style="font-weight:800;color:var(--ink,#1E2B4A)">${esc(clause.title)}</div>`+clause.body.map(p=>`<div style="margin-top:1px">${esc(p)}</div>`).join('')+'</div>'
     ).join('')
   ).join('')+'</div>';
 }
@@ -2292,16 +2292,16 @@ function breedingContractHtml(r,logoUrl){
         ${liveryContractCard('بيانات الفرس والفحل','',horseRows,'rtl')}
       </div>
       ${liveryContractCard('الباقة وتواريخ الدورات','',packageRows,'rtl')}`;
-  const termsHtml=`<div style="font-weight:800;color:#1A2744;margin-bottom:2px">١. موضوع الاتفاقية</div>
+  const termsHtml=`<div style="font-weight:800;color:var(--ink,#1E2B4A);margin-bottom:2px">١. موضوع الاتفاقية</div>
             &bull; اتفق الطرفان على قيام الطرف الأول (اسطبل Country Club Equestrian) بتنسيل الفرس المذكورة بياناتها أعلاه، والعائدة للطرف الثاني، من الفحل المذكور أعلاه العائد لاسطبل الطرف الأول، وفقاً للباقة والشروط الموضحة في هذه الاتفاقية.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">٢. آلية الدورة الواحدة</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">٢. آلية الدورة الواحدة</div>
             &bull; يُحدد شكل الدورة حسب اختيار العميل: يوم واحد يتكرر 3 مرات مع ترك فاصل بين كل تكرار، أو 3 أيام متتالية متواصلة.<br>
             &bull; <strong>ملاحظة هامة:</strong> يجب ألا تتجاوز الفترة الفاصلة بين الدورة الواحدة والدورة التي تليها 21 يوماً. في حال تجاوز هذه المدة، تُعتبر الدورة التالية ملغاة تلقائياً، ولا يحق للعميل الاعتراض على ذلك فيما بعد.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">٣. إيواء الفرس أثناء فترة الدورات</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">٣. إيواء الفرس أثناء فترة الدورات</div>
             &bull; بدون علف (الأكل): 2 ب.د/يوم.<br>
             &bull; مع توفير العلف (الأكل): 3 ب.د/يوم.<br>
             &bull; عدم الإيواء: يُحضر العميل الفرس ويأخذها في نفس اليوم.
-            <div style="font-weight:800;color:#1A2744;margin:5px 0 2px">٤. أحكام عامة</div>
+            <div style="font-weight:800;color:var(--ink,#1E2B4A);margin:5px 0 2px">٤. أحكام عامة</div>
             &bull; تُدفع قيمة الباقة المختارة كاملةً عند توقيع هذه الاتفاقية.<br>
             &bull; في حال اختيار الإيواء، تُحتسب قيمته على عدد أيام الإيواء الفعلية بواقع 3 دنانير بحرينية لليوم الواحد مع العلف، أو دينارين بدون علف.<br>
             &bull; يلتزم الطرف الثاني بالحضور في المواعيد المتفق عليها لكل دورة.<br>
@@ -2548,8 +2548,8 @@ function renderBreeding(){
   const data=breeding.filter(r=>!q||(r.mare_name||'').toLowerCase().includes(q)||(r.owner||'').toLowerCase().includes(q));
   document.getElementById('breedList').innerHTML=data.map(r=>{
     const days=['day1','day2','day3','day4','day5','day6','day7','day8','day9'].filter(d=>r[d]).map(d=>'<div class="breed-day">&#128197; '+fmt(r[d])+'</div>').join('');
-    const printBtn=r.stallion_name?'<button class="action-btn" style="background:#F6F2E8;color:#C8923A" title="Print Breeding Agreement" onclick="printBreedingContract('+r.id+')">&#128196;</button>':'';
-    return '<div class="breed-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><div style="font-weight:700;font-size:15px">&#128014; '+r.mare_name+'</div><div style="font-size:12px;color:var(--muted)">'+esc(r.owner||'')+' &middot; '+esc((r.mobile||'').toString().replace(/\.0$/,''))+'</div></div><div style="display:flex;gap:6px;align-items:center"><span class="badge badge-navy">'+(r.count||0)+' visits</span>'+printBtn+'<button class="action-btn" style="background:#E8EAF0;color:var(--navy)" onclick="editBreeding('+r.id+')">&#9999;&#65039;</button><button class="action-btn" style="background:#FDECEA;color:var(--red)" onclick="delRec(&apos;breeding&apos;,'+r.id+')">&#128465;&#65039;</button></div></div><div class="breed-days">'+(days||'<span style="color:var(--muted);font-size:13px">No dates</span>')+'</div></div>';
+    const printBtn=r.stallion_name?'<button class="action-btn" style="background:color-mix(in srgb,#F6F2E8 var(--tint,100%),var(--surface,#fff));color:var(--gold,#C9A24C)" title="Print Breeding Agreement" onclick="printBreedingContract('+r.id+')">&#128196;</button>':'';
+    return '<div class="breed-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div><div style="font-weight:700;font-size:15px">&#128014; '+r.mare_name+'</div><div style="font-size:12px;color:var(--muted)">'+esc(r.owner||'')+' &middot; '+esc((r.mobile||'').toString().replace(/\.0$/,''))+'</div></div><div style="display:flex;gap:6px;align-items:center"><span class="badge badge-navy">'+(r.count||0)+' visits</span>'+printBtn+'<button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="editBreeding('+r.id+')">&#9999;&#65039;</button><button class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" onclick="delRec(&apos;breeding&apos;,'+r.id+')">&#128465;&#65039;</button></div></div><div class="breed-days">'+(days||'<span style="color:var(--muted);font-size:13px">No dates</span>')+'</div></div>';
   }).join('')||'<p style="color:var(--muted);padding:12px">No records</p>';
 }
 async function addBreeding(){
@@ -2609,7 +2609,7 @@ function renderBookings(){
         :requestType==='livery'
           ?'<span class="badge badge-green">&#127968; Livery</span>'
           :requestType==='lease'
-            ?'<span class="badge" style="background:#EEF3FF;color:var(--navy)">&#128220; Lease</span>'
+            ?'<span class="badge" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)">&#128220; Lease</span>'
             :'<span class="badge badge-amber">&#128052; Hack Ride</span>';
       const pkgMatch=notes.match(/Package:\s*([^|]+)/);
       const pkg=request?.service_name||(pkgMatch?pkgMatch[1].trim():'');
@@ -2622,12 +2622,12 @@ function renderBookings(){
         ['Cancelled','Rejected'].includes(bookingStatus)?'badge-red':'badge-amber';
       const canViewSensitive=request&&typeof window.canUser==='function'&&window.canUser('bookings.sensitive.view');
       const safetyButton=canViewSensitive
-        ?'<button class="action-btn" style="background:#EEF3FF;color:var(--navy)" title="Protected rider details" onclick="viewBookingSafety('+request.id+')">&#128737;&#65039;</button>'
+        ?'<button class="action-btn" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" title="Protected rider details" onclick="viewBookingSafety('+request.id+')">&#128737;&#65039;</button>'
         :'';
       const printContractButton=canViewSensitive&&requestType==='training'
-        ?'<button class="action-btn" style="background:#F6F2E8;color:#C8923A" title="Print Training Contract" onclick="printTrainingContract('+request.id+')">&#128196;</button>'
+        ?'<button class="action-btn" style="background:color-mix(in srgb,#F6F2E8 var(--tint,100%),var(--surface,#fff));color:var(--gold,#C9A24C)" title="Print Training Contract" onclick="printTrainingContract('+request.id+')">&#128196;</button>'
         :canViewSensitive&&requestType==='ride'
-          ?'<button class="action-btn" style="background:#F6F2E8;color:#C8923A" title="Print Ride Contract" onclick="printRideContract('+request.id+')">&#128196;</button>'
+          ?'<button class="action-btn" style="background:color-mix(in srgb,#F6F2E8 var(--tint,100%),var(--surface,#fff));color:var(--gold,#C9A24C)" title="Print Ride Contract" onclick="printRideContract('+request.id+')">&#128196;</button>'
           :'';
       const canUpdate=request&&typeof window.canUser==='function'&&window.canUser('bookings.update');
       const canDeleteBooking=request&&typeof window.canUser==='function'&&window.canUser('bookings.delete');
@@ -2649,12 +2649,12 @@ function renderBookings(){
         '<td style="white-space:nowrap">'+
           safetyButton+
           printContractButton+
-          (canScheduleTraining?'<button class="action-btn" style="background:#E8F5EE;color:var(--green)" title="Assign instructor and create package sessions" onclick="openScheduleTrainingBooking('+request.id+')">&#128197;</button>':'')+
-          (r?'<button class="action-btn" style="background:#E8EAF0;color:var(--navy)" onclick="editIncome('+r.id+')">&#9999;&#65039;</button>':'')+
-          (r?'<button class="action-btn" style="background:#E8F5EE;color:var(--green)" onclick="printReceipt('+r.id+')">&#129534;</button>':'')+
-          (r&&r.status!=='Paid'?'<button class="action-btn" style="background:#E8F5EE;color:var(--green)" onclick="markPaid(\'income\','+r.id+','+r.amount_bd+')">&#9989;</button>':'')+
-          (!request?'<button class="action-btn" style="background:#FDECEA;color:var(--red)" onclick="delRec(\'income\','+r.id+')">&#128465;&#65039;</button>'
-            :canDeleteBooking?'<button class="action-btn" style="background:#FDECEA;color:var(--red)" title="Delete booking request" onclick="deleteBookingRequest('+request.id+')">&#128465;&#65039;</button>':'')+
+          (canScheduleTraining?'<button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" title="Assign instructor and create package sessions" onclick="openScheduleTrainingBooking('+request.id+')">&#128197;</button>':'')+
+          (r?'<button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="editIncome('+r.id+')">&#9999;&#65039;</button>':'')+
+          (r?'<button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="printReceipt('+r.id+')">&#129534;</button>':'')+
+          (r&&r.status!=='Paid'?'<button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="markPaid(\'income\','+r.id+','+r.amount_bd+')">&#9989;</button>':'')+
+          (!request?'<button class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" onclick="delRec(\'income\','+r.id+')">&#128465;&#65039;</button>'
+            :canDeleteBooking?'<button class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" title="Delete booking request" onclick="deleteBookingRequest('+request.id+')">&#128465;&#65039;</button>':'')+
         '</td>'+
       '</tr>';
     }).join('')+'</tbody></table>';
@@ -2696,10 +2696,10 @@ function openScheduleTrainingBooking(bookingRequestId){
       <div class="form-group"><label>Instructor *</label><select id="booking-instructor">${activeInstructorOptions(financial?.instructor_id||'')}</select></div>
       <div class="form-group" style="grid-column:1/-1"><label>Selected session slots</label><ol style="margin:0;padding-inline-start:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px">${slotList}</ol></div>
     </div>
-    <div style="margin-top:12px;padding:10px;border-radius:8px;background:var(--sand);font-size:12px;color:var(--muted)">This creates or links one Schedule row per slot. It does not change Amount BD, Paid BD, or the remaining balance.</div>
+    <div style="margin-top:12px;padding:10px;border-radius:8px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));font-size:12px;color:var(--muted)">This creates or links one Schedule row per slot. It does not change Amount BD, Paid BD, or the remaining balance.</div>
     <div class="btn-row">
       <button class="btn btn-green" id="scheduleTrainingBookingBtn" onclick="scheduleTrainingBooking(${request.id})">&#128197; Assign & Schedule ${slots.length} Sessions</button>
-      <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button>
+      <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button>
     </div>`);
 }
 
@@ -2768,7 +2768,7 @@ function editIncome(id){
     <div class="form-group"><label>Start Time</label><input type="time" id="ei-start" value="${escAttr(r.start_time||'')}"></div>
     <div class="form-group"><label>End Time</label><input type="time" id="ei-end" value="${escAttr(r.end_time||'')}"></div>
     <div class="form-group"><label>Notes</label><input type="text" id="ei-notes" value="${escAttr(r.notes||'')}"></div>
-  </div><div class="btn-row"><button class="btn btn-green" onclick="saveIncome(${id})">Save</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button></div>`);
+  </div><div class="btn-row"><button class="btn btn-green" onclick="saveIncome(${id})">Save</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button></div>`);
   syncIncomeInstructorField('ei');
 }
 async function saveIncome(id){
@@ -2821,21 +2821,21 @@ function editExpense(id){
     <div class="form-group"><label>Total BD</label><input type="number" step="0.001" id="ee-total" value="${r.amount_bd}" readonly></div>
     <div class="form-group"><label>Paid BD ${hasPlan?'(auto from installments)':''}</label><input type="number" step="0.001" id="ee-paid" value="${paidValue}" ${hasPlan?'readonly title="Paid BD is controlled by installment payments"':''}>${hasPlan?'<div style="font-size:11px;color:var(--muted);margin-top:4px">Edit payments from Installments, not here.</div>':''}</div>
     <div class="form-group"><label>Horse</label><select id="ee-horse"><option value="">&#8212;</option>${hOpts(r.horse)}</select></div>
-    <div class="form-group" style="grid-column:1/-1"><label>Agreement / Expense Details (text)</label><textarea id="ee-notes" rows="7" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;resize:vertical">${esc(expenseDetailsText(r)||'')}</textarea></div>
+    <div class="form-group" style="grid-column:1/-1"><label>Agreement / Expense Details (text)</label><textarea id="ee-notes" rows="7" style="width:100%;padding:10px;border:1px solid var(--line,#E3D9C6);border-radius:8px;font-family:inherit;font-size:13px;resize:vertical">${esc(expenseDetailsText(r)||'')}</textarea></div>
     <div class="form-group" style="grid-column:1/-1">
       <label>Invoice</label>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fafafa;display:grid;gap:10px">
+      <div style="border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:12px;background:var(--surface,#fff);display:grid;gap:10px">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <button type="button" class="action-btn" style="background:#EEF3FF;color:var(--navy);padding:8px 12px" onclick="document.getElementById('ee-invoice-file').click()">&#128206; Attach Invoice</button>
+          <button type="button" class="action-btn" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 12px" onclick="document.getElementById('ee-invoice-file').click()">&#128206; Attach Invoice</button>
           <input type="file" id="ee-invoice-file" accept="image/*,.pdf" style="display:none" onchange="handleInvoiceAttachment('ee',this)">
           <span id="ee-invoice-file-name" style="font-size:12px;color:var(--muted)">No invoice attached</span>
-          <button type="button" class="action-btn" style="background:#FDECEA;color:var(--red);padding:7px 10px" onclick="clearInvoiceAttachment('ee')">Remove</button>
+          <button type="button" class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:7px 10px" onclick="clearInvoiceAttachment('ee')">Remove</button>
         </div>
         <div class="tbl-wrap"><table style="margin:0"><thead><tr><th>Invoice Item / Description</th><th>Amount BD</th><th></th></tr></thead><tbody id="ee-invoice-lines"></tbody><tfoot><tr><th>Total</th><th id="ee-invoice-total">BHD 0.000</th><th></th></tr></tfoot></table></div>
-        <div><button type="button" class="action-btn" style="background:#E8F5EE;color:var(--green);padding:8px 12px" onclick="addInvoiceLine('ee')">&#10133; Add Invoice Line</button></div>
+        <div><button type="button" class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);padding:8px 12px" onclick="addInvoiceLine('ee')">&#10133; Add Invoice Line</button></div>
       </div>
     </div>
-  </div><div class="btn-row"><button class="btn btn-red" onclick="saveExpense(${id})">Save</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button></div>`);
+  </div><div class="btn-row"><button class="btn btn-red" onclick="saveExpense(${id})">Save</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button></div>`);
   renderInvoiceEditor('ee',expenseInvoice(r));
 }
 async function saveExpense(id){
@@ -2912,7 +2912,7 @@ function editHorse(id){
         <label style="display:flex;align-items:center;gap:6px;font-weight:400;font-size:13px;cursor:pointer"><input type="checkbox" id="eh-feed-wood" ${h.feed_wood_shavings?'checked':''}> Wood Shavings (10 BD/16 bags)</label>
       </div>
     </div>
-    <div class="form-group" style="grid-column:1/-1"><label>Livery Notes</label><textarea id="eh-livery-notes" style="width:100%;min-height:60px;border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:14px;background:var(--cream);font-family:inherit;resize:vertical">${escAttr(h.livery_notes||'')}</textarea></div>
+    <div class="form-group" style="grid-column:1/-1"><label>Livery Notes</label><textarea id="eh-livery-notes" style="width:100%;min-height:60px;border:1px solid var(--line,#E3D9C6);border-radius:8px;padding:9px 11px;font-size:14px;background:var(--page,#FCFAF4);font-family:inherit;resize:vertical">${escAttr(h.livery_notes||'')}</textarea></div>
     <div class="form-group" style="grid-column:1/-1">
       <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="eh-lease-active" ${h.lease_active?'checked':''}> Long-Term Lease Active</label>
     </div>
@@ -2926,7 +2926,7 @@ function editHorse(id){
     <div class="form-group"><label>Farrier Name</label><input type="text" id="eh-lease-farrier-name" value="${escAttr(h.lease_farrier_name||'')}"></div>
     <div class="form-group"><label>Trainer Name</label><input type="text" id="eh-lease-trainer" value="${escAttr(h.lease_trainer_name||'')}"></div>
     <div class="form-group"><label>Lease Start Date</label><input type="date" id="eh-lease-start" value="${h.lease_start_date||''}"></div>
-  </div><div class="btn-row"><button class="btn btn-amber" onclick="saveHorse(${id})">Save</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button></div>`);
+  </div><div class="btn-row"><button class="btn btn-amber" onclick="saveHorse(${id})">Save</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button></div>`);
 }
 async function saveHorse(id){
   const microchip=validatedMicrochipInput('eh-micro',(CCE.horses.find(horses,id)||{}).microchip);
@@ -2958,7 +2958,7 @@ function editBreeding(id){
     <div class="form-group"><label>Day 7</label><input type="date" id="eb-d7" value="${r.day7||''}"></div>
     <div class="form-group"><label>Day 8</label><input type="date" id="eb-d8" value="${r.day8||''}"></div>
     <div class="form-group"><label>Day 9</label><input type="date" id="eb-d9" value="${r.day9||''}"></div>
-  </div><div class="btn-row"><button class="btn btn-navy" onclick="saveBreeding(${id})">Save</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button></div>`);
+  </div><div class="btn-row"><button class="btn btn-navy" onclick="saveBreeding(${id})">Save</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button></div>`);
 }
 async function saveBreeding(id){
   try{await sbPatch('breeding',id,{mare_name:document.getElementById('eb-mare').value,mare_breed:document.getElementById('eb-mare-breed').value||null,owner:document.getElementById('eb-owner').value,owner_id:document.getElementById('eb-owner-id').value||null,mobile:document.getElementById('eb-mobile').value||null,owner_email:document.getElementById('eb-owner-email').value||null,stallion_name:document.getElementById('eb-stallion').value||null,stallion_breed:document.getElementById('eb-stallion-breed').value||null,count:parseInt(document.getElementById('eb-count').value)||1,package_price_bd:parseFloat(document.getElementById('eb-price').value)||0,boarding_plan:document.getElementById('eb-boarding').value||null,boarding_days:parseInt(document.getElementById('eb-boarding-days').value)||0,agreement_date:document.getElementById('eb-agreement-date').value||null,day1:document.getElementById('eb-d1').value||null,day2:document.getElementById('eb-d2').value||null,day3:document.getElementById('eb-d3').value||null,day4:document.getElementById('eb-d4').value||null,day5:document.getElementById('eb-d5').value||null,day6:document.getElementById('eb-d6').value||null,day7:document.getElementById('eb-d7').value||null,day8:document.getElementById('eb-d8').value||null,day9:document.getElementById('eb-d9').value||null});closeModal();await loadAll();}catch(e){showError('Error',e);}
@@ -2967,15 +2967,15 @@ function openTrainingPaymentModal(id){
   const r=income.find(x=>String(x.id)===String(id));if(!r)return;
   const total=moneyNum(r.amount_bd);
   openModal('Training Payment — 50/50 Split',`
-    <div style="background:var(--sand);border-radius:12px;padding:14px;margin-bottom:14px;line-height:1.8">
+    <div style="background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:12px;padding:14px;margin-bottom:14px;line-height:1.8">
       <div><strong>Customer:</strong> ${esc(r.customer_name||'—')}</div>
       <div><strong>Gross payment:</strong> ${BD(total)}</div>
       <div style="color:var(--green)"><strong>Stable:</strong> ${BD(splitStableHalf(total))}</div>
-      <div style="color:var(--navy)"><strong>Instructor:</strong> ${BD(total-splitStableHalf(total))}</div>
+      <div style="color:var(--ink,#1E2B4A)"><strong>Instructor:</strong> ${BD(total-splitStableHalf(total))}</div>
     </div>
     <div class="form-group"><label>Instructor receiving the 50% share *</label><select id="training-payment-instructor">${activeInstructorOptions(r.instructor_id,instructorNameById(r.instructor_id,''))}</select></div>
     <div style="font-size:11px;color:var(--muted);margin-top:8px">The customer receipt remains ${BD(total)} and the remaining balance becomes ${BD(0)}.</div>
-    <div class="btn-row"><button class="btn btn-green" onclick="confirmTrainingPayment(${r.id})">Confirm Payment & Split</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button></div>`);
+    <div class="btn-row"><button class="btn btn-green" onclick="confirmTrainingPayment(${r.id})">Confirm Payment & Split</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button></div>`);
 }
 async function confirmTrainingPayment(id){
   const r=income.find(x=>String(x.id)===String(id));if(!r)return;
@@ -3127,8 +3127,8 @@ function incomeBookingSectionInner(prefix,currentIncomeId,currentRequestId){
   const ids=incomeBookingFieldIds(prefix);
   const options=incomeBookingCandidates(currentIncomeId,currentRequestId)
     .map(b=>`<option value="${escAttr(b.id)}" ${String(b.id)===String(currentRequestId??'')?'selected':''}>${esc(incomeBookingOptionLabel(b))}</option>`).join('');
-  return `<div style="border:1px solid var(--gold,#C9A24C);border-radius:12px;padding:12px;background:#FFFDF8">
-    <div style="font-weight:800;color:var(--navy);margin-bottom:8px">&#127919; Lesson Booking — حجز الحصص</div>
+  return `<div style="border:1px solid var(--gold,var(--gold,#C9A24C));border-radius:12px;padding:12px;background:var(--surface,#fff)">
+    <div style="font-weight:800;color:var(--ink,#1E2B4A);margin-bottom:8px">&#127919; Lesson Booking — حجز الحصص</div>
     <label>Booking</label>
     <select id="${ids.select}" onchange="onIncomeBookingChange('${prefix}')"><option value="">&#10133; New booking — حجز جديد</option>${options}</select>
     <div id="${ids.details}" style="margin-top:8px"></div>
@@ -3142,10 +3142,10 @@ const LESSON_BOOKING_PACKAGES=Object.freeze([
   {name:'12 Sessions Package',label:'Pro Pack',sessions:12,price:100}
 ]);
 function lessonBookingNewFormHtml(prefix){
-  const pkgs=LESSON_BOOKING_PACKAGES.map(pkg=>`<button type="button" class="lb-pkg" data-pkg="${escAttr(pkg.name)}" onclick="selectLessonBookingPackage('${prefix}','${escAttr(pkg.name)}')" style="border:1.5px solid var(--border);border-radius:10px;background:#fff;padding:8px 6px;cursor:pointer;text-align:center;font-family:inherit">
-      <div style="font-weight:800;color:var(--navy);font-size:13px">${esc(pkg.label)}</div>
+  const pkgs=LESSON_BOOKING_PACKAGES.map(pkg=>`<button type="button" class="lb-pkg" data-pkg="${escAttr(pkg.name)}" onclick="selectLessonBookingPackage('${prefix}','${escAttr(pkg.name)}')" style="border:1.5px solid var(--line,#E3D9C6);border-radius:10px;background:var(--surface,#fff);padding:8px 6px;cursor:pointer;text-align:center;font-family:inherit">
+      <div style="font-weight:800;color:var(--ink,#1E2B4A);font-size:13px">${esc(pkg.label)}</div>
       <div style="font-size:11px;color:var(--muted)">${pkg.sessions} ${pkg.sessions===1?'session':'sessions'}</div>
-      <div style="font-weight:800;color:#C8923A">${pkg.price} BD</div>
+      <div style="font-weight:800;color:var(--gold,#C9A24C)">${pkg.price} BD</div>
     </button>`).join('');
   const input=(id,label,type,extra='')=>`<div class="form-group"><label>${label}</label><input type="${type}" id="${prefix}-lb-${id}" ${extra}></div>`;
   return `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">Choose a package to create the booking together with this income. Leave it empty to save the income only.</div>
@@ -3159,7 +3159,7 @@ function lessonBookingNewFormHtml(prefix){
         ${input('emergency','Emergency Contact — رقم الطوارئ','tel','maxlength="32"')}
         <div class="form-group" style="grid-column:1/-1"><label>Health Condition — الحالة الصحية</label><input type="text" id="${prefix}-lb-health" maxlength="500"></div>
       </div>
-      <div style="font-weight:700;color:var(--navy);margin:6px 0">&#128197; Session Times — مواعيد الحصص</div>
+      <div style="font-weight:700;color:var(--ink,#1E2B4A);margin:6px 0">&#128197; Session Times — مواعيد الحصص</div>
       <div id="${prefix}-lb-slots"></div>
     </div>`;
 }
@@ -3176,7 +3176,7 @@ function selectLessonBookingPackage(prefix,name){
   document.querySelectorAll('#'+prefix+'-lb-new .lb-pkg').forEach(btn=>{
     const on=!same&&btn.dataset.pkg===name;
     btn.style.borderColor=on?'#C9A24C':'var(--border)';
-    btn.style.background=on?'#FBF3E2':'#fff';
+    btn.style.background=on?'color-mix(in srgb,#FBF3E2 var(--tint,100%),var(--surface,#fff))':'var(--surface,#fff)';
   });
   const fields=document.getElementById(prefix+'-lb-fields');
   if(fields)fields.style.display=same?'none':'';
@@ -3196,8 +3196,8 @@ function selectLessonBookingPackage(prefix,name){
     const prev=previous[i-1]||{};
     const date=prev.date||(i===1?firstDate:'');
     const time=prev.time||(i===1&&TIME_SLOTS.includes(firstTime)?firstTime:'');
-    html+=`<div data-slot="${i}" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px 8px;align-items:center;background:var(--sand);border-radius:8px;padding:6px 10px;margin-bottom:6px">
-      <div style="grid-column:1/-1;font-weight:700;font-size:12px;color:var(--navy)">&#128197; حصة ${i}</div>
+    html+=`<div data-slot="${i}" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px 8px;align-items:center;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;padding:6px 10px;margin-bottom:6px">
+      <div style="grid-column:1/-1;font-weight:700;font-size:12px;color:var(--ink,#1E2B4A)">&#128197; حصة ${i}</div>
       <input type="date" id="${prefix}-lb-date-${i}" value="${escAttr(date)}">
       <select id="${prefix}-lb-time-${i}"><option value="">— Time —</option>${lessonBookingTimeOptions(time)}</select>
     </div>`;
@@ -3271,7 +3271,7 @@ function incomeBookingSlotRows(b){
   }).join('');
 }
 function incomeBookingDetailsHtml(b,privateDetails){
-  const field=(label,value,ltr)=>`<div><div style="font-size:11px;color:var(--muted);font-weight:700">${label}</div><div style="font-size:13px;font-weight:600;color:var(--navy)"${ltr?' dir="ltr"':''}>${value||'—'}</div></div>`;
+  const field=(label,value,ltr)=>`<div><div style="font-size:11px;color:var(--muted);font-weight:700">${label}</div><div style="font-size:13px;font-weight:600;color:var(--ink,#1E2B4A)"${ltr?' dir="ltr"':''}>${value||'—'}</div></div>`;
   const slotCount=Array.isArray(b.session_slots)?b.session_slots.length:0;
   const p=privateDetails||{};
   const canViewSensitive=typeof window.canUser!=='function'||window.canUser('bookings.sensitive.view');
@@ -3284,7 +3284,7 @@ function incomeBookingDetailsHtml(b,privateDetails){
         ${field('Emergency Contact',esc(p.emergency_contact||''),true)}
         <div style="grid-column:1/-1">${field('Health / Safety Notes',esc(p.health_notes||'None provided'))}</div>
       </div>`;
-  return `<div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#FAF8F3;display:grid;gap:12px">
+  return `<div style="border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:12px;background:var(--surface,#fff);display:grid;gap:12px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
       ${field('Customer',esc(p.customer_name||b.customer_name||''))}
       ${field('Phone',esc(p.phone||b.phone||''),true)}
@@ -3379,7 +3379,7 @@ function trainingSplitHTML(r){
   if(!trainingSplitEnabled(r))return `<div style="min-width:150px;font-size:11px;line-height:1.65"><strong>Legacy — preserved</strong><br><span style="color:var(--green)">Stable: ${BD(paid)}</span><br><span style="color:var(--muted)">No retroactive split</span></div>`;
   if(paid<=0)return '<span style="color:var(--muted)">Awaiting payment</span>';
   const instructor=instructorNameById(r.instructor_id,'Unassigned instructor');
-  return `<div style="min-width:150px;font-size:11px;line-height:1.65"><strong>${esc(instructor)}</strong><br><span style="color:var(--green)">Stable: ${BD(incomeStableShare(r))}</span><br><span style="color:var(--navy)">Instructor: ${BD(incomeInstructorShare(r))}</span></div>`;
+  return `<div style="min-width:150px;font-size:11px;line-height:1.65"><strong>${esc(instructor)}</strong><br><span style="color:var(--green)">Stable: ${BD(incomeStableShare(r))}</span><br><span style="color:var(--ink,#1E2B4A)">Instructor: ${BD(incomeInstructorShare(r))}</span></div>`;
 }
 function populateLists(){
   const cl=document.getElementById('cList');
@@ -3606,16 +3606,16 @@ function buildSessionSlots(count){
   wrap.style.display='block';
   let html='';
   for(let i=1;i<=count;i++){
-    html+=`<div style="background:var(--sand);border-radius:10px;padding:12px 14px;margin-bottom:10px">
-      <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:8px">&#128197; حصة ${i}</div>
+    html+=`<div style="background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px;padding:12px 14px;margin-bottom:10px">
+      <div style="font-weight:700;font-size:13px;color:var(--ink,#1E2B4A);margin-bottom:8px">&#128197; حصة ${i}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div class="form-group">
           <label>التاريخ *</label>
-          <input type="date" id="sess-date-${i}" min="${bahrainDateISO()}" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif">
+          <input type="date" id="sess-date-${i}" min="${bahrainDateISO()}" style="width:100%;border:1px solid var(--line,#E3D9C6);border-radius:8px;padding:8px 10px;font-size:13px;background:var(--surface,#fff);font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif">
         </div>
         <div class="form-group">
           <label>الوقت *</label>
-          <select id="sess-time-${i}" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif">
+          <select id="sess-time-${i}" style="width:100%;border:1px solid var(--line,#E3D9C6);border-radius:8px;padding:8px 10px;font-size:13px;background:var(--surface,#fff);font-family:'Cairo','Segoe UI',Roboto,Arial,sans-serif">
             <optgroup label="🌅 الفترة الصباحية">
               <option value="08:00">08:00 ص</option>
               <option value="08:45">08:45 ص</option>
@@ -3682,7 +3682,7 @@ async function submitTraining(){
       'Package: <strong>'+esc(selectedPkg)+'</strong><br>'+
       'Sessions: <strong>'+selectedPkgSessions+' حصص</strong><br>'+
       'Amount: <strong>'+acceptedAmount+' BD</strong><br><br>'+
-      '<div style="font-size:12px;color:#666;margin-top:8px">'+slots.map((s,i)=>'&#128197; حصة '+(i+1)+': '+esc(s.date)+' @ '+esc(s.time)).join('<br>')+'</div>'+
+      '<div style="font-size:12px;color:var(--muted,#7A8399);margin-top:8px">'+slots.map((s,i)=>'&#128197; حصة '+(i+1)+': '+esc(s.date)+' @ '+esc(s.time)).join('<br>')+'</div>'+
       '<br>Transfer to IBAN:<br><strong class="iban">BH23BIBB00100002375646</strong><button class="whatsapp-btn secondary" onclick="openWhatsAppProof(\'training\')">📱 Send Payment Proof via WhatsApp</button>'+
       '<br><br><strong style="color:var(--red)">⚠️ If we do not receive payment proof within 24 hours, this request will be automatically cancelled.</strong>';
   }catch(e){showError('Error',e);btn.disabled=false;btn.textContent=t('sendTraining');}
@@ -4066,7 +4066,7 @@ function logNotif(msg){
   const el=document.getElementById('notifLog');
   if(!el) return;
   const time=new Date().toLocaleTimeString('en-GB');
-  el.innerHTML='<div style="padding:3px 0;border-bottom:1px solid var(--border)">'+time+' — '+msg+'</div>'+el.innerHTML;
+  el.innerHTML='<div style="padding:3px 0;border-bottom:1px solid var(--line,#E3D9C6)">'+time+' — '+msg+'</div>'+el.innerHTML;
 }
 
 
@@ -4079,7 +4079,7 @@ let schedStatus='scheduled';
 let schedDate=new Date(); schedDate.setHours(0,0,0,0);
 
 const ACTIVITY_COLORS={
-  'Hack':'#C8923A','Lesson':'#1E7D4E','Breeding':'#1A2744',
+  'Hack':'#C9A24C','Lesson':'#1E7D4E','Breeding':'#5B7DB1',
   'Bran':'#8B4513','Livery':'#5B6A8A','Rent':'#9B6A3C','Others':'#7A8399'
 };
 
@@ -4090,7 +4090,7 @@ function setSchedView(v){
   const btns={active:'schedViewActive',day:'schedViewDay',week:'schedViewWeek'};
   Object.keys(btns).forEach(k=>{
     const b=document.getElementById(btns[k]);
-    if(b){b.style.background=v===k?'var(--amber)':'#f0f0f0';b.style.color=v===k?'#fff':'var(--navy)';}
+    if(b){b.style.background=v===k?'var(--amber)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';b.style.color=v===k?'#fff':'var(--ink,#1E2B4A)';}
   });
   renderSchedule();
 }
@@ -4115,8 +4115,8 @@ function syncSchedStatusButtons(){
   const buttons={all:'schedStatusAll',scheduled:'schedStatusScheduled',done:'schedStatusDone',pending:'schedStatusPending',cancelled:'schedStatusCancelled'};
   Object.entries(buttons).forEach(([status,id])=>{
     const button=document.getElementById(id);if(!button)return;
-    button.style.background=schedStatus===status?'var(--amber)':'#f0f0f0';
-    button.style.color=schedStatus===status?'#fff':'var(--navy)';
+    button.style.background=schedStatus===status?'var(--amber)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';
+    button.style.color=schedStatus===status?'#fff':'var(--ink,#1E2B4A)';
   });
 }
 
@@ -4243,15 +4243,15 @@ function adminSessionCard(ev){
   const isDone=statusKey==='done';
   const statusColor=isDone?'var(--green)':statusKey==='cancelled'?'var(--red)':'var(--amber)';
   const statusBg=isDone?'#E8F5EE':statusKey==='cancelled'?'#FDECEA':'#FEF3E2';
-  return `<div onclick="viewEvent('${ev.id}')" style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;border-left:4px solid ${ev.color};cursor:pointer;opacity:${isDone?0.75:1}">
+  return `<div onclick="viewEvent('${ev.id}')" style="background:var(--surface,#fff);border:1px solid var(--line,#E3D9C6);border-radius:14px;padding:16px;margin-bottom:10px;border-left:4px solid ${ev.color};cursor:pointer;opacity:${isDone?0.75:1}">
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="font-size:28px">🐴</div>
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-          <span style="font-weight:700;font-size:15px;color:var(--navy)">${esc(fmtTimeShort(ev.start||''))} ${esc(ev.activity||'')}</span>
+          <span style="font-weight:700;font-size:15px;color:var(--ink,#1E2B4A)">${esc(fmtTimeShort(ev.start||''))} ${esc(ev.activity||'')}</span>
           <span style="background:${statusBg};color:${statusColor};border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">${esc(ev.status)}</span>
-          ${ev.paymentStatus?`<span style="background:#EEF3FF;color:var(--navy);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">Payment: ${esc(ev.paymentStatus)}</span>`:''}
-          ${ev.source==='income'?'<span style="background:#e8f0ff;color:#1A2744;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">Income</span>':''}
+          ${ev.paymentStatus?`<span style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">Payment: ${esc(ev.paymentStatus)}</span>`:''}
+          ${ev.source==='income'?'<span style="background:color-mix(in srgb,#E8F0FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">Income</span>':''}
         </div>
         <div style="font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap">
           ${ev.horse?`<span>🐴 ${esc(ev.horse)}</span>`:''}
@@ -4259,7 +4259,7 @@ function adminSessionCard(ev){
           ${ev.instructor?`<span>🎓 ${esc(ev.instructor)}</span>`:''}
           ${(ev.date||ev.start)?`<span>📅 ${esc(fmtDisplayDate(ev.date))} &nbsp; ⏱ ${esc(fmtTimeShort(ev.start))}${ev.end?' → '+esc(fmtTimeShort(ev.end)):''}</span>`:''}
         </div>
-        ${ev.notes?`<div style="margin-top:8px;background:var(--sand);border-radius:8px;padding:8px 10px;font-size:12px">${esc(ev.notes)}</div>`:''}
+        ${ev.notes?`<div style="margin-top:8px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;padding:8px 10px;font-size:12px">${esc(ev.notes)}</div>`:''}
       </div>
     </div>
   </div>`;
@@ -4281,7 +4281,7 @@ function renderSchedule(){
     const activeEvents=visibleEvents;
     document.getElementById('schedDateLabel').textContent='All Dates — '+sessionStatusLabel(schedStatus);
     if(!activeEvents.length){
-      el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);background:#fff;border-radius:14px;border:1px solid var(--border)">No '+esc(sessionStatusLabel(schedStatus).toLowerCase())+' sessions</div>';
+      el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);background:var(--surface,#fff);border-radius:14px;border:1px solid var(--line,#E3D9C6)">No '+esc(sessionStatusLabel(schedStatus).toLowerCase())+' sessions</div>';
       return;
     }
     // Sort by date then time
@@ -4314,7 +4314,7 @@ function renderSchedule(){
 
     // Card list view — same style as Instructor Portal
     if(!dayEvents.length){
-      el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);background:#fff;border-radius:14px;border:1px solid var(--border)">No sessions scheduled</div>';
+      el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);background:var(--surface,#fff);border-radius:14px;border:1px solid var(--line,#E3D9C6)">No sessions scheduled</div>';
     }else{
       el.innerHTML=dayEvents.map(ev=>adminSessionCard(ev)).join('');
     }
@@ -4346,7 +4346,7 @@ function viewEvent(id){
   const all=getAllEvents();
   const ev=all.find(e=>e.id===id);
   if(!ev) return;
-  const src=ev.source==='income'?'<span style="background:#e8f0ff;color:#1A2744;border-radius:6px;padding:2px 8px;font-size:11px">From Income</span>':'<span style="background:#e8f5ee;color:var(--green);border-radius:6px;padding:2px 8px;font-size:11px">Scheduled</span>';
+  const src=ev.source==='income'?'<span style="background:color-mix(in srgb,#E8F0FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:6px;padding:2px 8px;font-size:11px">From Income</span>':'<span style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);border-radius:6px;padding:2px 8px;font-size:11px">Scheduled</span>';
   openModal('&#128197; '+esc(ev.activity)+' — '+esc(ev.date),`
     <div style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;gap:8px;align-items:center">${src}
@@ -4360,12 +4360,12 @@ function viewEvent(id){
         <div><div style="font-size:11px;color:var(--muted)">Customer</div><div style="font-weight:700">${esc(ev.customer||'—')}</div></div>
         ${ev.instructor?`<div><div style="font-size:11px;color:var(--muted)">Instructor</div><div style="font-weight:700">${esc(ev.instructor)}</div></div>`:''}
       </div>
-      ${ev.notes?`<div style="background:var(--sand);padding:10px;border-radius:8px;font-size:13px">${esc(ev.notes)}</div>`:''}
+      ${ev.notes?`<div style="background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));padding:10px;border-radius:8px;font-size:13px">${esc(ev.notes)}</div>`:''}
       <div class="btn-row">
         ${ev.source==='schedule'?`<button class="btn btn-amber" onclick="closeModal();openEditSchedule('${ev.dbId}')">&#9999;&#65039; Edit</button>`:''}
         ${ev.source==='schedule'&&ev.status!=='Done'?`<button class="btn btn-green" style="width:auto;padding:8px 16px" onclick="markSchedDone('${ev.dbId}')">&#9989; Mark Done</button>`:''}
-        ${ev.source==='schedule'?`<button class="btn" style="background:#FDECEA;color:var(--red);width:auto;padding:8px 16px" onclick="delSchedule('${ev.dbId}')">&#128465;&#65039;</button>`:''}
-        <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Close</button>
+        ${ev.source==='schedule'?`<button class="btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);width:auto;padding:8px 16px" onclick="delSchedule('${ev.dbId}')">&#128465;&#65039;</button>`:''}
+        <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Close</button>
       </div>
     </div>`);
 }
@@ -4386,7 +4386,7 @@ function openAddSchedule(prefillDate){
     </div>
     <div class="btn-row">
       <button class="btn btn-green" onclick="saveSchedule()">&#128190; Save Session</button>
-      <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button>
+      <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button>
     </div>`);
   syncScheduleInstructorField();
 }
@@ -4448,7 +4448,7 @@ async function openEditSchedule(id){
     </div>
     <div class="btn-row">
       <button class="btn btn-amber" onclick="updateSchedule('${r.id}')">&#128190; Save Changes</button>
-      <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button>
+      <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button>
     </div>`);
   syncScheduleInstructorField();
 }
@@ -4606,10 +4606,10 @@ async function loadInstrData(){
 
 function setInstrView(v){
   instrView=v;
-  document.getElementById('instrViewActive').style.background=v==='active'?'var(--green)':'#f0f0f0';
-  document.getElementById('instrViewActive').style.color=v==='active'?'#fff':'var(--navy)';
-  document.getElementById('instrViewWeek').style.background=v==='week'?'var(--green)':'#f0f0f0';
-  document.getElementById('instrViewWeek').style.color=v==='week'?'#fff':'var(--navy)';
+  document.getElementById('instrViewActive').style.background=v==='active'?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';
+  document.getElementById('instrViewActive').style.color=v==='active'?'#fff':'var(--ink,#1E2B4A)';
+  document.getElementById('instrViewWeek').style.background=v==='week'?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';
+  document.getElementById('instrViewWeek').style.color=v==='week'?'#fff':'var(--ink,#1E2B4A)';
   renderInstrSchedule();
 }
 
@@ -4617,8 +4617,8 @@ function syncInstrStatusButtons(){
   const buttons={all:'instrStatusAll',scheduled:'instrStatusScheduled',done:'instrStatusDone',cancelled:'instrStatusCancelled'};
   Object.entries(buttons).forEach(([status,id])=>{
     const button=document.getElementById(id);if(!button)return;
-    button.style.background=instrStatus===status?'var(--green)':'#f0f0f0';
-    button.style.color=instrStatus===status?'#fff':'var(--navy)';
+    button.style.background=instrStatus===status?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';
+    button.style.color=instrStatus===status?'#fff':'var(--ink,#1E2B4A)';
   });
 }
 
@@ -4634,8 +4634,8 @@ function setInstrScope(scope){
   window._instrSessions = window._instrMySessions||[];
   const allBtn=document.getElementById('instrScopeAll');
   const mineBtn=document.getElementById('instrScopeMine');
-  if(allBtn){allBtn.style.background=scope==='all'?'var(--green)':'#f0f0f0'; allBtn.style.color=scope==='all'?'#fff':'var(--navy)';}
-  if(mineBtn){mineBtn.style.background=scope==='mine'?'var(--green)':'#f0f0f0'; mineBtn.style.color=scope==='mine'?'#fff':'var(--navy)';}
+  if(allBtn){allBtn.style.background=scope==='all'?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))'; allBtn.style.color=scope==='all'?'#fff':'var(--ink,#1E2B4A)';}
+  if(mineBtn){mineBtn.style.background=scope==='mine'?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))'; mineBtn.style.color=scope==='mine'?'#fff':'var(--ink,#1E2B4A)';}
   renderInstrSchedule();
 }
 
@@ -4659,7 +4659,7 @@ function renderInstrSchedule(){
     const activeSess=visibleSessions;
     document.getElementById('instrDateLabel').textContent='All Dates — '+sessionStatusLabel(instrStatus)+' — My Sessions';
     if(!activeSess.length){
-      el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);background:#fff;border-radius:14px;border:1px solid var(--border)">No '+esc(sessionStatusLabel(instrStatus).toLowerCase())+' sessions</div>';
+      el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);background:var(--surface,#fff);border-radius:14px;border:1px solid var(--line,#E3D9C6)">No '+esc(sessionStatusLabel(instrStatus).toLowerCase())+' sessions</div>';
       return;
     }
     // Sort by date and time
@@ -4731,10 +4731,10 @@ function instrHorseInfo(horseName){
   const h=horses.find(x=>x.horse_name===horseName);
   if(!h) return '';
   return `<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
-    ${h.sex?`<span style="font-size:11px;background:#f0f0f0;border-radius:5px;padding:2px 7px">${esc(h.sex)}</span>`:''}
-    ${h.color?`<span style="font-size:11px;background:#f0f0f0;border-radius:5px;padding:2px 7px">${esc(h.color)}</span>`:''}
-    ${h.breed?`<span style="font-size:11px;background:#f0f0f0;border-radius:5px;padding:2px 7px">${esc(h.breed)}</span>`:''}
-    ${h.farrier_date?`<span style="font-size:11px;background:#FEF3E2;color:var(--amber);border-radius:5px;padding:2px 7px">🔧 ${fmt(h.farrier_date)}</span>`:''}
+    ${h.sex?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.sex)}</span>`:''}
+    ${h.color?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.color)}</span>`:''}
+    ${h.breed?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.breed)}</span>`:''}
+    ${h.farrier_date?`<span style="font-size:11px;background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--amber);border-radius:5px;padding:2px 7px">🔧 ${fmt(h.farrier_date)}</span>`:''}
   </div>`;
 }
 
@@ -4750,11 +4750,11 @@ function instrAddNote(id, currentNote){
   openModal('📝 Add Note',`
     <div class="form-group">
       <label>Note</label>
-      <textarea id="instr-note" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;background:#FDFAF4;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;min-height:100px;resize:vertical">${esc(currentNote)}</textarea>
+      <textarea id="instr-note" style="width:100%;border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:11px 14px;font-size:14px;background:var(--surface,#fff);font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;min-height:100px;resize:vertical">${esc(currentNote)}</textarea>
     </div>
     <div class="btn-row">
       <button class="btn btn-green" onclick="saveInstrNote(${id})">💾 Save Note</button>
-      <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button>
+      <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button>
     </div>`);
 }
 
@@ -4797,22 +4797,22 @@ function renderInstructors(){
     const trainerShare=income.filter(r=>String(r.instructor_id||'')===String(instr.id)&&trainingSplitEnabled(r)).reduce((sum,r)=>sum+incomeInstructorShare(r),0);
     const canSeeFinance=typeof window.canUser!=='function'||window.canUser('income.view');
 
-    return `<div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px">
+    return `<div style="background:var(--surface,#fff);border:1px solid var(--line,#E3D9C6);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px">
       <div style="width:46px;height:46px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-shrink:0">&#127919;</div>
       <div style="flex:1;min-width:0">
-        <div style="font-weight:700;font-size:15px;color:var(--navy)">${esc(instr.name)}</div>
+        <div style="font-weight:700;font-size:15px;color:var(--ink,#1E2B4A)">${esc(instr.name)}</div>
         <div style="font-size:12px;color:var(--muted);margin-top:2px">${esc(instr.phone||'No phone')}</div>
         <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
-          <span style="font-size:11px;background:#E8F5EE;color:var(--green);border-radius:6px;padding:2px 8px;font-weight:600">&#128197; ${monthSess.length} sessions this month</span>
-          <span style="font-size:11px;background:#EEF2FF;color:var(--navy);border-radius:6px;padding:2px 8px;font-weight:600">&#9989; ${doneSess.length} done</span>
+          <span style="font-size:11px;background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);border-radius:6px;padding:2px 8px;font-weight:600">&#128197; ${monthSess.length} sessions this month</span>
+          <span style="font-size:11px;background:color-mix(in srgb,#EEF2FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:6px;padding:2px 8px;font-weight:600">&#9989; ${doneSess.length} done</span>
           <span style="font-size:11px;background:${active?'#E8F5EE':'#FDECEA'};color:${active?'var(--green)':'var(--red)'};border-radius:6px;padding:2px 8px;font-weight:600">${active?'Active':'Inactive'}</span>
-          ${canSeeFinance?`<span style="font-size:11px;background:#FFF6DF;color:#8A5A00;border-radius:6px;padding:2px 8px;font-weight:700">Instructor share: ${BD(trainerShare)}</span>`:''}
-          <span style="font-size:11px;background:#F0F1F4;color:var(--muted);border-radius:6px;padding:2px 8px;font-weight:600">Password protected</span>
+          ${canSeeFinance?`<span style="font-size:11px;background:color-mix(in srgb,#FFF6DF var(--tint,100%),var(--surface,#fff));color:color-mix(in srgb,#8A5A00 var(--fgk,100%),#fff);border-radius:6px;padding:2px 8px;font-weight:700">Instructor share: ${BD(trainerShare)}</span>`:''}
+          <span style="font-size:11px;background:color-mix(in srgb,#F0F1F4 var(--tint,100%),var(--surface,#fff));color:var(--muted);border-radius:6px;padding:2px 8px;font-weight:600">Password protected</span>
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0">
-        <button class="action-btn" style="background:#E8EAF0;color:var(--navy);padding:8px 10px;font-size:15px" title="Edit" onclick="editInstructor(${instr.id})">&#9999;&#65039;</button>
-        <button class="action-btn" style="background:#FEF3E2;color:var(--amber);padding:8px 10px;font-size:15px" title="Reset Password" onclick="resetInstrPIN(${instr.id},${jsStr(instr.name)})">&#128273;</button>
+        <button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 10px;font-size:15px" title="Edit" onclick="editInstructor(${instr.id})">&#9999;&#65039;</button>
+        <button class="action-btn" style="background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--amber);padding:8px 10px;font-size:15px" title="Reset Password" onclick="resetInstrPIN(${instr.id},${jsStr(instr.name)})">&#128273;</button>
         <button class="action-btn" style="background:${active?'#FDECEA':'#E8F5EE'};color:${active?'var(--red)':'var(--green)'};padding:8px 10px;font-size:15px" title="${active?'Deactivate':'Activate'}" onclick="toggleInstructor(${instr.id},${active})">${active?'&#128683;':'&#9989;'}</button>
       </div>
     </div>`;
@@ -4828,13 +4828,13 @@ function openAddInstructor(){
         <label>Password *</label>
         <input type="password" id="instr-pin" placeholder="Enter password..." autocomplete="new-password">
       </div>
-      <div style="font-size:12px;color:var(--muted);background:var(--sand);padding:10px;border-radius:8px">
+      <div style="font-size:12px;color:var(--muted);background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));padding:10px;border-radius:8px">
         ℹ️ The instructor logs in with name + password. The password will be stored as a SHA-256 hash, not displayed later.
       </div>
     </div>
     <div class="btn-row">
       <button class="btn btn-green" onclick="saveInstructor()">💾 Add Instructor</button>
-      <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button>
+      <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button>
     </div>`);
 }
 
@@ -4862,7 +4862,7 @@ function editInstructor(id){
     </div>
     <div class="btn-row">
       <button class="btn btn-amber" onclick="updateInstructor(${id})">&#128190; Save Changes</button>
-      <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button>
+      <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button>
     </div>`);
 }
 
@@ -4878,22 +4878,22 @@ async function updateInstructor(id){
 
 function resetInstrPIN(id,name){
   openModal('&#128273; Reset Password — '+(name||''),`
-    <div style="font-size:12px;color:var(--muted);background:var(--sand);padding:10px;border-radius:8px;margin-bottom:12px">
+    <div style="font-size:12px;color:var(--muted);background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));padding:10px;border-radius:8px;margin-bottom:12px">
       Current password is protected and cannot be viewed. Enter a new password to replace it.
     </div>
     <div class="form-group">
       <label>New Password *</label>
       <input type="password" id="new-pin" placeholder="New password" autocomplete="new-password"
-        style="width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 14px;background:#FDFAF4">
+        style="width:100%;border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:11px 14px;background:var(--surface,#fff)">
     </div>
     <div class="form-group">
       <label>Confirm Password</label>
       <input type="password" id="confirm-pin" placeholder="Repeat password" autocomplete="new-password"
-        style="width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 14px;background:#FDFAF4">
+        style="width:100%;border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:11px 14px;background:var(--surface,#fff)">
     </div>
     <div class="btn-row">
       <button class="btn btn-amber" onclick="saveInstrPIN(${id})">&#128190; Save Password</button>
-      <button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">Cancel</button>
+      <button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Cancel</button>
     </div>`);
 }
 
@@ -4934,9 +4934,9 @@ function showLiveryPage(){
 function selectLiveryType(type){
   selectedLiveryType=type;
   document.getElementById('lv-type-full').style.border=type==='full'?'2px solid var(--amber)':'2px solid var(--border)';
-  document.getElementById('lv-type-full').style.background=type==='full'?'#fffbf5':'#fff';
+  document.getElementById('lv-type-full').style.background=type==='full'?'color-mix(in srgb,#FFF3DC var(--tint,100%),var(--surface,#fff))':'var(--surface,#fff)';
   document.getElementById('lv-type-ac').style.border=type==='ac'?'2px solid var(--amber)':'2px solid var(--border)';
-  document.getElementById('lv-type-ac').style.background=type==='ac'?'#fffbf5':'#fff';
+  document.getElementById('lv-type-ac').style.background=type==='ac'?'color-mix(in srgb,#FFF3DC var(--tint,100%),var(--surface,#fff))':'var(--surface,#fff)';
 }
 
 async function submitLivery(){
@@ -5066,7 +5066,7 @@ function periodStatsForMonth(k){
 }
 function pctDelta(cur,prev){ if(!prev) return cur?'+100%':'0%'; const v=((cur-prev)/Math.abs(prev))*100; return (v>=0?'+':'')+v.toFixed(1)+'%';}
 function topBy(rows,keyFn,valFn,n=8){const m={};rows.forEach(r=>{const k=normalizeActivityCategory(keyFn(r));m[k]=(m[k]||0)+(valFn(r)||0);});return Object.entries(m).sort(([,a],[,b])=>b-a).slice(0,n);}
-function renderMiniTable(rows,title,color='var(--navy)'){
+function renderMiniTable(rows,title,color='var(--ink,#1E2B4A)'){
   const content=rows.length?rows.map(([k,v],i)=>`<div class="report-rank-row"><span class="report-rank">${i+1}</span><span class="report-rank-name">${esc(k)}</span><strong class="report-rank-value">${BD(v)}</strong></div>`).join(''):'<p class="report-no-data">No data</p>';
   return `<div class="report-list-card"><div class="report-list-title" style="--report-accent:${color}">${title}</div><div class="report-rank-list">${content}</div></div>`;
 }
@@ -5098,32 +5098,32 @@ function renderAdvancedReports(){
       <section class="report-panel">${renderMiniTable(topCustomers,'Top Customers — Paid','var(--green)')}</section>
       <section class="report-panel">${renderMiniTable(topServices,'Top Services — Stable Revenue','var(--amber)')}</section>
       <section class="report-panel">${renderMiniTable(topExpenses,'Top Expense Categories','var(--red)')}</section>
-      <section class="report-panel">${renderMiniTable(svcProfit,'Estimated Service Profit','var(--navy)')}</section>
+      <section class="report-panel">${renderMiniTable(svcProfit,'Estimated Service Profit','var(--ink,#1E2B4A)')}</section>
     </div>`;
 }
 function receiptNo(r){return 'CCE-'+String(r.date||'0000-00-00').replace(/-/g,'')+'-'+String(r.id||'').padStart(5,'0');}
 function receiptHtml(r,mode='receipt'){
   const total=moneyNum(r.amount_bd), paid=moneyNum(r.paid_bd), remaining=Math.max(0,total-paid);
   const qr=encodeURIComponent(receiptNo(r));
-  return `<div style="font-family:Arial,sans-serif;color:#1A2744;max-width:760px;margin:auto;padding:24px;border:1px solid #ddd;border-radius:14px">
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid #C8923A;padding-bottom:12px;margin-bottom:16px">
-      <div><h2 style="margin:0">Country Club Equestrian</h2><div style="color:#777">Receipt / إيصال</div></div>
-      <div style="text-align:right"><strong>${receiptNo(r)}</strong><br><span style="color:#777">${fmt(r.date)}</span></div>
+  return `<div style="font-family:Arial,sans-serif;color:var(--ink,#1E2B4A);max-width:760px;margin:auto;padding:24px;border:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));border-radius:14px">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px solid var(--gold,#C9A24C);padding-bottom:12px;margin-bottom:16px">
+      <div><h2 style="margin:0">Country Club Equestrian</h2><div style="color:var(--muted,#7A8399)">Receipt / إيصال</div></div>
+      <div style="text-align:right"><strong>${receiptNo(r)}</strong><br><span style="color:var(--muted,#7A8399)">${fmt(r.date)}</span></div>
     </div>
     <table style="width:100%;border-collapse:collapse;margin-bottom:16px"><tbody>
-      <tr><td style="padding:8px;border-bottom:1px solid #eee">Customer</td><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold">${esc(r.customer_name||'—')}</td></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid #eee">Horse</td><td style="padding:8px;border-bottom:1px solid #eee">${esc(r.horse_name||'—')}</td></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid #eee">Service</td><td style="padding:8px;border-bottom:1px solid #eee">${esc(r.activity||'—')}</td></tr>
-      <tr><td style="padding:8px;border-bottom:1px solid #eee">Due Date</td><td style="padding:8px;border-bottom:1px solid #eee">${fmt(r.due_date)}</td></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">Customer</td><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));font-weight:bold">${esc(r.customer_name||'—')}</td></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">Horse</td><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.horse_name||'—')}</td></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">Service</td><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.activity||'—')}</td></tr>
+      <tr><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">Due Date</td><td style="padding:8px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${fmt(r.due_date)}</td></tr>
     </tbody></table>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px">
-      <div style="background:#F6F2E8;padding:12px;border-radius:10px"><div style="font-size:12px;color:#777">Total</div><strong>${BD(total)}</strong></div>
-      <div style="background:#E8F5EE;padding:12px;border-radius:10px"><div style="font-size:12px;color:#777">Paid</div><strong>${BD(paid)}</strong></div>
-      <div style="background:#FDECEA;padding:12px;border-radius:10px"><div style="font-size:12px;color:#777">Remaining</div><strong>${BD(remaining)}</strong></div>
+      <div style="background:color-mix(in srgb,#F6F2E8 var(--tint,100%),var(--surface,#fff));padding:12px;border-radius:10px"><div style="font-size:12px;color:var(--muted,#7A8399)">Total</div><strong>${BD(total)}</strong></div>
+      <div style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));padding:12px;border-radius:10px"><div style="font-size:12px;color:var(--muted,#7A8399)">Paid</div><strong>${BD(paid)}</strong></div>
+      <div style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));padding:12px;border-radius:10px"><div style="font-size:12px;color:var(--muted,#7A8399)">Remaining</div><strong>${BD(remaining)}</strong></div>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
-      <div style="font-size:12px;color:#777;line-height:1.7">Thank you for choosing Country Club Equestrian.<br>شكراً لاختياركم نادي الريف للفروسية.</div>
-      <img alt="QR" style="width:96px;height:96px;border:1px solid #eee" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${qr}">
+      <div style="font-size:12px;color:var(--muted,#7A8399);line-height:1.7">Thank you for choosing Country Club Equestrian.<br>شكراً لاختياركم نادي الريف للفروسية.</div>
+      <img alt="QR" style="width:96px;height:96px;border:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))" src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${qr}">
     </div>
   </div>`;
 }
@@ -5134,14 +5134,14 @@ function renderReceipts(){
   const q=(document.getElementById('receiptSearch')?.value||'').toLowerCase(); const st=document.getElementById('receiptStatusFilter')?.value||'';
   const rows=[...income].reverse().filter(r=>(!st||r.status===st)&&(!q||[r.customer_name,r.horse_name,r.activity,r.notes,receiptNo(r)].join(' ').toLowerCase().includes(q))).slice(0,200);
   if(!rows.length){el.innerHTML='<p style="color:var(--muted);padding:12px">No receipts found</p>';return;}
-  el.innerHTML='<table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Horse</th><th>Service</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Actions</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><strong>${receiptNo(r)}</strong></td><td>${fmt(r.date)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td>${esc(r.activity||'—')}</td><td>${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td>${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:#E8F5EE;color:var(--green)" onclick="printReceipt(${r.id})">Print/PDF</button> <button class="action-btn" style="background:#25D366;color:#fff" onclick="whatsappReceipt(${r.id})">WhatsApp</button></td></tr>`).join('')+'</tbody></table>';
+  el.innerHTML='<table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Horse</th><th>Service</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Actions</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><strong>${receiptNo(r)}</strong></td><td>${fmt(r.date)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td>${esc(r.activity||'—')}</td><td>${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td>${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="printReceipt(${r.id})">Print/PDF</button> <button class="action-btn" style="background:#25D366;color:#fff" onclick="whatsappReceipt(${r.id})">WhatsApp</button></td></tr>`).join('')+'</tbody></table>';
 }
 function openCustomerStatement(){
   const name=prompt('Customer name contains:'); if(!name)return;
   const rows=income.filter(r=>(r.customer_name||'').toLowerCase().includes(name.toLowerCase())).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   if(!rows.length){alert('No records found');return;}
   const total=rows.reduce((s,r)=>s+moneyNum(r.amount_bd),0), paid=rows.reduce((s,r)=>s+moneyNum(r.paid_bd),0), rem=Math.max(0,total-paid);
-  const html=`<div style="font-family:Arial,sans-serif;padding:24px"><h2>Country Club Equestrian — Customer Statement</h2><p><strong>Customer:</strong> ${esc(name)}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;border-bottom:1px solid #ddd;padding:7px">Date</th><th style="text-align:left;border-bottom:1px solid #ddd;padding:7px">Service</th><th style="text-align:left;border-bottom:1px solid #ddd;padding:7px">Horse</th><th style="text-align:right;border-bottom:1px solid #ddd;padding:7px">Total</th><th style="text-align:right;border-bottom:1px solid #ddd;padding:7px">Paid</th><th style="text-align:right;border-bottom:1px solid #ddd;padding:7px">Remaining</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="padding:7px;border-bottom:1px solid #eee">${fmt(r.date)}</td><td style="padding:7px;border-bottom:1px solid #eee">${esc(r.activity||'')}</td><td style="padding:7px;border-bottom:1px solid #eee">${esc(r.horse_name||'')}</td><td style="padding:7px;border-bottom:1px solid #eee;text-align:right">${BD(r.amount_bd)}</td><td style="padding:7px;border-bottom:1px solid #eee;text-align:right">${BD(r.paid_bd)}</td><td style="padding:7px;border-bottom:1px solid #eee;text-align:right">${BD(calcRemaining(r))}</td></tr>`).join('')}</tbody></table><h3>Total: ${BD(total)} &nbsp; Paid: ${BD(paid)} &nbsp; Remaining: ${BD(rem)}</h3></div>`;
+  const html=`<div style="font-family:Arial,sans-serif;padding:24px"><h2>Country Club Equestrian — Customer Statement</h2><p><strong>Customer:</strong> ${esc(name)}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Date</th><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Service</th><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Horse</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Total</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Paid</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Remaining</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${fmt(r.date)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.activity||'')}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.horse_name||'')}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(r.amount_bd)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(r.paid_bd)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(calcRemaining(r))}</td></tr>`).join('')}</tbody></table><h3>Total: ${BD(total)} &nbsp; Paid: ${BD(paid)} &nbsp; Remaining: ${BD(rem)}</h3></div>`;
   const w=window.open('','_blank');w.document.write('<html><head><title>Customer Statement</title></head><body>'+html+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();
 }
 function asCsv(rows){
@@ -5233,20 +5233,20 @@ function renderToolsPanel(){
       <div class="stat-card amber"><div class="stat-label">Local Daily Snapshot</div><div class="stat-value" style="font-size:20px">${esc(lastSnap)}</div><div class="stat-sub">created when dashboard opens</div></div>
     </div>
     <div class="two-col">
-      <div class="card" style="box-shadow:none;border:1px solid var(--border)">
+      <div class="card" style="box-shadow:none;border:1px solid var(--line,#E3D9C6)">
         <div class="card-title">Backup / Export</div>
-        <div class="btn-row"><button class="btn btn-green" onclick="downloadJsonBackup()">Download JSON Backup</button><button class="btn btn-amber" onclick="downloadBackup()">Download Excel Backup</button><button class="btn btn-navy" onclick="exportCsvBundle()">Export CSV</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="downloadLocalDailySnapshot()">Download Daily Snapshot</button></div>
+        <div class="btn-row"><button class="btn btn-green" onclick="downloadJsonBackup()">Download JSON Backup</button><button class="btn btn-amber" onclick="downloadBackup()">Download Excel Backup</button><button class="btn btn-navy" onclick="exportCsvBundle()">Export CSV</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="downloadLocalDailySnapshot()">Download Daily Snapshot</button></div>
       </div>
-      <div class="card" style="box-shadow:none;border:1px solid var(--border)">
+      <div class="card" style="box-shadow:none;border:1px solid var(--line,#E3D9C6)">
         <div class="card-title">Restore</div>
         <p style="font-size:12px;color:var(--muted);line-height:1.6">Show Office restore is atomic. Legacy tables are best-effort and may be partially restored. Existing rows are not deleted.</p>
         <input type="file" accept="application/json,.json" onchange="restoreBackupFile(this)">
       </div>
     </div>
-    <div class="card" style="box-shadow:none;border:1px solid var(--border);margin-top:14px">
+    <div class="card" style="box-shadow:none;border:1px solid var(--line,#E3D9C6);margin-top:14px">
       <div class="card-title">Supabase Auth / RLS</div>
       <p style="font-size:12px;color:var(--muted);line-height:1.7">Create users in Supabase Auth, insert roles in <code>app_users</code>, then enable the SQL policies from the supplied migration file. Once RLS is enabled, use email + password on the admin login screen.</p>
-      <button class="action-btn" style="background:#E8EAF0;color:var(--navy);padding:9px 14px" onclick="downloadRlsSql()">Download RLS SQL</button>
+      <button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:9px 14px" onclick="downloadRlsSql()">Download RLS SQL</button>
     </div>`;
 }
 function downloadRlsSql(){downloadTextFile('supabase_auth_rls_setup.sql',window.CCE_RLS_SQL||'-- RLS SQL file is included separately.','text/sql');}
@@ -5258,7 +5258,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261201-4480', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4490', {scope:'./'})
       .then(reg => {
 
         reg.update();
@@ -5276,7 +5276,7 @@ function showUpdateBanner(){
   const b=document.createElement('div');
   b.id='updateBanner';
   b.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#1E7D4E;color:#fff;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));text-align:center;font-weight:700;box-shadow:0 -4px 14px rgba(0,0,0,.2)';
-  b.innerHTML='A new version is ready. <button style="margin-left:10px;background:#fff;color:#1E7D4E;border:none;border-radius:7px;padding:6px 12px;font-weight:700" onclick="location.reload()">Update now</button>';
+  b.innerHTML='A new version is ready. <button style="margin-left:10px;background:var(--surface,#fff);color:color-mix(in srgb,#1E7D4E var(--fgk,100%),#fff);border:none;border-radius:7px;padding:6px 12px;font-weight:700" onclick="location.reload()">Update now</button>';
   document.body.appendChild(b);
 }
 
@@ -5294,7 +5294,7 @@ function showInstallBanner() {
   banner.id = 'installBanner';
   banner.style.cssText = `
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
-    background: #1A2744; color: #fff; padding: 14px 16px;
+    background:var(--navy,#1E2B4A); color: #fff; padding: 14px 16px;
     display: flex; align-items: center; gap: 12px;
     box-shadow: 0 -4px 20px rgba(0,0,0,.3);
     font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;
@@ -5305,7 +5305,7 @@ function showInstallBanner() {
       <div style="font-weight:700;font-size:14px">Country Club Equestrian</div>
       <div style="font-size:12px;color:rgba(255,255,255,.7)">ثبّت التطبيق على جوالك</div>
     </div>
-    <button onclick="installPWA()" style="background:#C8923A;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">تثبيت</button>
+    <button onclick="installPWA()" style="background:var(--gold,#C9A24C);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">تثبيت</button>
     <button onclick="dismissInstall()" style="background:transparent;color:rgba(255,255,255,.6);border:none;font-size:20px;cursor:pointer;padding:0 4px">✕</button>
   `;
   document.body.appendChild(banner);
@@ -5342,7 +5342,7 @@ function showIOSInstallHint() {
   hint.id = 'iosHint';
   hint.style.cssText = `
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
-    background: #1A2744; color: #fff; padding: 16px;
+    background:var(--navy,#1E2B4A); color: #fff; padding: 16px;
     border-radius: 16px 16px 0 0;
     box-shadow: 0 -4px 20px rgba(0,0,0,.3);
     font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;
@@ -5350,7 +5350,7 @@ function showIOSInstallHint() {
   `;
   hint.innerHTML = `
     <div style="width:40px;height:4px;background:rgba(255,255,255,.3);border-radius:2px;margin:0 auto 14px"></div>
-    <img src="data:image/png;base64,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" style="width:56px;height:56px;border-radius:14px;margin-bottom:10px;background:#fff">
+    <img src="data:image/png;base64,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" style="width:56px;height:56px;border-radius:14px;margin-bottom:10px;background:var(--surface,#fff)">
     <div style="font-weight:700;font-size:16px;margin-bottom:4px">ثبّت تطبيق CCE</div>
     <div style="font-size:13px;color:rgba(255,255,255,.75);margin-bottom:16px;line-height:1.7">
       لتثبيت التطبيق على iPhone:<br>
@@ -5358,7 +5358,7 @@ function showIOSInstallHint() {
       2. اختر <strong>"Add to Home Screen"</strong><br>
       3. اضغط <strong>"Add"</strong>
     </div>
-    <button onclick="dismissIOS()" style="width:100%;background:#C8923A;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">فهمت ✓</button>
+    <button onclick="dismissIOS()" style="width:100%;background:var(--gold,#C9A24C);color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">فهمت ✓</button>
   `;
   document.body.appendChild(hint);
 }
