@@ -1669,7 +1669,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.51.0 cache key',()=>{
+test('all app assets use the v4.52.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1681,10 +1681,10 @@ test('all app assets use the v4.51.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261202-4510/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261202-4510/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4510/);
-  assert.equal(read('VERSION.txt').trim(),'4.51.0');
+  assert.ok((html.match(/20261202-4520/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261202-4520/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4520/);
+  assert.equal(read('VERSION.txt').trim(),'4.52.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1761,8 +1761,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261202-4510"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261202-4510" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261202-4520"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261202-4520" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -1773,6 +1773,43 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   assert.match(css,/^@media \(max-width:700px\)\{/m);
   assert.match(css,/table\.tc-table>thead\{display:none!important\}/);
   assert.match(css,/content:attr\(data-label\)/);
+});
+
+test('v4.52.0 bell groups reminders by kind, counts only urgent items, and skips reminders already scheduled',()=>{
+  const core=read('app-core.js');
+  const alerts=functionBlock(core,'buildAlerts','groupAlerts');
+  // an open health event of the same type replaces the "last date + interval" reminder
+  assert.match(alerts,/FIELD_EVENT=\{farrier_date:'Farrier',deworm_date:'Deworming',vaccine_date:'Vaccination',teeth_date:'Dental'\}/);
+  assert.match(alerts,/if\(scheduled\.has\(String\(h\.id\)\+'\|'\+FIELD_EVENT\[field\]\)\)return;/);
+  // the number counts red and blue only
+  assert.match(alerts,/alerts\.filter\(a=>a\.type==='red'\|\|a\.type==='blue'\)/);
+  assert.match(alerts,/groupAlerts\(alerts,summaryLines\)/);
+  // grouping: one line per kind with the horse count, most overdue first, red first
+  const group=functionBlock(core,'groupAlerts','handleAlertClick');
+  const context={};
+  vm.runInNewContext(group+';this.groupAlerts=groupAlerts;',context);
+  const list=[
+    {type:'amber',group:'Deworming overdue',horse:'A',days:100,title:'x'},
+    {type:'red',group:'Farrier overdue',horse:'B',days:40,title:'x'},
+    {type:'red',group:'Farrier overdue',horse:'C',days:90,title:'x'},
+    {type:'red',title:'Critical — D'},
+  ];
+  context.groupAlerts(list,(rows,fmt)=>rows.map(fmt).join('\n'));
+  assert.equal(list.length,3);
+  assert.equal(list[0].title,'Farrier overdue — 2 horses');
+  assert.equal(list[0].desc,'C · 90 days\nB · 40 days');
+  assert.equal(list[0].count,2);
+  assert.equal(list[1].title,'Critical — D');
+  assert.equal(list[2].group,'Deworming overdue');
+});
+
+test('v4.52.0 audit log reads the shared audit_logs table, browser copy is only a fallback',()=>{
+  const core=read('app-core.js');
+  assert.match(core,/sbGet\('audit_logs','select=id,ts,actor,action,table_name,record_id,before_data,after_data&order=ts\.desc&limit=500'\)/);
+  assert.match(core,/if\(id==='audit'\) loadServerAudit\(\);/);
+  const rows=functionBlock(core,'auditRows','renderAuditLog');
+  assert.match(rows,/if\(!auditServerRows\)return local;/);
+  assert.match(read('index.html'),/id="auditSourceNote"/);
 });
 
 test('Dashboard lives under Finance as its first sub-tab',()=>{
@@ -2380,12 +2417,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4510/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4520/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4510/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4520/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
