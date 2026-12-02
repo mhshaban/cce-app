@@ -6,10 +6,12 @@
     refresh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v6h-6"/></svg>',
     backup: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
     logout: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="M13 8l4 4-4 4M17 12H9"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3"/></svg>',
     bell: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>'
   };
 
   const ACTIONS = {
+    langBtn: { icon: ICONS.globe, label: 'العربية / English', tone: 'neutral', priority: 25 },
     backBtn: { icon: ICONS.home, label: 'Home', tone: 'neutral', priority: 70 },
     refreshBtn: { icon: ICONS.refresh, label: 'Refresh', tone: 'neutral', priority: 30 },
     backupBtn: { icon: ICONS.backup, label: 'Backup', tone: 'success', priority: 40 },

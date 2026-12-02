@@ -67,7 +67,7 @@
   padding:7px 10px!important;
   border-radius:15px!important;
   border:1px solid rgba(255,255,255,.13)!important;
-  background:rgba(255,255,255,.055)!important;
+  background:color-mix(in srgb,var(--surface) 6%,transparent)!important;
   box-sizing:border-box!important;
 }
 .cce-header-brand img{flex:0 0 auto!important;width:46px!important;height:46px!important;object-fit:contain!important;padding:2px!important;background:transparent!important;filter:brightness(0) invert(1)!important}
@@ -88,9 +88,9 @@
 .cce-header-bell{position:relative!important;width:42px!important;min-width:42px!important}
 .cce-header-bell .alert-bell-badge{top:-6px!important;right:-6px!important;left:auto!important;z-index:2!important}
 
-.cce-header-user,#globalHeader .member-session-pill.cce-header-user{box-sizing:border-box!important;flex:0 1 auto!important;min-width:112px!important;max-width:190px!important;min-height:42px!important;padding:7px 11px!important;border-radius:13px!important;background:#fff!important;color:#162440!important;display:grid!important;align-content:center!important;text-align:left!important;overflow:hidden!important}
+.cce-header-user,#globalHeader .member-session-pill.cce-header-user{box-sizing:border-box!important;flex:0 1 auto!important;min-width:112px!important;max-width:190px!important;min-height:42px!important;padding:7px 11px!important;border-radius:13px!important;background:var(--surface)!important;color:var(--ink)!important;display:grid!important;align-content:center!important;text-align:left!important;overflow:hidden!important}
 .cce-header-user strong{display:block!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-.cce-header-user small{display:block!important;margin-top:3px!important;color:#748096!important;font-size:9px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.cce-header-user small{display:block!important;margin-top:3px!important;color:var(--muted)!important;font-size:9px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .cce-header-sync{flex:0 0 auto!important;color:#d6a444!important;font-size:10px!important;white-space:nowrap!important}
 
 /* Notifications always float above the workspace and below the measured header. */
@@ -109,8 +109,8 @@
 }
 html[dir="rtl"] #alertsPanel.alerts-panel{right:auto!important;left:12px!important}
 #alertsPanel .alerts-panel-header{position:sticky!important;top:0!important;z-index:2!important}
-#alertsPanel .alerts-panel-header button{width:36px;height:36px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font:800 18px/1 inherit;cursor:pointer}
-#alertsPanel .alerts-panel-header button:hover{background:rgba(255,255,255,.2)}
+#alertsPanel .alerts-panel-header button{width:36px;height:36px;padding:0;border:0;border-radius:10px;background:color-mix(in srgb,var(--surface) 12%,transparent);color:#fff;font:800 18px/1 inherit;cursor:pointer}
+#alertsPanel .alerts-panel-header button:hover{background:color-mix(in srgb,var(--surface) 20%,transparent)}
 #alertsPanel #alertsList{max-height:calc(100dvh - var(--cce-header-bottom,0px) - 76px - var(--cce-safe-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
 
 @media (min-width:701px) and (max-width:1023px){

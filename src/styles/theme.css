@@ -1,0 +1,93 @@
+/* CCE StableOS theme tokens (v4.49.0) — the single source of truth for colours.
+   Brand: navy #1E2B4A, gold #C9A24C, cream #FCFAF4, Cairo.
+   Every other stylesheet reads these variables. Dark mode follows the
+   device setting (iPhone: Settings > Display & Brightness) and only
+   redefines the tokens below; printed pages always use the light values. */
+:root{
+  color-scheme:light;
+  --navy:#1E2B4A;          /* brand fills: headers, active group, primary buttons */
+  --gold:#C9A24C;          /* brand accent: active sub-tab, primary actions */
+  --amber:var(--gold);     /* legacy alias */
+  --ink:#1E2B4A;           /* main text */
+  --muted:#6E7689;         /* secondary text */
+  --page:#FCFAF4;          /* page background (cream) */
+  --cream:#FCFAF4;         /* legacy alias */
+  --surface:#FFFFFF;       /* cards, inputs, modals */
+  --line:#E6DECD;          /* hairlines and input borders */
+  --border:var(--line);    /* legacy alias */
+  --green:#1E7D4E;
+  --red:#C0392B;
+  --tint:100%;             /* strength of soft tinted backgrounds (badges, chips) */
+  --fgk:100%;              /* strength of coloured text (status words) */
+}
+
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#EEF1F7;
+    --muted:#9AA3B5;
+    --page:#0F1626;
+    --cream:#0F1626;
+    --surface:#18223A;
+    --line:#2A3654;
+    --green:#3FB27A;
+    --red:#E0675B;
+    --tint:16%;
+    --fgk:55%;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#EEF1F7;--muted:#9AA3B5;--page:#0F1626;--cream:#0F1626;--surface:#18223A;--line:#2A3654;
+  --green:#3FB27A;--red:#E0675B;--tint:16%;--fgk:55%;
+}
+
+
+/* Older token sets (member portal, header) now point at the theme tokens */
+:root{
+  --cce-navy-900:var(--navy);--cce-navy-800:var(--navy);
+  --cce-gold-600:#B08A3A;--cce-gold-500:var(--gold);
+  --cce-gold-100:color-mix(in srgb,#FFF3DC var(--tint),var(--surface));
+  --cce-ink:var(--ink);--cce-text:var(--ink-soft);--cce-muted:var(--muted);
+  --cce-surface:var(--surface);--cce-canvas:var(--page);--cce-border:var(--line);
+  --cce-header-navy:var(--navy);--cce-header-navy-2:#2A3D66;--cce-header-gold:var(--gold);
+  --ink-soft:#3F4A63;
+}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink-soft:#D5DAE4}}
+:root[data-theme="dark"]{--ink-soft:#D5DAE4}
+
+/* Base surfaces */
+html,body{background:var(--page)}
+body{color:var(--ink)}
+
+/* Calmer gold: gold marks the active choice and primary actions only.
+   Inputs, search boxes and filters are plain surfaces with a neutral line. */
+:root body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),:root body select,:root body textarea,:root body .inp{
+  background-color:var(--surface)!important;
+  border-color:var(--line)!important;
+  color:var(--ink)!important;
+}
+input:focus,select:focus,textarea:focus,.inp:focus{border-color:var(--gold)!important;outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)!important}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
+
+/* Sub-tab strip: neutral surface, gold only on the active tab */
+html body .dash-nav-wrap,html body.member-authenticated .dash-nav-wrap{background:color-mix(in srgb,var(--page) 96%,transparent)!important;border-bottom-color:var(--line)!important}
+.nav-subtabs{background:var(--surface)!important;border-color:var(--line)!important}
+.nav-group-btn:not(.active),.nav-subtabs .nav-btn:not(.active){background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.nav-subtabs .nav-btn:not(.active){background:transparent!important;border-color:transparent!important;color:var(--muted)!important}
+
+/* Cards and tables follow the surface */
+.card,.modal,.modal-content,.alerts-panel,.login-box{background-color:var(--surface)!important;color:var(--ink)}
+table th{background-color:color-mix(in srgb,var(--page) 70%,var(--surface))!important;color:var(--muted)!important}
+table td{border-color:var(--line)!important}
+
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .card,
+  :root:not([data-theme="light"]) .modal{box-shadow:0 1px 0 rgba(255,255,255,.03),0 8px 24px rgba(0,0,0,.35)!important}
+}
+
+/* Dark mode: the active group needs more lift than plain navy on a navy page */
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .nav-group-btn.active{background:#2A3D66!important;border-color:var(--gold)!important;color:#fff!important}
+}
+:root[data-theme="dark"] .nav-group-btn.active{background:#2A3D66!important;border-color:var(--gold)!important;color:#fff!important}

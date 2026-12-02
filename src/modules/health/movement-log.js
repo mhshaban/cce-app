@@ -310,7 +310,7 @@
       <div class="mv-field"><label>${t.notes}</label><textarea id="mv-notes" rows="3">${h(opts.notes||'')}</textarea></div>
       <div class="mv-field"><label>${t.media}</label><input type="file" id="mv-files" accept="image/*,video/*" multiple><small>${t.mediaHint}</small></div>
       <label class="mv-follow"><input type="checkbox" id="mv-follow" ${opts.severity==='severe'?'checked':''}> ${t.followUp}</label>
-      <div class="btn-row"><button class="btn btn-amber" id="mv-save" onclick="CCE.movement.saveLog()">${t.save}</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="CCE.movement.cancel()">${t.cancel}</button></div>
+      <div class="btn-row"><button class="btn btn-amber" id="mv-save" onclick="CCE.movement.saveLog()">${t.save}</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="CCE.movement.cancel()">${t.cancel}</button></div>
     </div>`;
     openModal(t.addLog.replace(/^\+\s*/,''),body);
     wireForm();
@@ -393,7 +393,7 @@
       <div class="mv-field" id="mv-decision-wrap" ${phase==='post'?'':'hidden'}><label>${t.decision}</label><div class="mv-seg" data-name="decision">${DECISIONS.map(d=>`<button type="button" class="mv-dec-${d}" data-v="${d}">${h(t.dec[d])}</button>`).join('')}</div></div>
       <div class="mv-field"><label>${t.notes}</label><textarea id="mv-notes" rows="2"></textarea></div>
       <div class="mv-field"><label>${t.media}</label><input type="file" id="mv-files" accept="image/*,video/*" multiple><small>${t.mediaHint}</small></div>
-      <div class="btn-row"><button class="btn btn-amber" id="mv-save" onclick="CCE.movement.saveCheck()">${t.save}</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="CCE.movement.cancel()">${t.cancel}</button></div>
+      <div class="btn-row"><button class="btn btn-amber" id="mv-save" onclick="CCE.movement.saveCheck()">${t.save}</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="CCE.movement.cancel()">${t.cancel}</button></div>
     </div>`;
     openModal(t.phase[phase],body);
     wireForm();

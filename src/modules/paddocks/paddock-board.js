@@ -162,7 +162,7 @@
       <div class="form-group"><label>${t.start}</label><input type="time" id="pd-start" value="${h(s.start_time)}"></div>
       <div class="form-group"><label>${t.end}</label><input type="time" id="pd-end" value="${h(s.end_time)}"></div>
       <div class="form-group" style="grid-column:1/-1"><label>${t.note}</label><input type="text" id="pd-note" value="${h(s.note||'')}"></div>
-    </div><div class="btn-row"><button class="btn btn-amber" onclick="CCE.paddocks.save(${Number(s.id)})">${t.save}</button><button class="btn" style="background:#FDECEA;color:var(--red)" onclick="CCE.paddocks.remove(${Number(s.id)})">${t.del}</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()">${t.cancel}</button></div>`);
+    </div><div class="btn-row"><button class="btn btn-amber" onclick="CCE.paddocks.save(${Number(s.id)})">${t.save}</button><button class="btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" onclick="CCE.paddocks.remove(${Number(s.id)})">${t.del}</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">${t.cancel}</button></div>`);
   }
 
   async function save(id){

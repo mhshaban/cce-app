@@ -762,7 +762,7 @@
           <div class="form-group" style="grid-column:1/-1"><label for="so-notes">Notes</label><textarea id="so-notes" rows="4" maxlength="4000">${html(row?.notes || '')}</textarea></div>
         </div>
         <div id="so-form-error" class="so-form-error" role="alert"></div>
-        <div class="btn-row"><button class="btn btn-amber" id="so-save" type="submit">${row ? 'Save Changes' : 'Create Competition'}</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()" type="button">Cancel</button></div>
+        <div class="btn-row"><button class="btn btn-amber" id="so-save" type="submit">${row ? 'Save Changes' : 'Create Competition'}</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()" type="button">Cancel</button></div>
       </form>`);
     window.setTimeout(() => document.getElementById('so-name')?.focus(), 0);
   };
@@ -863,7 +863,7 @@
           </fieldset>
         </div>
         <div id="so-class-form-error" class="so-form-error" role="alert"></div>
-        <div class="btn-row"><button class="btn btn-amber" id="so-class-save" type="submit">${row ? 'Save Changes' : 'Create Class'}</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()" type="button">Cancel</button></div>
+        <div class="btn-row"><button class="btn btn-amber" id="so-class-save" type="submit">${row ? 'Save Changes' : 'Create Class'}</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()" type="button">Cancel</button></div>
       </form>`);
     window.setTimeout(() => document.getElementById('so-class-number')?.focus(), 0);
   };
@@ -1012,7 +1012,7 @@
         </div>
         <div class="so-entry-help" id="so-entry-directory-note">Selecting a suggestion reuses the existing record. Plain text creates a permanent Show Office record; no Guest Rider is created.</div>
         <div id="so-entry-form-error" class="so-form-error" role="alert"></div>
-        <div class="btn-row"><button class="btn btn-amber" id="so-entry-save" type="submit">${row ? 'Save Changes' : 'Create Entry'}</button><button class="btn" style="background:#f0f0f0;color:var(--navy)" onclick="closeModal()" type="button">Cancel</button></div>
+        <div class="btn-row"><button class="btn btn-amber" id="so-entry-save" type="submit">${row ? 'Save Changes' : 'Create Entry'}</button><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()" type="button">Cancel</button></div>
       </form>`);
     renderEntryDatalists();
     window.setTimeout(() => document.getElementById('so-entry-start')?.focus(), 0);

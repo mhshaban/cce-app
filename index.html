@@ -6,8 +6,9 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <!-- PWA -->
 <link href="manifest.json" id="cceManifestLink" rel="manifest"/>
-<script src="app-bootstrap.js?v=20261201-4480"></script>
-<meta content="#1A2744" name="theme-color"/>
+<script src="app-bootstrap.js?v=20261202-4490"></script>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#1E2B4A" name="theme-color"/>
 <meta content="Country Club Equestrian — horse ride bookings, training packages, and livery services in Bahrain. يدعم الموقع اللغة العربية بشكل كامل." name="description"/>
 <meta content="yes" name="mobile-web-app-capable"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
@@ -23,14 +24,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&amp;display=swap" rel="stylesheet"/>
 <title>Country Club Equestrian | نادي الريف للفروسية</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<link href="app-core.css?v=20261201-4480" rel="stylesheet"/>
-<link href="member-portal.css?v=20261201-4480" rel="stylesheet"/>
-<link href="show-office.css?v=20261201-4480" rel="stylesheet"/>
-<link href="src/styles/design-system.css?v=20261201-4480" rel="stylesheet"/>
-<link href="src/modules/paddocks/paddock-board.css?v=20261201-4480" rel="stylesheet"/>
-<link href="src/modules/feed/bran-stock.css?v=20261201-4480" rel="stylesheet"/>
-<link href="src/modules/health/movement-log.css?v=20261201-4480" rel="stylesheet"/>
-<link href="src/components/header/header-system.css?v=20261201-4480" rel="stylesheet"/>
+<link href="app-core.css?v=20261202-4490" rel="stylesheet"/>
+<link href="member-portal.css?v=20261202-4490" rel="stylesheet"/>
+<link href="show-office.css?v=20261202-4490" rel="stylesheet"/>
+<link href="src/styles/design-system.css?v=20261202-4490" rel="stylesheet"/>
+<link href="src/modules/paddocks/paddock-board.css?v=20261202-4490" rel="stylesheet"/>
+<link href="src/modules/feed/bran-stock.css?v=20261202-4490" rel="stylesheet"/>
+<link href="src/modules/health/movement-log.css?v=20261202-4490" rel="stylesheet"/>
+<link href="src/components/header/header-system.css?v=20261202-4490" rel="stylesheet"/>
+<link href="src/styles/theme.css?v=20261202-4490" rel="stylesheet"/>
+<link href="src/styles/phone-layout.css?v=20261202-4490" rel="stylesheet"/>
 </head>
 <body class="page-home">
 <div aria-hidden="true" class="cce-top-tint"></div>
@@ -39,7 +42,7 @@
 <div class="spinner" id="spinner"></div>
 <div class="loading-text">🏇 Country Club Equestrian</div>
 <div class="loading-sub" id="loadingMsg">Loading...</div>
-<div id="debugInfo" style="color:#aaa;font-size:11px;margin-top:8px;text-align:center;max-width:300px"></div>
+<div id="debugInfo" style="color:var(--muted,#7A8399);font-size:11px;margin-top:8px;text-align:center;max-width:300px"></div>
 <button id="retryBtn" onclick="forceLoad()" style="display:none;margin-top:16px;background:var(--amber);color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:15px;font-weight:700;cursor:pointer">🔄 Retry</button>
 </div>
 <!-- Header -->
@@ -50,12 +53,13 @@
 <button class="sync-btn hidden" data-i18n="backup" id="backupBtn" onclick="downloadBackup()" style="background:#1E7D4E">Backup</button>
 <button class="sync-btn hidden" data-i18n="logout" id="logoutAdminBtn" onclick="logoutAdmin()" style="background:#C0392B">Logout</button>
 <button class="sync-btn hidden" data-i18n="logout" id="logoutOwnerBtn" onclick="logoutOwner()" style="background:#C0392B">Logout</button>
+<button class="sync-btn cce-lang-btn" id="langBtn" onclick="togglePublicLanguage()" type="button">ع</button>
 <button class="home-btn hidden" id="backBtn" onclick="goHome()">Home</button>
 <span class="overdue-badge hidden" id="overdueBadge" onclick="showDashPage('overdue',null)" style="display:none !important;">⚠️ <span id="overdueCount">0</span></span>
 <button aria-controls="alertsPanel" aria-expanded="false" aria-label="Notifications: 0" class="alert-bell hidden" id="alertBell" onclick="toggleAlertsPanel()" type="button"><span class="alert-bell-badge" id="alertBellCount">0</span></button>
 </div>
 <div class="header-brand">
-<div><div class="header-title">Country Club Equestrian</div><div class="header-sub" id="headerSub">Dashboard</div></div>
+<div><div class="header-title" data-i18n="hdrTitle">Country Club Equestrian</div><div class="header-sub" id="headerSub">Dashboard</div></div>
 <img alt="Country Club Equestrian" src="icons/logo-transparent.png"/>
 </div>
 </div>
@@ -308,31 +312,31 @@
 <div class="card">
 <div class="card-title">🎖️ Your Riding Level Assessment</div>
 <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:4px">
-<label onclick="selectRiderLevel(this,'never')" style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--sand);border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s">
+<label onclick="selectRiderLevel(this,'never')" style="display:flex;align-items:center;gap:10px;padding:12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s">
 <input name="rider-level" style="width:18px;height:18px;cursor:pointer" type="radio" value="never"/>
 <span style="flex:1">
-<div style="font-weight:700;color:var(--navy);font-size:13px">لم أركب سابقاً / Never Ridden</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);font-size:13px">لم أركب سابقاً / Never Ridden</div>
 <div style="font-size:11px;color:var(--muted)">لا خبرة سابقة | No previous experience</div>
 </span>
 </label>
-<label onclick="selectRiderLevel(this,'beginner')" style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--sand);border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s">
+<label onclick="selectRiderLevel(this,'beginner')" style="display:flex;align-items:center;gap:10px;padding:12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s">
 <input name="rider-level" style="width:18px;height:18px;cursor:pointer" type="radio" value="beginner"/>
 <span style="flex:1">
-<div style="font-weight:700;color:var(--navy);font-size:13px">مبتدئ / Beginner</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);font-size:13px">مبتدئ / Beginner</div>
 <div style="font-size:11px;color:var(--muted)">خبرة محدودة | Limited experience</div>
 </span>
 </label>
-<label onclick="selectRiderLevel(this,'intermediate')" style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--sand);border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s">
+<label onclick="selectRiderLevel(this,'intermediate')" style="display:flex;align-items:center;gap:10px;padding:12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s">
 <input name="rider-level" style="width:18px;height:18px;cursor:pointer" type="radio" value="intermediate"/>
 <span style="flex:1">
-<div style="font-weight:700;color:var(--navy);font-size:13px">متمكن / Intermediate</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);font-size:13px">متمكن / Intermediate</div>
 <div style="font-size:11px;color:var(--muted)">خبرة متوسطة | Some experience</div>
 </span>
 </label>
-<label onclick="selectRiderLevel(this,'advanced')" style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--sand);border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s">
+<label onclick="selectRiderLevel(this,'advanced')" style="display:flex;align-items:center;gap:10px;padding:12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .2s">
 <input name="rider-level" style="width:18px;height:18px;cursor:pointer" type="radio" value="advanced"/>
 <span style="flex:1">
-<div style="font-weight:700;color:var(--navy);font-size:13px">محترف / Advanced</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);font-size:13px">محترف / Advanced</div>
 <div style="font-size:11px;color:var(--muted)">خبرة عالية | Highly experienced</div>
 </span>
 </label>
@@ -343,12 +347,12 @@
 <div class="note-title">⏰ ملاحظة هامة — Important Note</div>
 <div class="note-text" style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
 <div style="direction:rtl;text-align:right;margin-bottom:12px">
-<strong style="color:var(--navy)">يرجى الحضور قبل الموعد المحدد بـ 15 دقيقة على الأقل</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">يرجى الحضور قبل الموعد المحدد بـ 15 دقيقة على الأقل</strong><br/>
             التواجد المبكر بـ ربع ساعة في النادي يضمن استعدادك الكامل للجولة ويسمح لنا بتحضير الخيل بشكل صحيح والتأكد من سلامتك.
           </div>
 <div style="border-top:1px dashed var(--amber);margin:10px 0"></div>
 <div style="text-align:left">
-<strong style="color:var(--navy)">Please arrive at least 15 minutes before the scheduled time</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">Please arrive at least 15 minutes before the scheduled time</strong><br/>
             Arriving 15 minutes early ensures you are fully prepared for the ride and allows us to properly prepare the horse and ensure your safety.
           </div>
 </div>
@@ -357,12 +361,12 @@
 <div class="note-title">❌ Cancellation Policy — ملاحظة الإلغاء</div>
 <div class="note-text" style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
 <div style="direction:rtl;text-align:right;margin-bottom:12px">
-<strong style="color:var(--navy)">في حال الرغبة بالإلغاء، يرجى الإبلاغ قبل الموعد بساعتين على الأقل.</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">في حال الرغبة بالإلغاء، يرجى الإبلاغ قبل الموعد بساعتين على الأقل.</strong><br/>
             الإلغاء في اللحظات الأخيرة سيُعتبر حضوراً للموعد.
           </div>
 <div style="border-top:1px dashed var(--amber);margin:10px 0"></div>
 <div style="text-align:left">
-<strong style="color:var(--navy)">If you wish to cancel, please notify us at least 2 hours before your appointment.</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">If you wish to cancel, please notify us at least 2 hours before your appointment.</strong><br/>
             Last-minute cancellations will be considered as attended.
           </div>
 </div>
@@ -370,26 +374,26 @@
 <!-- Booking Terms -->
 <div class="card" style="border:1px solid var(--amber)">
 <div class="card-title">📜 Horse Renting Agreement</div>
-<div style="max-height:220px;overflow-y:auto;font-size:12px;line-height:1.9;color:#333;padding:4px 2px">
+<div style="max-height:220px;overflow-y:auto;font-size:12px;line-height:1.9;color:var(--ink,#1E2B4A);padding:4px 2px">
 <div style="direction:rtl;text-align:right;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;margin-bottom:10px">
             1. يلتزم المستأجر بارتداء الملابس المناسبة (خوذة واقية وحذاء مع كعب صغير لتجنب الانزلاق)<br/>
             2. يلتزم المستأجر بسلامة الخيل طوال فترة الاستئجار (تجنب السرعة والحركات التي تتسبب في إصابة الخيل أو الفارس)<br/>
             3. يلتزم المستأجر بالالتزام بقواعد السلوك لضمان سلامته وسلامة الآخرين<br/>
-            4. <strong style="color:#c0392b">يلتزم المستأجر بدفع تكاليف علاج الخيل في حال التسبب بإصابته نتيجة عدم الالتزام بالشروط المذكورة</strong><br/>
+            4. <strong style="color:color-mix(in srgb,#C0392B var(--fgk,100%),#fff)">يلتزم المستأجر بدفع تكاليف علاج الخيل في حال التسبب بإصابته نتيجة عدم الالتزام بالشروط المذكورة</strong><br/>
             5. النادي لا يتحمل إصابة المستأجر<br/>
             6. في حال عدم الالتزام بالشروط المذكورة يتحمل المستأجر المسؤولية الكاملة
           </div>
-<div style="border-top:1px dashed var(--border);margin:8px 0"></div>
+<div style="border-top:1px dashed var(--line,#E3D9C6);margin:8px 0"></div>
           1. The renter must wear appropriate clothing (protective helmet and shoes with a small heel).<br/>
           2. The renter is responsible for the horse's safety throughout the rental (avoiding speed and movements causing injury).<br/>
           3. The renter must follow the code of conduct to ensure safety of themselves and others.<br/>
-          4. <strong style="color:#c0392b">The renter is liable for veterinary treatment costs if the horse is injured due to non-compliance with the stated terms and conditions.</strong><br/>
+          4. <strong style="color:color-mix(in srgb,#C0392B var(--fgk,100%),#fff)">The renter is liable for veterinary treatment costs if the horse is injured due to non-compliance with the stated terms and conditions.</strong><br/>
           5. The club is not responsible for any injury to the renter.<br/>
           6. Non-compliance means the renter bears full responsibility.
         </div>
-<label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;padding:12px;background:var(--sand);border-radius:10px">
+<label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;padding:12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px">
 <input id="b-terms" style="width:20px;height:20px;margin-top:2px;flex-shrink:0;cursor:pointer;accent-color:var(--amber)" type="checkbox"/>
-<span style="font-size:13px;font-weight:600;color:var(--navy)">
+<span style="font-size:13px;font-weight:600;color:var(--ink,#1E2B4A)">
             I have read and agree to the Horse Renting Agreement.<br/>
 <span style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;font-weight:400;color:var(--muted)">لقد قرأت وأوافق على اتفاقية تأجير ركوب الخيل</span>
 </span>
@@ -429,7 +433,7 @@
 <div class="step"><strong>4</strong>Payment — الدفع والتأكيد</div>
 </div>
 <div style="margin-bottom:20px">
-<div style="font-size:15px;font-weight:700;color:#1A2744;margin-bottom:14px">🎯 Choose Your Package</div>
+<div style="font-size:15px;font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:14px">🎯 Choose Your Package</div>
 <div class="packages">
 <div class="pkg-card" onclick="selectPkg(this,'Single Session','1 session',10,1)">
 <div class="pkg-icon">🎯</div>
@@ -474,10 +478,10 @@
 <div id="sessionSlotsWrap" style="display:none">
 <div class="card">
 <div class="card-title">📅 Select Your Session Times</div>
-<div style="font-size:12px;color:var(--muted);margin-bottom:14px;background:var(--sand);padding:10px;border-radius:8px;direction:rtl;text-align:right">
+<div style="font-size:12px;color:var(--muted);margin-bottom:14px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));padding:10px;border-radius:8px;direction:rtl;text-align:right">
             ⏱ الأوقات المتاحة: صباحاً 8:00 — 12:00  |  مساءً 4:00 — 8:00  |  مدة الحصة: 45 دقيقة
           </div>
-<div style="font-size:12px;color:var(--muted);margin-bottom:14px;background:var(--sand);padding:10px;border-radius:8px;text-align:left">
+<div style="font-size:12px;color:var(--muted);margin-bottom:14px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));padding:10px;border-radius:8px;text-align:left">
             ⏱ Available Times: 8:00 AM — 12:00 PM | 4:00 PM — 8:00 PM | Session Duration: 45 minutes
           </div>
 <div id="sessionSlots"></div>
@@ -487,12 +491,12 @@
 <div class="note-title">⏰ ملاحظة هامة — Important Note</div>
 <div class="note-text" style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
 <div style="direction:rtl;text-align:right;margin-bottom:12px">
-<strong style="color:var(--navy)">يرجى الحضور قبل الحصة بـ 15 دقيقة على الأقل</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">يرجى الحضور قبل الحصة بـ 15 دقيقة على الأقل</strong><br/>
             التواجد المبكر بـ ربع ساعة في النادي يضمن استعدادك الكامل للحصة التدريبية ويسمح للمدرب بتحضير الخيل بشكل صحيح والتأكد من سلامتك.
           </div>
 <div style="border-top:1px dashed var(--amber);margin:10px 0"></div>
 <div style="text-align:left">
-<strong style="color:var(--navy)">Please arrive at least 15 minutes before the training session</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">Please arrive at least 15 minutes before the training session</strong><br/>
             Arriving 15 minutes early ensures you are fully prepared for the training session and allows the trainer to properly prepare the horse and ensure your safety.
           </div>
 </div>
@@ -501,12 +505,12 @@
 <div class="note-title">❌ ملاحظة الإلغاء — Cancellation Policy</div>
 <div class="note-text" style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
 <div style="direction:rtl;text-align:right;margin-bottom:12px">
-<strong style="color:var(--navy)">في حال الرغبة بالاعتذار أو التأجيل، يرجى الإبلاغ قبل الموعد بساعتين على الأقل.</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">في حال الرغبة بالاعتذار أو التأجيل، يرجى الإبلاغ قبل الموعد بساعتين على الأقل.</strong><br/>
             الإلغاء في اللحظات الأخيرة سيُعتبر حضوراً للحصة.
           </div>
 <div style="border-top:1px dashed var(--amber);margin:10px 0"></div>
 <div style="text-align:left">
-<strong style="color:var(--navy)">If you wish to reschedule or cancel, please notify us at least 2 hours before your session.</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">If you wish to reschedule or cancel, please notify us at least 2 hours before your session.</strong><br/>
             Last-minute cancellations will be considered as attended sessions.
           </div>
 </div>
@@ -514,8 +518,8 @@
 <!-- Training Terms & Conditions -->
 <div class="card" style="border:1px solid var(--amber)">
 <div class="card-title">📜 Terms &amp; Conditions</div>
-<div style="max-height:260px;overflow-y:auto;font-size:12px;line-height:1.9;color:#333;padding:4px 2px">
-<div style="font-weight:700;color:var(--navy);margin-bottom:8px;font-size:13px">شروط وأحكام التدريب — Training Agreement</div>
+<div style="max-height:260px;overflow-y:auto;font-size:12px;line-height:1.9;color:var(--ink,#1E2B4A);padding:4px 2px">
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:8px;font-size:13px">شروط وأحكام التدريب — Training Agreement</div>
 <div style="direction:rtl;text-align:right;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
             1. يلتزم المتدرب بجلب وارتداء الملابس المناسبة (خوذة واقية وحذاء مع كعب صغير لتجنب الانزلاق)<br/>
             2. يلتزم الطرفان بالتوقيت المتفق عليه<br/>
@@ -530,8 +534,8 @@
             11. النادي لا يتحمل إصابة المتدرب<br/>
             12. يجب إبلاغ المدرب عن أي حالة مرضية للمتدرب قبل الحصة التدريبية
           </div>
-<div style="border-top:1px dashed var(--border);margin:12px 0 8px"></div>
-<div style="font-weight:700;color:var(--navy);margin-bottom:6px">Training Terms &amp; Conditions (English)</div>
+<div style="border-top:1px dashed var(--line,#E3D9C6);margin:12px 0 8px"></div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:6px">Training Terms &amp; Conditions (English)</div>
           1. The trainee must bring and wear appropriate clothing (a protective helmet and shoes with a small heel to avoid slipping).<br/>
           2. Both parties must adhere to the agreed-upon timing.<br/>
           3. The trainee must behave politely and respectfully towards the trainer and all staff.<br/>
@@ -545,9 +549,9 @@
           11. The club is not responsible for any injury to the trainee.<br/>
           12. The trainer must be informed of any medical condition of the trainee before the training session.
         </div>
-<label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;padding:12px;background:var(--sand);border-radius:10px">
+<label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;padding:12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px">
 <input id="t-terms" style="width:20px;height:20px;margin-top:2px;flex-shrink:0;cursor:pointer;accent-color:var(--amber)" type="checkbox"/>
-<span style="font-size:13px;font-weight:600;color:var(--navy)">
+<span style="font-size:13px;font-weight:600;color:var(--ink,#1E2B4A)">
             I have read and agree to the Terms &amp; Conditions above.<br/>
 <span style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;font-weight:400;color:var(--muted)">لقد قرأت وأوافق على الشروط والأحكام المذكورة أعلاه</span>
 </span>
@@ -608,15 +612,15 @@
 <div class="card">
 <div class="card-title">🏠 Livery Type</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px">
-<div id="lv-type-full" onclick="selectLiveryType('full')" style="border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s">
+<div id="lv-type-full" onclick="selectLiveryType('full')" style="border:2px solid var(--line,#E3D9C6);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s">
 <div style="font-size:22px;margin-bottom:4px">🏠</div>
-<div style="font-weight:700;font-size:13px;color:var(--navy)">Full Livery</div>
+<div style="font-weight:700;font-size:13px;color:var(--ink,#1E2B4A)">Full Livery</div>
 <div style="font-size:18px;font-weight:700;color:var(--amber);margin-top:4px">90 BD/mo</div>
 <div style="font-size:10px;color:var(--muted);margin-top:3px;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">علف + تسبيح + تنظيف</div>
 </div>
-<div id="lv-type-ac" onclick="selectLiveryType('ac')" style="border:2px solid var(--border);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s">
+<div id="lv-type-ac" onclick="selectLiveryType('ac')" style="border:2px solid var(--line,#E3D9C6);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:all .2s">
 <div style="font-size:22px;margin-bottom:4px">❄</div>
-<div style="font-weight:700;font-size:13px;color:var(--navy)">AC Livery</div>
+<div style="font-weight:700;font-size:13px;color:var(--ink,#1E2B4A)">AC Livery</div>
 <div style="font-size:18px;font-weight:700;color:var(--amber);margin-top:4px">150 BD/mo</div>
 <div style="font-size:10px;color:var(--muted);margin-top:3px;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">علف + تسبيح + تنظيف + تكييف</div>
 </div>
@@ -626,35 +630,35 @@
 <div class="card">
 <div class="card-title">➕ Extra Care Add-ons</div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sand);border-radius:8px;cursor:pointer">
+<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;cursor:pointer">
 <div style="display:flex;align-items:center;gap:10px">
 <input id="lv-shower" style="width:18px;height:18px;cursor:pointer" type="checkbox"/>
 <span style="font-size:13px">🚿 Extra Care - Shower</span>
 </div>
 <span style="font-weight:700;color:var(--amber);font-size:13px">3.000 BD</span>
 </label>
-<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sand);border-radius:8px;cursor:pointer">
+<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;cursor:pointer">
 <div style="display:flex;align-items:center;gap:10px">
 <input id="lv-vip-shower" style="width:18px;height:18px;cursor:pointer" type="checkbox"/>
 <span style="font-size:13px">💎 VIP Shower</span>
 </div>
 <span style="font-weight:700;color:var(--amber);font-size:13px">10.000 BD</span>
 </label>
-<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sand);border-radius:8px;cursor:pointer">
+<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;cursor:pointer">
 <div style="display:flex;align-items:center;gap:10px">
 <input id="lv-cleaning" style="width:18px;height:18px;cursor:pointer" type="checkbox"/>
 <span style="font-size:13px">🧹 Extra Care - Cleaning</span>
 </div>
 <span style="font-weight:700;color:var(--amber);font-size:13px">3.000 BD</span>
 </label>
-<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sand);border-radius:8px;cursor:pointer">
+<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;cursor:pointer">
 <div style="display:flex;align-items:center;gap:10px">
 <input id="lv-outdoor-leading" style="width:18px;height:18px;cursor:pointer" type="checkbox"/>
 <span style="font-size:13px">🌳 Outdoor Leading</span>
 </div>
 <span style="font-weight:700;color:var(--amber);font-size:13px">3.000 BD/day</span>
 </label>
-<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sand);border-radius:8px;cursor:pointer">
+<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;cursor:pointer">
 <div style="display:flex;align-items:center;gap:10px">
 <input id="lv-training" style="width:18px;height:18px;cursor:pointer" type="checkbox"/>
 <span style="font-size:13px">🎯 Extra Care - Training</span>
@@ -667,21 +671,21 @@
 <div class="card">
 <div class="card-title">🌿 Feed Selection</div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sand);border-radius:8px;cursor:pointer">
+<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;cursor:pointer">
 <div style="display:flex;align-items:center;gap:10px">
 <input id="lv-teben" style="width:18px;height:18px;cursor:pointer" type="checkbox"/>
 <span style="font-size:13px">🌿 Teben</span>
 </div>
 <span style="font-weight:700;color:var(--amber);font-size:13px">3.000 BD<span style="font-size:10px;color:var(--muted)"> /bundle</span></span>
 </label>
-<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sand);border-radius:8px;cursor:pointer">
+<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;cursor:pointer">
 <div style="display:flex;align-items:center;gap:10px">
 <input id="lv-hay" style="width:18px;height:18px;cursor:pointer" type="checkbox"/>
 <span style="font-size:13px">🌿 Hay</span>
 </div>
 <span style="font-weight:700;color:var(--amber);font-size:13px">11.000 BD/bundle</span>
 </label>
-<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--sand);border-radius:8px;cursor:pointer">
+<label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;cursor:pointer">
 <div style="display:flex;align-items:center;gap:10px">
 <input id="lv-wooddust" style="width:18px;height:18px;cursor:pointer" type="checkbox"/>
 <span style="font-size:13px">🧹 Wood Shavings</span>
@@ -693,21 +697,21 @@
 <!-- Notes -->
 <div class="card">
 <div class="card-title">📋 Notes</div>
-<textarea id="lv-notes" maxlength="1000" placeholder="أي ملاحظات إضافية..." style="width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;background:#FDFAF4;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;min-height:80px;resize:vertical;outline:none"></textarea>
+<textarea id="lv-notes" maxlength="1000" placeholder="أي ملاحظات إضافية..." style="width:100%;border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:11px 14px;font-size:14px;background:var(--surface,#fff);font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;min-height:80px;resize:vertical;outline:none"></textarea>
 </div>
 <!-- Livery Terms & Conditions -->
 <div class="card" style="border:1px solid var(--amber)">
 <div class="card-title">📜 Terms &amp; Conditions</div>
-<div style="max-height:260px;overflow-y:auto;font-size:12px;line-height:1.9;color:#333;padding:4px 2px">
-<div style="font-weight:700;color:var(--navy);margin-bottom:8px;font-size:13px">الشروط والأحكام — Livery Agreement</div>
-<div style="font-weight:700;color:var(--navy);margin:10px 0 4px">أولاً: توفير الإيواء والخدمات</div>
+<div style="max-height:260px;overflow-y:auto;font-size:12px;line-height:1.9;color:var(--ink,#1E2B4A);padding:4px 2px">
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:8px;font-size:13px">الشروط والأحكام — Livery Agreement</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin:10px 0 4px">أولاً: توفير الإيواء والخدمات</div>
 <div style="direction:rtl;text-align:right;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
             • يلتزم النادي بتوفير مكان مناسب وآمن لإيواء الخيل (مكيف أو غير مكيف) وفقاً للاتفاق.<br/>
             • يلتزم النادي بتوفير الغذاء والماء بانتظام. أي إضافة أو تعديل في النظام الغذائي يتحمله المستأجر.<br/>
             • يلتزم النادي بالحفاظ على نظافة الإسطبل وتجهيزه.<br/>
             • يتم تسبيح الخيل مرة واحدة يومياً، وعند الضرورة أكثر.
           </div>
-<div style="font-weight:700;color:var(--navy);margin:10px 0 4px">ثانياً: التزامات المستأجر</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin:10px 0 4px">ثانياً: التزامات المستأجر</div>
 <div style="direction:rtl;text-align:right;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
             • الالتزام بالمحافظة على نظافة وسلامة المرافق داخل الإسطبل.<br/>
             • الالتزام بجميع القوانين واللوائح الداخلية.<br/>
@@ -717,30 +721,30 @@
             • الإبلاغ الفوري عن أي حادث أو مشكلة تتعلق بالخيل.<br/>
             • في حال تسبب الخيل أو صاحبه بأي تلف أو أضرار في مرافق الإسطبل، يتحمل مالك الخيل كامل تكاليف الإصلاح.
           </div>
-<div style="font-weight:700;color:var(--navy);margin:10px 0 4px">ثالثاً: الالتزامات المالية</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin:10px 0 4px">ثالثاً: الالتزامات المالية</div>
 <div style="direction:rtl;text-align:right;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
             • يلتزم المستأجر بسداد الإيجار مقدماً وهو غير قابل للاسترداد.<br/>
             • في حال تراكم المستحقات لأكثر من 3 أشهر، يحق للنادي اتخاذ الإجراءات اللازمة بما فيها بيع الخيل.
           </div>
-<div style="font-weight:700;color:var(--navy);margin:10px 0 4px">رابعاً: المواعيد والتنظيم</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin:10px 0 4px">رابعاً: المواعيد والتنظيم</div>
 <div style="direction:rtl;text-align:right;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
             • يُمنع تنظيم أي تجمعات داخل الإسطبل من قِبل غير مالكي الخيول.<br/>
             • يجب الالتزام بالمواعيد والجداول الزمنية المحددة من الإدارة.<br/>
             • في الحالات الاستثنائية يجب التنسيق المسبق مع المدير والحصول على موافقته.
           </div>
-<div style="border-top:1px dashed var(--border);margin:12px 0 8px"></div>
-<div style="font-weight:700;color:var(--navy);margin-bottom:6px">First: Stable Services</div>
+<div style="border-top:1px dashed var(--line,#E3D9C6);margin:12px 0 8px"></div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:6px">First: Stable Services</div>
           The club shall provide a suitable and safe place for housing the horse (AC or non-AC) as agreed. Feed and water will be provided regularly; any dietary additions are at the lessee's expense. The stable will be kept clean, and horses will be washed once daily or more as needed.<br/><br/>
-<div style="font-weight:700;color:var(--navy);margin-bottom:6px">Second: Lessee Obligations</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:6px">Second: Lessee Obligations</div>
           Maintain cleanliness and safety of facilities. Follow all internal regulations. Use equipment responsibly. Do not take any action regarding the horse without prior approval from the stable manager. Treat all staff and visitors respectfully. Report any incidents or health issues immediately. If the horse or its owner causes any damage to the stable facilities, the horse owner shall bear the full cost of repairs.<br/><br/>
-<div style="font-weight:700;color:var(--navy);margin-bottom:6px">Third: Financial Obligations</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:6px">Third: Financial Obligations</div>
           Rent must be paid in advance and is non-refundable. If dues accumulate for more than 3 months, the club reserves the right to take necessary measures, including selling the horse to cover outstanding payments.<br/><br/>
-<div style="font-weight:700;color:var(--navy);margin-bottom:6px">Fourth: Scheduling &amp; Rules</div>
+<div style="font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:6px">Fourth: Scheduling &amp; Rules</div>
           Gatherings by non-horse-owners are prohibited. Adhere to schedules set by management. Exceptional cases require prior coordination and approval from the stable manager.
         </div>
-<label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;padding:12px;background:var(--sand);border-radius:10px">
+<label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;padding:12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px">
 <input id="lv-terms" style="width:20px;height:20px;margin-top:2px;flex-shrink:0;cursor:pointer;accent-color:var(--amber)" type="checkbox"/>
-<span style="font-size:13px;font-weight:600;color:var(--navy)">
+<span style="font-size:13px;font-weight:600;color:var(--ink,#1E2B4A)">
             I have read and agree to the Terms &amp; Conditions above.<br/>
 <span style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;font-weight:400;color:var(--muted)">لقد قرأت وأوافق على الشروط والأحكام المذكورة أعلاه</span>
 </span>
@@ -788,18 +792,18 @@
 <div class="card">
 <div class="card-title">🐴 Preferred Horse</div>
 <div class="form-group"><label>Preferred Horse (optional) — الحصان المفضل (اختياري)</label><input id="le-horse" maxlength="120" placeholder="اكتب اسم الحصان أو اتركه فارغًا" type="text"/></div>
-<div class="form-group"><label>Notes — ملاحظات</label><textarea id="le-notes" maxlength="500" placeholder="أي ملاحظات إضافية..." style="width:100%;border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-size:14px;background:#FDFAF4;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;min-height:70px;resize:vertical;outline:none"></textarea></div>
+<div class="form-group"><label>Notes — ملاحظات</label><textarea id="le-notes" maxlength="500" placeholder="أي ملاحظات إضافية..." style="width:100%;border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:11px 14px;font-size:14px;background:var(--surface,#fff);font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;min-height:70px;resize:vertical;outline:none"></textarea></div>
 </div>
 <div class="note-box">
 <div class="note-title">ℹ️ ملاحظة هامة — Important Note</div>
 <div class="note-text" style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif">
 <div style="direction:rtl;text-align:right;margin-bottom:12px">
-<strong style="color:var(--navy)">هذا طلب اهتمام أولي فقط، وليس تأكيدًا نهائيًا.</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">هذا طلب اهتمام أولي فقط، وليس تأكيدًا نهائيًا.</strong><br/>
             سيتواصل معك فريق النادي لتحديد السعر الشهري وترتيب الحدادة والمدرب قبل توقيع عقد الإيجار النهائي. لا يوجد أي مبلغ مطلوب دفعه الآن.
           </div>
 <div style="border-top:1px dashed var(--amber);margin:10px 0"></div>
 <div style="text-align:left">
-<strong style="color:var(--navy)">This is an initial interest request, not a final confirmation.</strong><br/>
+<strong style="color:var(--ink,#1E2B4A)">This is an initial interest request, not a final confirmation.</strong><br/>
             Our team will contact you to finalize the monthly price, farrier arrangement, and trainer before signing the final lease agreement. No payment is required now.
           </div>
 </div>
@@ -807,10 +811,10 @@
 <!-- Lease Terms & Conditions -->
 <div class="card" style="border:1px solid var(--amber)">
 <div class="card-title">📜 Horse Lease Agreement</div>
-<div id="leaseTermsPanel" style="max-height:320px;overflow-y:auto;font-size:12px;line-height:1.8;color:#333;padding:4px 2px"></div>
-<label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;padding:12px;background:var(--sand);border-radius:10px">
+<div id="leaseTermsPanel" style="max-height:320px;overflow-y:auto;font-size:12px;line-height:1.8;color:var(--ink,#1E2B4A);padding:4px 2px"></div>
+<label style="display:flex;align-items:flex-start;gap:10px;margin-top:14px;cursor:pointer;padding:12px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:10px">
 <input id="le-terms" style="width:20px;height:20px;margin-top:2px;flex-shrink:0;cursor:pointer;accent-color:var(--amber)" type="checkbox"/>
-<span style="font-size:13px;font-weight:600;color:var(--navy)">
+<span style="font-size:13px;font-weight:600;color:var(--ink,#1E2B4A)">
             I have read and agree to the Horse Lease Agreement above.<br/>
 <span style="font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;font-weight:400;color:var(--muted)">لقد قرأت وأوافق على اتفاقية إيجار الخيل المذكورة أعلاه</span>
 </span>
@@ -885,15 +889,15 @@
 </div>
 <!-- LOGIN -->
 <div id="instrLoginWrap" style="max-width:400px;margin:60px auto;padding:20px">
-<div style="background:#fff;border-radius:16px;padding:30px;box-shadow:0 4px 24px rgba(0,0,0,.1);text-align:center">
+<div style="background:var(--surface,#fff);border-radius:16px;padding:30px;box-shadow:0 4px 24px rgba(0,0,0,.1);text-align:center">
 <div style="font-size:52px;margin-bottom:12px">🎯</div>
-<div style="font-size:20px;font-weight:700;color:var(--navy);margin-bottom:24px">Instructor Portal</div>
+<div style="font-size:20px;font-weight:700;color:var(--ink,#1E2B4A);margin-bottom:24px">Instructor Portal</div>
 <div class="form-group" style="text-align:left;margin-bottom:14px">
-<label style="font-size:13px;font-weight:600;color:var(--navy)">Username</label>
+<label style="font-size:13px;font-weight:600;color:var(--ink,#1E2B4A)">Username</label>
 <input autocomplete="username" class="inp" id="instrUser" onkeydown="if(event.key==='Enter')document.getElementById('instrPwd').focus()" placeholder="Enter your username" style="margin-top:6px" type="text"/>
 </div>
 <div class="form-group" style="text-align:left;margin-bottom:20px">
-<label style="font-size:13px;font-weight:600;color:var(--navy)">Password</label>
+<label style="font-size:13px;font-weight:600;color:var(--ink,#1E2B4A)">Password</label>
 <input autocomplete="current-password" class="inp" id="instrPwd" onkeydown="if(event.key==='Enter')doInstrLogin()" placeholder="Enter your password" style="margin-top:6px" type="password"/>
 </div>
 <button class="btn btn-green" onclick="doInstrLogin()">🔐 Login</button>
@@ -922,7 +926,7 @@
 <div class="instructor-schedule-toolbar">
 <div class="instructor-view-switch">
 <button id="instrViewActive" onclick="setInstrView('active')" style="padding:7px 16px;border:none;background:var(--green);color:#fff;font-weight:700;font-size:13px;cursor:pointer">📅 All Dates</button>
-<button id="instrViewWeek" onclick="setInstrView('week')" style="padding:7px 16px;border:none;background:#f0f0f0;color:var(--navy);font-weight:700;font-size:13px;cursor:pointer">📆 Week</button>
+<button id="instrViewWeek" onclick="setInstrView('week')" style="padding:7px 16px;border:none;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);font-weight:700;font-size:13px;cursor:pointer">📆 Week</button>
 </div>
 <div class="instructor-status-switch" aria-label="Session status filter">
 <button id="instrStatusAll" onclick="setInstrStatus('all')">All</button>
@@ -932,7 +936,7 @@
 </div>
 <div class="instructor-scope-switch">
 <button id="instrScopeAll" onclick="setInstrScope('all')" style="padding:7px 14px;border:none;background:var(--green);color:#fff;font-weight:700;font-size:13px;cursor:pointer">All Trainers</button>
-<button id="instrScopeMine" onclick="setInstrScope('mine')" style="padding:7px 14px;border:none;background:#f0f0f0;color:var(--navy);font-weight:700;font-size:13px;cursor:pointer">My Sessions</button>
+<button id="instrScopeMine" onclick="setInstrScope('mine')" style="padding:7px 14px;border:none;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);font-weight:700;font-size:13px;cursor:pointer">My Sessions</button>
 </div>
 <button class="schedule-nav-btn" onclick="instrNav(-1)" aria-label="Previous">‹</button>
 <span class="schedule-date-label" id="instrDateLabel"></span>
@@ -962,38 +966,38 @@
 <div class="app-page" id="page-dashboard">
 <div class="dash-nav-wrap" id="dashNav">
 <div aria-label="Dashboard groups" class="nav-groups" id="dashGroupNav">
-<button class="nav-group-btn active" id="dash-group-finance" onclick="showDashGroup('finance')">💰 Finance</button>
-<button class="nav-group-btn" id="dash-group-operations" onclick="showDashGroup('operations')">🗓️ Operations</button>
-<button class="nav-group-btn" id="dash-group-horses" onclick="showDashGroup('horses')">🐴 Horses</button>
-<button class="nav-group-btn" id="dash-group-showoffice" onclick="showDashGroup('showoffice')">🏆 Show Office</button>
-<button class="nav-group-btn" id="dash-group-management" onclick="showDashGroup('management')">⚙️ Management</button>
+<button class="nav-group-btn active" id="dash-group-finance" onclick="showDashGroup('finance')"><span class="nv-ic" aria-hidden="true">💰</span><span class="nv-tx" data-i18n="grp_finance">Finance</span></button>
+<button class="nav-group-btn" id="dash-group-operations" onclick="showDashGroup('operations')"><span class="nv-ic" aria-hidden="true">🗓️</span><span class="nv-tx" data-i18n="grp_operations">Operations</span></button>
+<button class="nav-group-btn" id="dash-group-horses" onclick="showDashGroup('horses')"><span class="nv-ic" aria-hidden="true">🐴</span><span class="nv-tx" data-i18n="grp_horses">Horses</span></button>
+<button class="nav-group-btn" id="dash-group-showoffice" onclick="showDashGroup('showoffice')"><span class="nv-ic" aria-hidden="true">🏆</span><span class="nv-tx" data-i18n="grp_showoffice">Show Office</span></button>
+<button class="nav-group-btn" id="dash-group-management" onclick="showDashGroup('management')"><span class="nv-ic" aria-hidden="true">⚙️</span><span class="nv-tx" data-i18n="grp_management">Management</span></button>
 </div>
 <div aria-label="Dashboard section tabs" class="nav nav-subtabs" id="dashSubNav">
-<button class="nav-btn active" data-dash-group="finance" id="nav-dashboard" onclick="showDashPage('dashboard',this)">📊 Dashboard</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-income" onclick="showDashPage('income',this)">💰 Income</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-expenses" onclick="showDashPage('expenses',this)">💸 Expenses</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-overdue" onclick="showDashPage('overdue',this)">⚠️ Overdue</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-receipts" onclick="showDashPage('receipts',this)">🧾 Receipts</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-reports" onclick="showDashPage('reports',this)">📈 Reports</button>
-<button class="nav-btn" data-dash-group="operations" id="nav-bookings" onclick="showDashPage('bookings',this)">📋 Bookings</button>
-<button class="nav-btn" data-dash-group="operations" id="nav-schedule" onclick="showDashPage('schedule',this)">📅 Schedule</button>
-<button class="nav-btn" data-dash-group="operations" id="nav-instructors" onclick="showDashPage('instructors',this)">🎓 Instructors</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-horses" onclick="showDashPage('horses',this)">🐴 Horses</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-health" onclick="showDashPage('health',this)">🩺 Horse Health</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-movement" onclick="showDashPage('movement',this)">🦶 Movement</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-breeding" onclick="showDashPage('breeding',this)">🔬 Breeding</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-paddocks" onclick="showDashPage('paddocks',this)">🌿 Paddocks</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-bran" onclick="showDashPage('bran',this)">🌾 Bran</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office" onclick="showDashPage('show-office',this)">🏆 Overview</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-competitions" onclick="showDashPage('competitions',this)">🏅 Competitions</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-classes" onclick="showDashPage('show-office-classes',this)">🏇 Classes</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-entries" onclick="showDashPage('show-office-entries',this)">👥 Entries</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-judge" onclick="showDashPage('show-office-judge',this)">⚖️ Judge Panel</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-results" onclick="showDashPage('show-office-results',this)">📊 Live Results</button>
-<button class="nav-btn" data-dash-group="management" id="nav-users" onclick="showDashPage('users',this)">👥 Users &amp; Permissions</button>
-<button class="nav-btn" data-dash-group="management" id="nav-notifications" onclick="showDashPage('notifications',this)">🔔 Notifications</button>
-<button class="nav-btn" data-dash-group="management" id="nav-audit" onclick="showDashPage('audit',this)">📝 Audit Log</button>
-<button class="nav-btn" data-dash-group="management" id="nav-tools" onclick="showDashPage('tools',this)">🛠️ Tools</button>
+<button class="nav-btn active" data-dash-group="finance" id="nav-dashboard" onclick="showDashPage('dashboard',this)"><span class="nv-ic" aria-hidden="true">📊</span><span class="nv-tx" data-i18n="nav_dashboard">Dashboard</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-income" onclick="showDashPage('income',this)"><span class="nv-ic" aria-hidden="true">💰</span><span class="nv-tx" data-i18n="nav_income">Income</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-expenses" onclick="showDashPage('expenses',this)"><span class="nv-ic" aria-hidden="true">💸</span><span class="nv-tx" data-i18n="nav_expenses">Expenses</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-overdue" onclick="showDashPage('overdue',this)"><span class="nv-ic" aria-hidden="true">⚠️</span><span class="nv-tx" data-i18n="nav_overdue">Overdue</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-receipts" onclick="showDashPage('receipts',this)"><span class="nv-ic" aria-hidden="true">🧾</span><span class="nv-tx" data-i18n="nav_receipts">Receipts</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-reports" onclick="showDashPage('reports',this)"><span class="nv-ic" aria-hidden="true">📈</span><span class="nv-tx" data-i18n="nav_reports">Reports</span></button>
+<button class="nav-btn" data-dash-group="operations" id="nav-bookings" onclick="showDashPage('bookings',this)"><span class="nv-ic" aria-hidden="true">📋</span><span class="nv-tx" data-i18n="nav_bookings">Bookings</span></button>
+<button class="nav-btn" data-dash-group="operations" id="nav-schedule" onclick="showDashPage('schedule',this)"><span class="nv-ic" aria-hidden="true">📅</span><span class="nv-tx" data-i18n="nav_schedule">Schedule</span></button>
+<button class="nav-btn" data-dash-group="operations" id="nav-instructors" onclick="showDashPage('instructors',this)"><span class="nv-ic" aria-hidden="true">🎓</span><span class="nv-tx" data-i18n="nav_instructors">Instructors</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-horses" onclick="showDashPage('horses',this)"><span class="nv-ic" aria-hidden="true">🐴</span><span class="nv-tx" data-i18n="nav_horses">Horses</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-health" onclick="showDashPage('health',this)"><span class="nv-ic" aria-hidden="true">🩺</span><span class="nv-tx" data-i18n="nav_health">Horse Health</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-movement" onclick="showDashPage('movement',this)"><span class="nv-ic" aria-hidden="true">🦶</span><span class="nv-tx" data-i18n="nav_movement">Movement</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-breeding" onclick="showDashPage('breeding',this)"><span class="nv-ic" aria-hidden="true">🔬</span><span class="nv-tx" data-i18n="nav_breeding">Breeding</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-paddocks" onclick="showDashPage('paddocks',this)"><span class="nv-ic" aria-hidden="true">🌿</span><span class="nv-tx" data-i18n="nav_paddocks">Paddocks</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-bran" onclick="showDashPage('bran',this)"><span class="nv-ic" aria-hidden="true">🌾</span><span class="nv-tx" data-i18n="nav_bran">Bran</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office" onclick="showDashPage('show-office',this)"><span class="nv-ic" aria-hidden="true">🏆</span><span class="nv-tx" data-i18n="nav_show_office">Overview</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-competitions" onclick="showDashPage('competitions',this)"><span class="nv-ic" aria-hidden="true">🏅</span><span class="nv-tx" data-i18n="nav_competitions">Competitions</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-classes" onclick="showDashPage('show-office-classes',this)"><span class="nv-ic" aria-hidden="true">🏇</span><span class="nv-tx" data-i18n="nav_show_office_classes">Classes</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-entries" onclick="showDashPage('show-office-entries',this)"><span class="nv-ic" aria-hidden="true">👥</span><span class="nv-tx" data-i18n="nav_show_office_entries">Entries</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-judge" onclick="showDashPage('show-office-judge',this)"><span class="nv-ic" aria-hidden="true">⚖️</span><span class="nv-tx" data-i18n="nav_show_office_judge">Judge Panel</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-results" onclick="showDashPage('show-office-results',this)"><span class="nv-ic" aria-hidden="true">📊</span><span class="nv-tx" data-i18n="nav_show_office_results">Live Results</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-users" onclick="showDashPage('users',this)"><span class="nv-ic" aria-hidden="true">👥</span><span class="nv-tx" data-i18n="nav_users">Users &amp; Permissions</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-notifications" onclick="showDashPage('notifications',this)"><span class="nv-ic" aria-hidden="true">🔔</span><span class="nv-tx" data-i18n="nav_notifications">Notifications</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-audit" onclick="showDashPage('audit',this)"><span class="nv-ic" aria-hidden="true">📝</span><span class="nv-tx" data-i18n="nav_audit">Audit Log</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-tools" onclick="showDashPage('tools',this)"><span class="nv-ic" aria-hidden="true">🛠️</span><span class="nv-tx" data-i18n="nav_tools">Tools</span></button>
 </div>
 </div>
 <div class="content">
@@ -1002,22 +1006,23 @@
 <div style="font-size:32px">⚠️</div>
 <div><div style="font-weight:700;font-size:16px">Overdue Payments</div><div id="overdueText" style="font-size:13px;opacity:.9"></div></div>
 </div>
-<div class="card" style="padding:12px 16px;margin-bottom:14px">
+<div class="card dash-period-card" style="padding:12px 16px;margin-bottom:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-<strong style="color:var(--navy);font-size:14px">📅 Dashboard Period</strong>
-<select id="dashYearFilter" onchange="buildDash()" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;min-width:120px"><option value="">All Years</option></select>
-<select id="dashMonthFilter" onchange="buildDash()" style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;min-width:130px"><option value="">All Months</option></select>
-<button class="action-btn" onclick="resetDashPeriod()" style="background:#E8EAF0;color:var(--navy);padding:8px 14px">Reset</button>
+<strong style="color:var(--ink,#1E2B4A);font-size:14px">📅 Dashboard Period</strong>
+<select id="dashYearFilter" onchange="buildDash()" style="padding:8px 10px;border:1px solid var(--line,#E3D9C6);border-radius:8px;background:var(--surface,#fff);min-width:120px"><option value="">All Years</option></select>
+<select id="dashMonthFilter" onchange="buildDash()" style="padding:8px 10px;border:1px solid var(--line,#E3D9C6);border-radius:8px;background:var(--surface,#fff);min-width:130px"><option value="">All Months</option></select>
+<button class="action-btn" onclick="resetDashPeriod()" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 14px">Reset</button>
 <span id="dashPeriodNote" style="margin-left:auto;color:var(--muted);font-size:12px"></span>
 </div>
 </div>
+<div class="dash-hero" id="dashHero"></div>
 <div class="stats-grid" id="statsGrid"></div>
 <div class="card"><div class="card-title">📅 Monthly Stable Revenue vs Expenses</div><div class="bar-chart" id="barChart"></div><div class="chart-legend"><span><span class="legend-dot" style="background:var(--green)"></span>Stable Revenue</span><span><span class="legend-dot" style="background:var(--red)"></span>Expenses</span></div></div>
 <div class="two-col">
 <div class="card"><div class="card-title">🏷️ Stable Revenue by Activity</div><div id="actPie"></div></div>
 <div class="card"><div class="card-title">💸 Expenses by Category</div><div id="expPie"></div></div>
 </div>
-<div class="card"><div class="card-title">📋 Recent Financial Activity (Last 10)</div><div class="tbl-wrap" id="recentInc"></div></div>
+<div class="card dash-recent-card"><div class="card-title">📋 Recent Financial Activity (Last 10)</div><div class="tbl-wrap" id="recentInc"></div></div>
 <div id="dashOverdueSummary" class="hidden"></div>
 </div>
 <div class="section" id="page-show-office">
@@ -1143,18 +1148,18 @@
 <div class="form-group"><label>Total BD (auto)</label><input id="exp-total" readonly="" step="0.001" type="number"/></div>
 <div class="form-group"><label>Paid BD</label><input id="exp-paid" step="0.001" type="number" value="0"/></div>
 <div class="form-group"><label>Horse (optional)</label><select id="exp-horse"><option value="">— None —</option></select></div>
-<div class="form-group" style="grid-column:1/-1"><label>Agreement / Expense Details (text)</label><textarea id="exp-notes" placeholder="Paste agreement, reimbursement mechanism, or any long expense details here..." rows="6" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;resize:vertical"></textarea></div>
+<div class="form-group" style="grid-column:1/-1"><label>Agreement / Expense Details (text)</label><textarea id="exp-notes" placeholder="Paste agreement, reimbursement mechanism, or any long expense details here..." rows="6" style="width:100%;padding:10px;border:1px solid var(--line,#E3D9C6);border-radius:8px;font-family:inherit;font-size:13px;resize:vertical"></textarea></div>
 <div class="form-group" style="grid-column:1/-1">
 <label>Invoice</label>
-<div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:#fafafa;display:grid;gap:10px">
+<div style="border:1px solid var(--line,#E3D9C6);border-radius:10px;padding:12px;background:var(--surface,#fff);display:grid;gap:10px">
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-<button class="action-btn" onclick="document.getElementById('exp-invoice-file').click()" style="background:#EEF3FF;color:var(--navy);padding:8px 12px" type="button">📎 Attach Invoice</button>
+<button class="action-btn" onclick="document.getElementById('exp-invoice-file').click()" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 12px" type="button">📎 Attach Invoice</button>
 <input accept="image/*,.pdf" id="exp-invoice-file" onchange="handleInvoiceAttachment('exp',this)" style="display:none" type="file"/>
 <span id="exp-invoice-file-name" style="font-size:12px;color:var(--muted)">No invoice attached</span>
-<button class="action-btn" onclick="clearInvoiceAttachment('exp')" style="background:#FDECEA;color:var(--red);padding:7px 10px" type="button">Remove</button>
+<button class="action-btn" onclick="clearInvoiceAttachment('exp')" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:7px 10px" type="button">Remove</button>
 </div>
-<div class="tbl-wrap"><table style="margin:0"><thead><tr><th>Invoice Item / Description</th><th>Amount BD</th><th></th></tr></thead><tbody id="exp-invoice-lines"><tr class="invoice-line"><td><input class="invoice-desc" placeholder="Example: Electrical tools - switches, timer, lamp" type="text"/></td><td><input class="invoice-amount" oninput="updateInvoiceTotal('exp')" placeholder="0.000" step="0.001" type="number"/></td><td><button class="action-btn" onclick="removeInvoiceLine(this,'exp')" style="background:#FDECEA;color:var(--red)" type="button">🗑️</button></td></tr></tbody><tfoot><tr><th>Total</th><th id="exp-invoice-total">BHD 0.000</th><th></th></tr></tfoot></table></div>
-<div><button class="action-btn" onclick="addInvoiceLine('exp')" style="background:#E8F5EE;color:var(--green);padding:8px 12px" type="button">➕ Add Invoice Line</button></div>
+<div class="tbl-wrap"><table style="margin:0"><thead><tr><th>Invoice Item / Description</th><th>Amount BD</th><th></th></tr></thead><tbody id="exp-invoice-lines"><tr class="invoice-line"><td><input class="invoice-desc" placeholder="Example: Electrical tools - switches, timer, lamp" type="text"/></td><td><input class="invoice-amount" oninput="updateInvoiceTotal('exp')" placeholder="0.000" step="0.001" type="number"/></td><td><button class="action-btn" onclick="removeInvoiceLine(this,'exp')" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red)" type="button">🗑️</button></td></tr></tbody><tfoot><tr><th>Total</th><th id="exp-invoice-total">BHD 0.000</th><th></th></tr></tfoot></table></div>
+<div><button class="action-btn" onclick="addInvoiceLine('exp')" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);padding:8px 12px" type="button">➕ Add Invoice Line</button></div>
 </div>
 </div>
 </div>
@@ -1201,8 +1206,8 @@
 <div class="schedule-toolbar">
 <div class="schedule-segmented">
 <button id="schedViewActive" onclick="setSchedView('active')" style="padding:7px 16px;border:none;background:var(--amber);color:#fff;font-weight:700;font-size:13px;cursor:pointer">📅 All Dates</button>
-<button id="schedViewDay" onclick="setSchedView('day')" style="padding:7px 16px;border:none;background:#f0f0f0;color:var(--navy);font-weight:700;font-size:13px;cursor:pointer">📅 Day</button>
-<button id="schedViewWeek" onclick="setSchedView('week')" style="padding:7px 16px;border:none;background:#f0f0f0;color:var(--navy);font-weight:700;font-size:13px;cursor:pointer">📆 Week</button>
+<button id="schedViewDay" onclick="setSchedView('day')" style="padding:7px 16px;border:none;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);font-weight:700;font-size:13px;cursor:pointer">📅 Day</button>
+<button id="schedViewWeek" onclick="setSchedView('week')" style="padding:7px 16px;border:none;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);font-weight:700;font-size:13px;cursor:pointer">📆 Week</button>
 </div>
 <div class="schedule-status-filter" aria-label="Session status filter">
 <button id="schedStatusAll" onclick="setSchedStatus('all')">All</button>
@@ -1224,11 +1229,11 @@
 </div>
 <!-- Legend -->
 <div style="display:flex;gap:12px;flex-wrap:wrap;padding:6px 4px">
-<span style="font-size:12px;display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:#C8923A;border-radius:3px;display:inline-block"></span> Hack</span>
+<span style="font-size:12px;display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:var(--gold,#C9A24C);border-radius:3px;display:inline-block"></span> Hack</span>
 <span style="font-size:12px;display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:#1E7D4E;border-radius:3px;display:inline-block"></span> Lesson</span>
-<span style="font-size:12px;display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:#1A2744;border-radius:3px;display:inline-block"></span> Breeding</span>
+<span style="font-size:12px;display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:var(--navy,#1E2B4A);border-radius:3px;display:inline-block"></span> Breeding</span>
 <span style="font-size:12px;display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:#7A8399;border-radius:3px;display:inline-block"></span> Others</span>
-<span style="font-size:12px;display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:#e0e0e0;border-radius:3px;display:inline-block;border:1px solid #ccc"></span> From Income</span>
+<span style="font-size:12px;display:flex;align-items:center;gap:5px"><span style="width:12px;height:12px;background:color-mix(in srgb,#E0E0E0 var(--tint,100%),var(--surface,#fff));border-radius:3px;display:inline-block;border:1px solid color-mix(in srgb,#CCCCCC var(--tint,100%),var(--line,#E3D9C6))"></span> From Income</span>
 </div>
 </div>
 <div class="section" id="page-instructors">
@@ -1247,7 +1252,7 @@
 <div class="search-bar">
 <input id="auditSearch" oninput="renderAuditLog()" placeholder="🔍 Search action, table, actor..." type="text"/>
 <select id="auditActionFilter" onchange="renderAuditLog()"><option value="">All Actions</option><option>create</option><option>update</option><option>delete</option></select>
-<button class="action-btn" onclick="clearAuditLog()" style="background:#FDECEA;color:var(--red);padding:9px 14px">Clear Local Log</button>
+<button class="action-btn" onclick="clearAuditLog()" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:9px 14px">Clear Local Log</button>
 </div>
 <div class="tbl-wrap" id="auditTable"></div>
 </div>
@@ -1269,7 +1274,7 @@
 <div class="search-bar">
 <input id="receiptSearch" oninput="renderReceipts()" placeholder="🔍 Search customer, horse, service..." type="text"/>
 <select id="receiptStatusFilter" onchange="renderReceipts()"><option value="">All Status</option><option>Paid</option><option>Pending</option></select>
-<button class="action-btn" onclick="openCustomerStatement()" style="background:#E8F5EE;color:var(--green);padding:9px 14px">Customer Statement</button>
+<button class="action-btn" onclick="openCustomerStatement()" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);padding:9px 14px">Customer Statement</button>
 </div>
 <div class="tbl-wrap" id="receiptsTable"></div>
 </div>
@@ -1313,7 +1318,7 @@
 <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px">
 <div id="pushStatus" style="font-size:13px;color:var(--muted)">● Status: Checking...</div>
 <button class="btn btn-amber" id="pushEnableBtn" onclick="enablePush()" style="width:auto;padding:8px 20px">🔔 Enable Notifications</button>
-<button class="btn" id="pushTestBtn" onclick="testPush()" style="width:auto;padding:8px 20px;background:#f0f0f0;color:var(--navy)">▶ Test Notification</button>
+<button class="btn" id="pushTestBtn" onclick="testPush()" style="width:auto;padding:8px 20px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)">▶ Test Notification</button>
 </div>
 <div style="font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8">
           ⓘ <strong>كيف تعمل:</strong> اضغط Enable واسمح للمتصفح بالإشعارات. تُرسل التذكيرات عندما يكون StableOS مفتوحًا، وقد يسمح نظام التشغيل باستمرارها عند تثبيت التطبيق حسب المتصفح.<br/>
@@ -1333,7 +1338,7 @@
 <select id="notifBookings"><option value="1">فوري عند الحجز ⚡</option><option value="0">يدوي فقط</option></select>
 </div>
 </div>
-<div style="margin:14px 0;font-size:13px;font-weight:700;color:var(--navy)">أنواع التنبيهات:</div>
+<div style="margin:14px 0;font-size:13px;font-weight:700;color:var(--ink,#1E2B4A)">أنواع التنبيهات:</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
 <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
 <input checked="" id="notif-farrier" type="checkbox"/> 🔧 Farrier (30+ يوم)
@@ -1358,7 +1363,7 @@
 <button class="btn btn-green" onclick="saveNotifSettings()" style="width:auto;padding:8px 20px">💾 Save Settings</button>
 <button class="btn btn-amber" onclick="sendAllNotifications()" style="width:auto;padding:8px 20px">🔔 Send Now</button>
 </div>
-<div id="notifLog" style="margin-top:12px;font-size:12px;color:var(--muted);max-height:150px;overflow-y:auto;border-top:1px solid var(--border);padding-top:8px"></div>
+<div id="notifLog" style="margin-top:12px;font-size:12px;color:var(--muted);max-height:150px;overflow-y:auto;border-top:1px solid var(--line,#E3D9C6);padding-top:8px"></div>
 </div>
 </div>
 <div class="section" id="page-bookings">
@@ -1405,37 +1410,37 @@
 <div class="modal-overlay hidden" id="modalOverlay" onclick="if(event.target===this)closeModal()">
 <div class="modal"><div class="modal-title"><span id="modalTitle">Edit</span><button class="modal-close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div>
 </div>
-<script src="src/core/events.js?v=20261201-4480"></script>
-<script src="src/core/config.js?v=20261201-4480"></script>
-<script src="src/core/store.js?v=20261201-4480"></script>
-<script src="src/services/supabase-runtime.js?v=20261201-4480"></script>
-<script src="src/services/backup-runtime.js?v=20261201-4480"></script>
-<script src="src/modules/show-office/competition-service.js?v=20261201-4480"></script>
-<script src="src/modules/show-office/class-service.js?v=20261201-4480"></script>
-<script src="src/modules/show-office/entry-service.js?v=20261201-4480"></script>
-<script src="src/modules/show-office/judging-service.js?v=20261201-4480"></script>
-<script src="src/modules/show-office/scoring-forms.js?v=20261201-4480"></script>
-<script src="src/modules/show-office/course-designer.js?v=20261201-4480"></script>
-<script src="src/modules/show-office/show-office-module-service.js?v=20261201-4480"></script>
-<script src="src/modules/horses/horse-service.js?v=20261201-4480"></script>
-<script src="src/modules/health/health-service.js?v=20261201-4480"></script>
-<script src="src/modules/timeline/timeline-service.js?v=20261201-4480"></script>
-<script src="src/modules/horses/profile/overview-panel.js?v=20261201-4480"></script>
-<script src="src/modules/horses/profile/medical-panel.js?v=20261201-4480"></script>
-<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261201-4480"></script>
-<script src="src/modules/horses/profile/care-panel.js?v=20261201-4480"></script>
-<script src="src/modules/horses/profile/timeline-panel.js?v=20261201-4480"></script>
-<script src="src/modules/horses/profile/profile-shell.js?v=20261201-4480"></script>
-<script src="src/modules/health/movement-log.js?v=20261201-4480"></script>
-<script src="src/modules/paddocks/paddock-board.js?v=20261201-4480"></script>
-<script src="src/modules/feed/bran-stock.js?v=20261201-4480"></script>
-<script src="app-core.js?v=20261201-4480"></script>
-<script src="app-branding.js?v=20261201-4480"></script>
-<script src="show-office.js?v=20261201-4480"></script>
-<script src="judge-panel.js?v=20261201-4480"></script>
-<script src="live-results.js?v=20261201-4480"></script>
-<script src="horse-health.js?v=20261201-4480"></script>
-<script src="member-portal.js?v=20261201-4480"></script>
-<script src="src/components/header/header-system.js?v=20261201-4480"></script>
+<script src="src/core/events.js?v=20261202-4490"></script>
+<script src="src/core/config.js?v=20261202-4490"></script>
+<script src="src/core/store.js?v=20261202-4490"></script>
+<script src="src/services/supabase-runtime.js?v=20261202-4490"></script>
+<script src="src/services/backup-runtime.js?v=20261202-4490"></script>
+<script src="src/modules/show-office/competition-service.js?v=20261202-4490"></script>
+<script src="src/modules/show-office/class-service.js?v=20261202-4490"></script>
+<script src="src/modules/show-office/entry-service.js?v=20261202-4490"></script>
+<script src="src/modules/show-office/judging-service.js?v=20261202-4490"></script>
+<script src="src/modules/show-office/scoring-forms.js?v=20261202-4490"></script>
+<script src="src/modules/show-office/course-designer.js?v=20261202-4490"></script>
+<script src="src/modules/show-office/show-office-module-service.js?v=20261202-4490"></script>
+<script src="src/modules/horses/horse-service.js?v=20261202-4490"></script>
+<script src="src/modules/health/health-service.js?v=20261202-4490"></script>
+<script src="src/modules/timeline/timeline-service.js?v=20261202-4490"></script>
+<script src="src/modules/horses/profile/overview-panel.js?v=20261202-4490"></script>
+<script src="src/modules/horses/profile/medical-panel.js?v=20261202-4490"></script>
+<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261202-4490"></script>
+<script src="src/modules/horses/profile/care-panel.js?v=20261202-4490"></script>
+<script src="src/modules/horses/profile/timeline-panel.js?v=20261202-4490"></script>
+<script src="src/modules/horses/profile/profile-shell.js?v=20261202-4490"></script>
+<script src="src/modules/health/movement-log.js?v=20261202-4490"></script>
+<script src="src/modules/paddocks/paddock-board.js?v=20261202-4490"></script>
+<script src="src/modules/feed/bran-stock.js?v=20261202-4490"></script>
+<script src="app-core.js?v=20261202-4490"></script>
+<script src="app-branding.js?v=20261202-4490"></script>
+<script src="show-office.js?v=20261202-4490"></script>
+<script src="judge-panel.js?v=20261202-4490"></script>
+<script src="live-results.js?v=20261202-4490"></script>
+<script src="horse-health.js?v=20261202-4490"></script>
+<script src="member-portal.js?v=20261202-4490"></script>
+<script src="src/components/header/header-system.js?v=20261202-4490"></script>
 </body>
 </html>
