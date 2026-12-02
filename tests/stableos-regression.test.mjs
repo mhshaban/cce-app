@@ -599,7 +599,7 @@ test('an accountant (read-only finance viewer) cannot open the Finance pages and
   const core=read('app-core.js');
   const dash=functionBlock(core,'buildDash','renderDashboardOverdueSummary');
   assert.match(dash,/canSeeFinancialSummary=typeof window\.canUser==='function'&&window\.canUser\('dashboard\.financial_summary\.view'\)/);
-  for(const hiddenLabel of ["l:'Gross Collected'","l:'Stable Revenue'","l:'Instructor Shares'","l:'Total Expenses'","l:'Net Overdue'","l:'Total Lessons'","l:'Total Hack'"]){
+  for(const hiddenLabel of ["l:'Gross Collected'","l:'Instructor Shares'","l:'Total Lessons'","l:'Total Hack'"]){
     assert.match(dash,new RegExp(`canSeeFinancialSummary\\?\\[[\\s\\S]*?\\{${hiddenLabel.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`));
   }
   assert.match(dash,/renderDashboardOverdueSummary\(canSeeFinancialSummary\)/);
@@ -1669,7 +1669,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.49.0 cache key',()=>{
+test('all app assets use the v4.50.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1681,13 +1681,13 @@ test('all app assets use the v4.49.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261202-4490/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261202-4490/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4490/);
-  assert.equal(read('VERSION.txt').trim(),'4.49.0');
+  assert.ok((html.match(/20261202-4500/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261202-4500/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4500/);
+  assert.equal(read('VERSION.txt').trim(),'4.50.0');
 });
 
-test('one theme file holds the brand colours and dark mode',()=>{
+test('one theme file holds the brand colours and the app is light only',()=>{
   const html=read('index.html');
   const theme=read('src/styles/theme.css');
   // theme.css loads after every other stylesheet (only the phone layout, which uses its tokens, follows it)
@@ -1696,9 +1696,9 @@ test('one theme file holds the brand colours and dark mode',()=>{
   assert.match(html,/name="color-scheme"/);
   assert.match(theme,/--navy:#1E2B4A/);
   assert.match(theme,/--gold:#C9A24C/);
-  assert.match(theme,/prefers-color-scheme:dark/);
-  // dark mode is screen-only so printed receipts and forms stay light
-  assert.match(theme,/@media screen and \(prefers-color-scheme:dark\)/);
+  // dark mode was removed by request (v4.50.0): no stylesheet follows the device's dark setting
+  assert.match(html,/<meta content="light" name="color-scheme"\/>/);
+  for(const f of ['src/styles/theme.css','src/styles/phone-layout.css']) assert.ok(!/prefers-color-scheme:dark/.test(read(f)),f+' still has a dark block');
   // the old off-brand navy/gold literals are gone from the stylesheets
   for(const f of ['app-core.css','member-portal.css','src/modules/paddocks/paddock-board.css','src/modules/feed/bran-stock.css','src/modules/health/movement-log.css']){
     const css=read(f);
@@ -1725,10 +1725,36 @@ test('phone layout: bottom tab bar, pill sub-tabs, Arabic menu names and finance
   // finance summary card
   assert.match(html,/<div class="dash-hero" id="dashHero"><\/div>/);
   assert.match(core,/function renderDashHero\(d\)/);
-  assert.match(core,/renderDashHero\(\{[^}]*full:canSeeFinancialSummary\}\)/);
+  assert.match(core,/renderDashHero\(\{[^}]*full:canSeeFinancialSummary,cmp:dashComparison\(p\)\}\)/);
   // the bottom bar stays under modals (overlay z-index 500)
   assert.match(css,/#dashGroupNav\.nav-groups\{[^}]*position:fixed!important[^}]*z-index:95!important/);
   assert.match(css,/@media \(max-width:700px\)/);
+});
+
+test('v4.50.0 finance summary opens on this month, compares like-for-like, and quick phone fixes',()=>{
+  const core=read('app-core.js');
+  const html=read('index.html');
+  // the summary lands on the current month and the button goes back to it
+  const pop=functionBlock(core,'populateDashPeriodFilters','resetDashPeriod');
+  assert.match(pop,/window\.cceDashPeriodSet/);
+  assert.match(pop,/ySel\.value=now\.slice\(0,4\); mSel\.value=now\.slice\(5,7\)/);
+  assert.match(html,/onclick="resetDashPeriod\(\)"[^>]*data-i18n="dashThisMonth">This month<\/button>/);
+  // a running month is compared with the same days of the previous month
+  assert.match(core,/function periodStatsForMonth\(k,maxDay=null\)/);
+  assert.match(core,/prev=periodStatsForMonth\(prevK,today\)/);
+  assert.match(core,/const prev=periodStatsForMonth\(prevK,day\)/);
+  // Net Overdue and the tiles the summary card already shows are gone
+  const dash=functionBlock(core,'buildDash','renderDashHero');
+  for(const gone of ["l:'Net Overdue'","l:'Net Profit'","l:'Pending Income'","l:'Unpaid Expenses'","l:'Stable Revenue'","l:'Total Expenses'"]) assert.ok(!dash.includes(gone),gone);
+  assert.match(dash,/\.slice\(-6\);/);
+  // install hint is remembered on the device, Tools no longer asks to enable RLS
+  assert.match(core,/localStorage\.setItem\('iosDismissed', '1'\)/);
+  assert.ok(!core.includes('Enable RLS using the SQL file'));
+  // long health text wraps instead of widening the page; paddock day picker stays on one row
+  const mp=read('member-portal.css');
+  assert.match(mp,/\.health-layout\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(mp,/\.stable-horse-card\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(read('src/modules/paddocks/paddock-board.css'),/\.app-page \.pd-day>input\[type="date"\]\{display:inline-block!important/);
 });
 
 test('Dashboard lives under Finance as its first sub-tab',()=>{
@@ -2336,12 +2362,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4490/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4500/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4490/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4500/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{

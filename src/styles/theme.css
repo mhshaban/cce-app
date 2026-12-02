@@ -1,8 +1,7 @@
-/* CCE StableOS theme tokens (v4.49.0) — the single source of truth for colours.
+/* CCE StableOS theme tokens (v4.50.0) — the single source of truth for colours.
    Brand: navy #1E2B4A, gold #C9A24C, cream #FCFAF4, Cairo.
-   Every other stylesheet reads these variables. Dark mode follows the
-   device setting (iPhone: Settings > Display & Brightness) and only
-   redefines the tokens below; printed pages always use the light values. */
+   Every other stylesheet reads these variables. The app is light only
+   (dark mode was tried in v4.49.0 and removed in v4.50.0 by request). */
 :root{
   color-scheme:light;
   --navy:#1E2B4A;          /* brand fills: headers, active group, primary buttons */
@@ -21,26 +20,6 @@
   --fgk:100%;              /* strength of coloured text (status words) */
 }
 
-@media screen and (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --ink:#EEF1F7;
-    --muted:#9AA3B5;
-    --page:#0F1626;
-    --cream:#0F1626;
-    --surface:#18223A;
-    --line:#2A3654;
-    --green:#3FB27A;
-    --red:#E0675B;
-    --tint:16%;
-    --fgk:55%;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --ink:#EEF1F7;--muted:#9AA3B5;--page:#0F1626;--cream:#0F1626;--surface:#18223A;--line:#2A3654;
-  --green:#3FB27A;--red:#E0675B;--tint:16%;--fgk:55%;
-}
 
 
 /* Older token sets (member portal, header) now point at the theme tokens */
@@ -53,8 +32,6 @@
   --cce-header-navy:var(--navy);--cce-header-navy-2:#2A3D66;--cce-header-gold:var(--gold);
   --ink-soft:#3F4A63;
 }
-@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink-soft:#D5DAE4}}
-:root[data-theme="dark"]{--ink-soft:#D5DAE4}
 
 /* Base surfaces */
 html,body{background:var(--page)}
@@ -81,13 +58,4 @@ html body .dash-nav-wrap,html body.member-authenticated .dash-nav-wrap{backgroun
 table th{background-color:color-mix(in srgb,var(--page) 70%,var(--surface))!important;color:var(--muted)!important}
 table td{border-color:var(--line)!important}
 
-@media screen and (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .card,
-  :root:not([data-theme="light"]) .modal{box-shadow:0 1px 0 rgba(255,255,255,.03),0 8px 24px rgba(0,0,0,.35)!important}
-}
 
-/* Dark mode: the active group needs more lift than plain navy on a navy page */
-@media screen and (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .nav-group-btn.active{background:#2A3D66!important;border-color:var(--gold)!important;color:#fff!important}
-}
-:root[data-theme="dark"] .nav-group-btn.active{background:#2A3D66!important;border-color:var(--gold)!important;color:#fff!important}

@@ -57,3 +57,8 @@
 .pd-mine-item{display:grid;grid-template-columns:1.2fr 1fr auto 1.4fr;gap:8px;align-items:center;background:color-mix(in srgb,#F5EDD8 var(--tint),var(--surface));border-radius:10px;padding:8px 12px;font-size:13px;border-inline-start:4px solid var(--gold)}
 #ownerPaddockBoard{margin-top:18px}
 @media (max-width:820px){.pd-lanes{grid-template-columns:1fr}.pd-mine-item{grid-template-columns:1fr 1fr}}
+/* Day picker on one row on phones: ‹ date › Today (the global form rules made the date field full-width) */
+.app-page .pd-day{flex-wrap:wrap;row-gap:4px}
+.app-page .pd-day>button{flex:0 0 auto!important;width:auto!important;min-width:36px!important;height:36px!important;min-height:36px!important;padding:0 10px!important;margin:0!important}
+.app-page .pd-day>input[type="date"]{display:inline-block!important;flex:1 1 120px!important;width:auto!important;min-width:0!important;max-width:200px!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 8px!important}
+.app-page .pd-day>span{flex:1 0 100%}
