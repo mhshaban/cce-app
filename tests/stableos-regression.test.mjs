@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.56.0 cache key',()=>{
+test('all app assets use the v4.57.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,18 +1683,18 @@ test('all app assets use the v4.56.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261202-4560/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261202-4560/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4560/);
-  assert.equal(read('VERSION.txt').trim(),'4.56.0');
+  assert.ok((html.match(/20261202-4570/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261202-4570/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4570/);
+  assert.equal(read('VERSION.txt').trim(),'4.57.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
   const html=read('index.html');
   const theme=read('src/styles/theme.css');
-  // theme.css loads after every other stylesheet (only the phone layout, which uses its tokens, follows it)
+  // theme.css loads after every other stylesheet (only the phone layout and unify.css, which use its tokens, follow it)
   const links=[...html.matchAll(/<link href="([^"]+\.css)[^"]*"/g)].map(m=>m[1]);
-  assert.deepEqual(links.slice(-2),['src/styles/theme.css','src/styles/phone-layout.css']);
+  assert.deepEqual(links.slice(-3),['src/styles/theme.css','src/styles/phone-layout.css','src/styles/unify.css']);
   assert.match(html,/name="color-scheme"/);
   assert.match(theme,/--navy:#1E2B4A/);
   assert.match(theme,/--gold:#C9A24C/);
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261202-4560"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261202-4560" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261202-4570"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261202-4570" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -2420,12 +2420,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4560/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4570/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4560/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4570/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2449,9 +2449,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261202-4560');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261202-4560'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261202-4560" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261202-4570');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261202-4570'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261202-4570" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2459,8 +2459,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261202-4560');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261202-4560'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261202-4570');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261202-4570'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2533,4 +2533,28 @@ test('v4.56.0 inner tabs, parallel loading, lazy Excel and no local snapshot',()
   assert.match(html,/src\/modules\/finance\/reports-tools\.js/);
   assert.doesNotMatch(html,/<script[^>]+xlsx[^>]*>/);
   assert.match(read('member-portal.js'),/window\.cceCanOpenDashPage = canOpenDashPage/);
+});
+
+test('v4.57.0 one look: pill buttons, light public pages, phone header menu',()=>{
+  const css=read('src/styles/unify.css');
+  const html=read('index.html');
+  const core=read('app-core.js');
+  const header=read('src/components/header/header-system.js');
+  // every button is a pill, card-like buttons excluded
+  assert.match(css,/button:where\(:not\(\.nav-group-btn/);
+  assert.match(css,/--pill:999px/);
+  // segmented controls use .active, not inline colours
+  assert.match(core,/function setSegActive\(button,on\)/);
+  assert.ok(!/style\.background=v===k\?'var\(--amber\)'/.test(core));
+  assert.ok(!/id="schedViewActive"[^>]*style=/.test(html));
+  assert.ok(!/id="instrScopeAll"[^>]*style=/.test(html));
+  // public pages and login are light
+  assert.match(css,/\.public-hero\{[^}]*var\(--page\)/);
+  assert.match(css,/#page-admin \.login-wrap\{[^}]*var\(--page\)/);
+  assert.match(css,/body\.page-lease #globalHeader\{display:none!important\}/);
+  // phone header: bell + more menu, group/page split
+  assert.match(header,/id = 'cceMoreBtn'/);
+  for(const id of ['langBtn','refreshBtn','backupBtn','logoutAdminBtn']) assert.match(header,new RegExp("id:'"+id+"'"));
+  assert.match(core,/class="hs-grp"/);
+  assert.ok(!/prefers-color-scheme:dark/.test(css));
 });

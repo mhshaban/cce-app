@@ -1,0 +1,278 @@
+/* CCE StableOS — one look everywhere (v4.57.0).
+   Loaded last. Reads the tokens from theme.css only.
+   1. Every button is a pill (fully round ends), like the sub-tabs.
+   2. Segmented controls are a soft pill track with a gold pill for the choice.
+   3. Phone header: logo, page title, bell and a "more" menu.
+   4. Public pages (home, booking forms, lease) and member login use the
+      light theme: cream page, white cards, navy text, gold accents. */
+
+:root{
+  --pill:999px;
+  --gold-soft:color-mix(in srgb,var(--gold) 16%,var(--surface));
+  --gold-ink:#7A5A17;
+  --track:color-mix(in srgb,var(--line) 45%,var(--page));
+  --shadow-soft:0 6px 18px rgba(30,43,74,.07);
+}
+
+/* ───────────────────────── 1. Pill buttons ───────────────────────── */
+:root body button:where(:not(.nav-group-btn,.stable-horse-card,.so-recent-item,.so-judge-entry,.so-judge-fence,.health-alert,.mv-limb)),
+:root body .btn,:root body a.btn,
+:root body input[type=button],:root body input[type=submit],
+:root body .public-contact-btn,:root body .whatsapp-btn{
+  border-radius:var(--pill)!important;
+}
+:root body .health-stat-grid button{border-radius:18px!important}
+:root body .stable-horse-card{border-radius:18px!important}
+/* Calm, flat buttons: no lift or heavy shadow */
+:root body .btn,:root body .action-btn,:root body .login-btn{box-shadow:none!important}
+:root body .btn:hover,:root body .login-btn:hover{transform:none;filter:brightness(1.05)}
+/* Primary actions read gold; secondary navy; one consistent green for "add/confirm" */
+:root body .btn-amber{background:var(--gold)!important;color:var(--navy)!important}
+:root body .btn-navy{background:var(--navy)!important;color:#fff!important}
+
+/* ───────────────────────── 2. Segmented controls ───────────────────────── */
+:root body .schedule-segmented,:root body .schedule-status-filter,
+:root body .instructor-view-switch,:root body .instructor-status-switch,:root body .instructor-scope-switch,
+:root body .inner-tabs,:root body .member-admin-tabs{
+  display:flex!important;gap:4px!important;padding:4px!important;margin:0;
+  background:var(--track)!important;border:0!important;border-radius:var(--pill)!important;overflow-x:auto;scrollbar-width:none
+}
+:root body .inner-tabs{margin:0 0 14px!important}
+:root body .member-admin-tabs{width:max-content;max-width:100%}
+:root body .member-admin-tabs button{flex:0 0 auto!important;padding:0 16px!important}
+:root body .schedule-segmented::-webkit-scrollbar,:root body .schedule-status-filter::-webkit-scrollbar{display:none}
+:root body .schedule-segmented button,:root body .schedule-status-filter button,
+:root body .instructor-view-switch button,:root body .instructor-status-switch button,:root body .instructor-scope-switch button,
+:root body .inner-tab,:root body .member-admin-tabs button{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:36px!important;height:36px;
+  padding:0 10px!important;border:0!important;border-radius:var(--pill)!important;
+  background:transparent!important;color:var(--muted)!important;box-shadow:none!important;
+  font:700 13px/1 'Cairo',system-ui,sans-serif!important;white-space:nowrap;cursor:pointer;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px
+}
+:root body .inner-tab{flex:0 0 auto!important;padding:0 16px!important}
+:root body .schedule-segmented button.active,:root body .schedule-status-filter button.active,
+:root body .instructor-view-switch button.active,:root body .instructor-status-switch button.active,:root body .instructor-scope-switch button.active,
+:root body .inner-tab.active,:root body .member-admin-tabs button.active{
+  background:var(--gold)!important;color:var(--navy)!important;box-shadow:0 2px 6px rgba(201,162,76,.28)!important
+}
+/* Emoji calendar icons inside these controls are noise on phones */
+:root body .inner-tab>span[aria-hidden="true"]:not(.inner-tab-badge){display:none}
+
+/* Schedule toolbar: track, track, then [‹ label ›], then [Today][+ Add Session] */
+:root body .schedule-card-shell{padding:12px!important;border-radius:20px!important}
+:root body .schedule-toolbar,:root body .instructor-schedule-toolbar{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:8px!important}
+:root body .schedule-toolbar>.schedule-segmented,:root body .schedule-toolbar>.schedule-status-filter,
+:root body .instructor-schedule-toolbar>.instructor-view-switch,:root body .instructor-schedule-toolbar>.instructor-status-switch,:root body .instructor-schedule-toolbar>.instructor-scope-switch{flex:1 1 100%!important;width:100%!important}
+:root body .schedule-nav-btn{
+  flex:0 0 38px!important;width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;
+  display:inline-grid!important;place-items:center;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;font-size:20px!important;line-height:1!important
+}
+:root body .schedule-date-label{flex:1 1 0!important;min-width:0!important;text-align:center;font-size:14px!important;font-weight:800;color:var(--ink)}
+:root body .schedule-today-btn,:root body .schedule-add-btn{min-height:40px!important;height:40px;padding:0 18px!important;font:800 14px/1 'Cairo',system-ui,sans-serif!important}
+:root body .schedule-today-btn{flex:0 0 auto!important;background:var(--surface)!important;color:var(--gold-ink)!important;border:1px solid var(--gold)!important}
+:root body .schedule-add-btn{flex:1 1 auto!important;margin-inline-start:0!important;background:var(--navy)!important;color:#fff!important;border:0!important}
+/* Row 3: [‹  date label  ›]   Row 4: [+ Add Session][Today] */
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-nav-btn,
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-date-label{order:3}
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-date-label{flex:1 1 calc(100% - 100px)!important}
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-add-btn,
+:root body :is(.schedule-toolbar,.instructor-schedule-toolbar)>.schedule-today-btn{order:4}
+
+/* Dashboard period chips match */
+#page-main-dashboard .dash-period-card select{border-radius:var(--pill)!important}
+
+/* Small round icon buttons */
+:root body .modal-close,:root body #alertsPanel .alerts-panel-header button{border-radius:50%!important}
+
+/* ───────────────────────── 3. Phone header ───────────────────────── */
+.cce-header-more{display:none!important}
+.cce-more-menu{
+  position:fixed;z-index:10050;min-width:210px;padding:6px;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 18px 44px rgba(20,30,55,.18)
+}
+.cce-more-menu[hidden]{display:none}
+.cce-more-menu button{
+  width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;background:transparent;
+  color:var(--ink);font:700 14px/1.2 'Cairo',system-ui,sans-serif;text-align:start;cursor:pointer
+}
+.cce-more-menu button:hover,.cce-more-menu button:focus-visible{background:var(--page);outline:none}
+.cce-more-menu button.danger{color:var(--red)}
+.cce-more-ic{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px}
+.cce-more-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:700px){
+  html body.member-authenticated #globalHeader.cce-workspace-header{gap:10px!important;padding-bottom:10px!important}
+  /* Only the bell and "more" stay in the bar */
+  html body.member-authenticated #globalHeader #langBtn,
+  html body.member-authenticated #globalHeader #refreshBtn,
+  html body.member-authenticated #globalHeader #backupBtn,
+  html body.member-authenticated #globalHeader #backBtn,
+  html body.member-authenticated #globalHeader #logoutAdminBtn,
+  html body.member-authenticated #globalHeader #logoutOwnerBtn{display:none!important}
+  html body.member-authenticated #globalHeader .cce-header-more{display:inline-flex!important}
+  html body.member-authenticated #globalHeader .cce-header-action,
+  html body.member-authenticated #globalHeader .cce-header-bell{
+    flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;
+    border-radius:50%!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important
+  }
+  html body.member-authenticated #globalHeader .cce-header-action-icon,
+  html body.member-authenticated #globalHeader .cce-header-action-icon svg{width:20px!important;height:20px!important}
+  html body.member-authenticated #globalHeader .cce-header-actions{gap:8px!important}
+  /* Logo + two lines: club name small, page title large */
+  html body.member-authenticated #globalHeader .cce-header-brand{gap:10px!important}
+  html body.member-authenticated #globalHeader .cce-header-brand img{width:40px!important;height:40px!important;border-radius:12px}
+  /* The logo names the club; the group becomes a small gold line */
+  html body.member-authenticated #globalHeader .cce-header-brand .header-title{display:none!important}
+  html body.member-authenticated #globalHeader .cce-header-brand .header-sub .hs-grp{
+    display:block;font-size:11px;font-weight:700;color:var(--gold-ink);line-height:1.3;letter-spacing:.2px
+  }
+  html body.member-authenticated #globalHeader .cce-header-brand .header-sub .hs-sep{display:none}
+  html body.member-authenticated #globalHeader .cce-header-brand .header-sub .hs-page{display:block;overflow:hidden;text-overflow:ellipsis}
+  html body.member-authenticated #globalHeader .cce-header-brand .header-sub{
+    margin-top:1px!important;font-size:18px!important;font-weight:800!important;color:var(--ink)!important;line-height:1.25!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+  }
+  html body.member-authenticated #globalHeader .alert-bell-badge{top:-4px!important;right:-4px!important}
+}
+
+/* ───────────────────────── 4. Public pages: light theme ───────────────────────── */
+.cce-top-tint{background-color:var(--page)!important}
+
+/* Home navbar */
+:root body .public-home{background:var(--page)}
+:root body .public-nav{
+  background:color-mix(in srgb,var(--page) 94%,transparent)!important;color:var(--ink)!important;
+  border-bottom:1px solid var(--line)!important;box-shadow:none!important;
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)
+}
+:root body .public-brand strong{color:var(--ink)!important}
+:root body .public-brand small{color:var(--gold-ink)!important}
+:root body .public-brand img{background:transparent!important;padding:0!important;border-radius:12px!important;box-shadow:none!important}
+:root body .public-nav-button{
+  min-height:38px;padding:0 16px!important;border:1px solid var(--line)!important;background:var(--surface)!important;
+  color:var(--ink)!important;font-weight:800!important;box-shadow:none!important
+}
+:root body .public-nav-button.primary{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--navy)!important}
+
+/* Hero */
+:root body .public-hero{
+  background:
+    radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),
+    var(--page)!important;
+  color:var(--ink)!important
+}
+:root body .public-hero::after{display:none!important}
+:root body .public-hero-logo img{filter:none!important}
+:root body .public-hero h1{color:var(--navy)!important;letter-spacing:-.4px}
+:root body .public-hero h1 span{color:var(--gold-ink)!important}
+:root body .public-hero p{color:var(--muted)!important}
+:root body .public-hero-button{border-color:var(--line)!important;color:var(--ink)!important;background:var(--surface)!important}
+:root body .public-hero-button.primary{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--navy)!important;box-shadow:none!important}
+:root body .public-main{margin-top:0!important}
+
+/* Service cards */
+:root body .public-service-card{border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:var(--shadow-soft)!important}
+:root body .public-service-card:hover{transform:none;border-color:var(--gold)!important}
+:root body .public-service-icon{background:var(--gold-soft)!important;border-radius:16px!important}
+:root body .public-service-price strong{color:var(--gold-ink)!important}
+:root body .public-service-cta{min-height:46px;background:var(--navy)!important;color:#fff!important;font-weight:800!important}
+:root body .public-service-card.featured .public-service-cta{background:var(--gold)!important;color:var(--navy)!important}
+:root body .public-service-details summary{color:var(--gold-ink)!important}
+:root body .public-service-detail-row{background:var(--page)!important;border-radius:12px!important}
+
+/* "Why choose us" block: white card instead of a navy slab */
+:root body .public-benefits{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+:root body .public-benefits h2{color:var(--navy)!important}
+:root body .public-benefit{background:var(--page)!important;border:1px solid var(--line)!important;border-radius:18px!important}
+:root body .public-benefit strong{color:var(--ink)!important}
+:root body .public-benefit small{color:var(--muted)!important}
+:root body .public-contact-line{border-radius:16px!important}
+:root body .public-contact-btn.primary{background:var(--green)!important;border-color:var(--green)!important}
+
+/* Booking / training / livery / lease pages: light header + light hero */
+:root body .service-header,
+:root body .service-header.cce-header{
+  background:color-mix(in srgb,var(--page) 94%,transparent)!important;background-image:none!important;
+  color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important
+}
+:root body .service-header .cce-header-brand,:root body .service-header .header-brand{background:transparent!important;border:0!important}
+:root body .service-header .header-brand img,:root body .service-header .cce-header-brand img{filter:none!important}
+:root body .service-header .header-title{color:var(--ink)!important}
+:root body .service-header .header-sub{color:var(--gold-ink)!important}
+:root body .service-header .cce-header-action,:root body .service-header .home-btn{
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;
+  border-radius:50%!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important
+}
+:root body .hero,:root body .service-hero{
+  background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 65%),var(--page)!important;
+  color:var(--ink)!important
+}
+:root body .hero-title{color:var(--navy)!important}
+:root body .hero-sub{color:var(--gold-ink)!important}
+:root body .hero-icon{
+  display:inline-grid;place-items:center;width:72px;height:72px;margin:0 auto 12px!important;border-radius:22px;
+  background:var(--surface);border:1px solid var(--line);font-size:34px!important;box-shadow:var(--shadow-soft)
+}
+@media (display-mode: standalone) and (max-width:700px){
+  :root body .public-nav,:root body .service-header{background-color:var(--page)!important}
+}
+/* The lease page has its own header like the other forms */
+body.page-lease #globalHeader{display:none!important}
+
+/* ───────────────────────── 5. Member login ───────────────────────── */
+body.page-admin #globalHeader.cce-workspace-header,
+body.page-admin #globalHeader{
+  background:var(--page)!important;background-image:none!important;color:var(--ink)!important;box-shadow:none!important;
+  border-bottom:1px solid var(--line)!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px!important;gap:10px!important;min-height:0!important
+}
+body.page-admin #globalHeader .cce-header-brand{
+  order:1;background:transparent!important;border:0!important;padding:0!important;width:auto!important;
+  display:flex!important;flex-direction:row-reverse!important;align-items:center!important;gap:10px!important
+}
+body.page-admin #globalHeader .cce-header-brand img{filter:none!important;width:40px!important;height:40px!important}
+body.page-admin #globalHeader .header-title{color:var(--ink)!important;font-size:15px!important}
+body.page-admin #globalHeader .header-sub{color:var(--gold-ink)!important;font-size:11px!important}
+body.page-admin #globalHeader .cce-header-actions{order:2;width:auto!important;flex:0 0 auto!important}
+body.page-admin #globalHeader .cce-header-action{
+  width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;
+  border-radius:50%!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important
+}
+:root body #page-admin .login-wrap{
+  background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 60%),var(--page)!important;
+  min-height:calc(100svh - 64px)!important;align-content:start;padding-top:min(14vh,90px)!important
+}
+:root body #page-admin .login-wrap::before,:root body #page-admin .login-wrap::after{display:none!important}
+:root body #page-admin .login-box{border:1px solid var(--line)!important;box-shadow:0 18px 40px rgba(30,43,74,.08)!important;border-radius:26px!important}
+:root body #page-admin .login-icon{background:var(--gold-soft)!important;border:0!important;box-shadow:none!important;border-radius:20px!important}
+:root body #page-admin .login-title{color:var(--navy)!important}
+:root body #page-admin .inp{border-radius:var(--pill)!important;text-align:center}
+:root body #page-admin .login-btn{min-height:50px!important;background:var(--navy)!important;color:#fff!important;font-size:16px!important}
+
+/* ───────────────────────── 6. Inner pages ───────────────────────── */
+/* Horse Health intro: light card like the rest */
+:root body .stable-health-head{
+  background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 55%),var(--surface)!important;
+  color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-soft)!important
+}
+:root body .stable-health-head h1,:root body .stable-health-head h2{color:var(--navy)!important}
+:root body .stable-health-head p{color:var(--muted)!important}
+:root body .stable-health-head .btn{background:var(--gold)!important;color:var(--navy)!important}
+:root body .stable-kicker{color:var(--gold-ink)!important}
+/* Owner portal welcome and Show Office intro: light cards */
+:root body .welcome,:root body .show-office-hero,:root body .show-office-page-head{
+  background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 55%),var(--surface)!important;
+  color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow-soft)!important
+}
+:root body .welcome *:not(button),:root body .show-office-hero h1,:root body .show-office-hero h2,:root body .show-office-page-head h1,:root body .show-office-page-head h2{color:var(--navy)}
+:root body .welcome-sub,:root body .show-office-hero p,:root body .show-office-page-head p{color:var(--muted)!important}
+/* Club name wraps on two short lines instead of being cut on phones */
+@media (max-width:480px){
+  :root body .public-brand strong{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:12.5px!important;line-height:1.25!important;max-width:120px}
+}
+/* Status filters: each pill fits its word (e.g. "Scheduled", "Cancelled") */
+:root body .schedule-status-filter button,:root body .instructor-status-switch button{flex:1 0 auto!important;padding:0 8px!important;font-size:12px!important}
+:root body .schedule-status-filter,:root body .instructor-status-switch{gap:0!important;padding:3px!important}

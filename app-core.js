@@ -139,9 +139,15 @@ function applyLanguage(lang){
 function updateHeaderLanguage(){
   const headerSub=document.getElementById('headerSub');
   if(headerSub && typeof currentPage!=='undefined'){
-    headerSub.textContent=(currentPage==='dashboard'&&window.cceDashPage)
-      ? t('grp_'+dashGroupForPage(window.cceDashPage))+' · '+t('nav_'+window.cceDashPage.replace(/-/g,'_'))
-      : t('page_'+currentPage);
+    if(currentPage==='dashboard'&&window.cceDashPage){
+      // Group and page in their own spans so phones can show the group as a
+      // small line above a large page title (unify.css).
+      const grp=t('grp_'+dashGroupForPage(window.cceDashPage));
+      const pg=t('nav_'+window.cceDashPage.replace(/-/g,'_'));
+      headerSub.innerHTML='<span class="hs-grp">'+esc(grp)+'</span><span class="hs-sep"> · </span><span class="hs-page">'+esc(pg)+'</span>';
+    }else{
+      headerSub.textContent=t('page_'+currentPage);
+    }
   }
   const langBtn=document.getElementById('langBtn');
   if(langBtn){langBtn.setAttribute('aria-label',t('language'));langBtn.setAttribute('title',t('language'));}
@@ -4283,13 +4289,17 @@ const ACTIVITY_COLORS={
 
 function actColor(a){return ACTIVITY_COLORS[normalizeActivityCategory(a)]||'#7A8399';}
 
+// v4.57.0: segmented controls mark the chosen option with .active; colours live in unify.css.
+function setSegActive(button,on){
+  if(!button)return;
+  button.style.background='';button.style.color='';
+  button.classList.toggle('active',!!on);
+  button.setAttribute('aria-pressed',on?'true':'false');
+}
 function setSchedView(v){
   schedView=v;
   const btns={active:'schedViewActive',day:'schedViewDay',week:'schedViewWeek'};
-  Object.keys(btns).forEach(k=>{
-    const b=document.getElementById(btns[k]);
-    if(b){b.style.background=v===k?'var(--amber)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';b.style.color=v===k?'#fff':'var(--ink,#1E2B4A)';}
-  });
+  Object.keys(btns).forEach(k=>setSegActive(document.getElementById(btns[k]),v===k));
   renderSchedule();
 }
 
@@ -4313,8 +4323,7 @@ function syncSchedStatusButtons(){
   const buttons={all:'schedStatusAll',scheduled:'schedStatusScheduled',done:'schedStatusDone',pending:'schedStatusPending',cancelled:'schedStatusCancelled'};
   Object.entries(buttons).forEach(([status,id])=>{
     const button=document.getElementById(id);if(!button)return;
-    button.style.background=schedStatus===status?'var(--amber)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';
-    button.style.color=schedStatus===status?'#fff':'var(--ink,#1E2B4A)';
+    setSegActive(button,schedStatus===status);
   });
 }
 
@@ -4804,10 +4813,8 @@ async function loadInstrData(){
 
 function setInstrView(v){
   instrView=v;
-  document.getElementById('instrViewActive').style.background=v==='active'?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';
-  document.getElementById('instrViewActive').style.color=v==='active'?'#fff':'var(--ink,#1E2B4A)';
-  document.getElementById('instrViewWeek').style.background=v==='week'?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';
-  document.getElementById('instrViewWeek').style.color=v==='week'?'#fff':'var(--ink,#1E2B4A)';
+  setSegActive(document.getElementById('instrViewActive'),v==='active');
+  setSegActive(document.getElementById('instrViewWeek'),v==='week');
   renderInstrSchedule();
 }
 
@@ -4815,8 +4822,7 @@ function syncInstrStatusButtons(){
   const buttons={all:'instrStatusAll',scheduled:'instrStatusScheduled',done:'instrStatusDone',cancelled:'instrStatusCancelled'};
   Object.entries(buttons).forEach(([status,id])=>{
     const button=document.getElementById(id);if(!button)return;
-    button.style.background=instrStatus===status?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))';
-    button.style.color=instrStatus===status?'#fff':'var(--ink,#1E2B4A)';
+    setSegActive(button,instrStatus===status);
   });
 }
 
@@ -4832,8 +4838,8 @@ function setInstrScope(scope){
   window._instrSessions = window._instrMySessions||[];
   const allBtn=document.getElementById('instrScopeAll');
   const mineBtn=document.getElementById('instrScopeMine');
-  if(allBtn){allBtn.style.background=scope==='all'?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))'; allBtn.style.color=scope==='all'?'#fff':'var(--ink,#1E2B4A)';}
-  if(mineBtn){mineBtn.style.background=scope==='mine'?'var(--green)':'color-mix(in srgb,#f0f0f0 var(--tint,100%),var(--surface,#fff))'; mineBtn.style.color=scope==='mine'?'#fff':'var(--ink,#1E2B4A)';}
+  setSegActive(allBtn,scope==='all');
+  setSegActive(mineBtn,scope==='mine');
   renderInstrSchedule();
 }
 
@@ -5249,7 +5255,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4560', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4570', {scope:'./'})
       .then(reg => {
 
         reg.update();
