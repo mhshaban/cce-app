@@ -425,3 +425,25 @@ html[dir="ltr"] body #page-admin .login-box{text-align:center}
 :root body .member-admin-tabs button{white-space:nowrap}
 :root body .member-admin-tabs button{flex:0 0 auto!important;padding:0 18px!important}
 html[dir="ltr"] body .search-bar input,html[dir="ltr"] body .search-bar select{direction:ltr;text-align:left}
+
+/* ───────────────────────── 11. v4.57.3 ───────────────────────── */
+/* Pop-ups sit above the sticky header and tabs, and the page behind them stays still */
+:root body .modal-overlay{z-index:5000!important;overscroll-behavior:contain}
+:root body .so-course-overlay.is-open{z-index:5100!important}
+:root body .loading-overlay{z-index:5200!important}
+:root body .modal{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html:has(#modalOverlay:not(.hidden)),html:has(#modalOverlay:not(.hidden)) body{overflow:hidden!important}
+
+/* Status badges and the status picker on booking cards: small pills, coloured by status */
+:root body .badge{border-radius:var(--pill)!important;padding:4px 12px!important;font-weight:700;line-height:1.4}
+:root body select.badge-select{
+  -webkit-appearance:none;appearance:none;width:auto!important;min-width:0!important;min-height:32px!important;height:32px!important;
+  padding:0 30px 0 14px!important;border-radius:var(--pill)!important;font:700 13px/32px 'Cairo',system-ui,sans-serif!important;
+  border:1px solid transparent!important;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236E7689' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 12px center!important
+}
+html[dir="rtl"] :root body select.badge-select,html[dir="rtl"] body select.badge-select{padding:0 14px 0 30px!important;background-position:left 12px center!important}
+:root body select.badge-select.badge-green{background-color:color-mix(in srgb,var(--green) 13%,var(--surface))!important;color:var(--green)!important;border-color:color-mix(in srgb,var(--green) 25%,transparent)!important}
+:root body select.badge-select.badge-red{background-color:color-mix(in srgb,var(--red) 12%,var(--surface))!important;color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 25%,transparent)!important}
+:root body select.badge-select.badge-amber{background-color:color-mix(in srgb,var(--gold) 18%,var(--surface))!important;color:var(--gold-ink)!important;border-color:color-mix(in srgb,var(--gold) 35%,transparent)!important}
