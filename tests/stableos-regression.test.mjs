@@ -1669,7 +1669,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.50.0 cache key',()=>{
+test('all app assets use the v4.51.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1681,10 +1681,10 @@ test('all app assets use the v4.50.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261202-4500/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261202-4500/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4500/);
-  assert.equal(read('VERSION.txt').trim(),'4.50.0');
+  assert.ok((html.match(/20261202-4510/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261202-4510/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4510/);
+  assert.equal(read('VERSION.txt').trim(),'4.51.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1755,6 +1755,24 @@ test('v4.50.0 finance summary opens on this month, compares like-for-like, and q
   assert.match(mp,/\.health-layout\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(mp,/\.stable-horse-card\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(read('src/modules/paddocks/paddock-board.css'),/\.app-page \.pd-day>input\[type="date"\]\{display:inline-block!important/);
+});
+
+test('v4.51.0 finance tables read as cards on phones without changing the desktop table',()=>{
+  const html=read('index.html');
+  const js=read('src/components/table-cards/table-cards.js');
+  const css=read('src/components/table-cards/table-cards.css');
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261202-4510"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261202-4510" rel="stylesheet"\/>/);
+  for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
+  // overdue cards lead with what is still owed
+  assert.match(js,/overdueList: \['Remaining'/);
+  // every cell carries its column name and a role
+  assert.match(js,/td\.setAttribute\('data-label', heads\[i\] \|\| ''\)/);
+  assert.match(js,/new MutationObserver/);
+  // card layout only on phones; the header row is hidden there and labels come from data-label
+  assert.match(css,/^@media \(max-width:700px\)\{/m);
+  assert.match(css,/table\.tc-table>thead\{display:none!important\}/);
+  assert.match(css,/content:attr\(data-label\)/);
 });
 
 test('Dashboard lives under Finance as its first sub-tab',()=>{
@@ -2362,12 +2380,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4500/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4510/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4500/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4510/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
