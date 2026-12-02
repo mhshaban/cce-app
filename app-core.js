@@ -18,7 +18,7 @@ const CCE_I18N={
     nav_horses:'Horses',nav_health:'Horse Health',nav_movement:'Movement',nav_breeding:'Breeding',nav_paddocks:'Paddocks',nav_bran:'Bran',
     nav_show_office:'Overview',nav_competitions:'Competitions',nav_show_office_classes:'Classes',nav_show_office_entries:'Entries',nav_show_office_judge:'Judge Panel',nav_show_office_results:'Live Results',
     nav_users:'Users & Permissions',nav_notifications:'Notifications',nav_audit:'Audit Log',nav_tools:'Tools',
-    dashNetProfit:'Stable net profit',dashCollected:'Income collected',dashPaidExp:'Expenses paid',dashPendingInc:'Pending income',dashUnpaidExp:'Unpaid expenses',dashRecent:'Recent activity',dashAllTime:'All time',dashNoRecords:'No records',language:'العربية',
+    dashNetProfit:'Stable net profit',dashCollected:'Income collected',dashPaidExp:'Expenses paid',dashPendingInc:'Pending income',dashUnpaidExp:'Unpaid expenses',dashRecent:'Recent activity',dashAllTime:'All time',dashNoRecords:'No records',dashMore:'more than',dashLess:'less than',dashThisMonth:'This month',language:'العربية',
     dash_dashboard:'Dashboard',dash_income:'Income',dash_expenses:'Expenses',dash_overdue:'Overdue',dash_horses:'Horses',dash_breeding:'Breeding',dash_bookings:'Bookings',dash_notifications:'Notifications',dash_schedule:'Schedule',dash_instructors:'Instructors',
     homeTrainingTitle:'Horse Riding Training',homeTrainingSub:'Private and group sessions for beginners and advanced riders',registerNow:'🎯 Register Now',
     homeRidesTitle:'Hack Rides',homeRidesSub:'Enjoyable rides on our beautiful horses',bookNow:'🐴 Book Now',
@@ -66,7 +66,7 @@ const CCE_I18N={
     nav_horses:'الخيل',nav_health:'صحة الخيل',nav_movement:'الحركة والعرج',nav_breeding:'التناسل',nav_paddocks:'البادوك',nav_bran:'النخالة',
     nav_show_office:'نظرة عامة',nav_competitions:'المسابقات',nav_show_office_classes:'الأشواط',nav_show_office_entries:'التسجيلات',nav_show_office_judge:'لجنة التحكيم',nav_show_office_results:'النتائج المباشرة',
     nav_users:'المستخدمون والصلاحيات',nav_notifications:'التنبيهات',nav_audit:'سجل التعديلات',nav_tools:'الأدوات',
-    dashNetProfit:'صافي ربح الإسطبل',dashCollected:'الدخل المحصّل',dashPaidExp:'المصروفات المدفوعة',dashPendingInc:'دخل معلّق',dashUnpaidExp:'مصروفات غير مدفوعة',dashRecent:'آخر الحركات',dashAllTime:'كل الفترات',dashNoRecords:'لا توجد سجلات',language:'English',
+    dashNetProfit:'صافي ربح الإسطبل',dashCollected:'الدخل المحصّل',dashPaidExp:'المصروفات المدفوعة',dashPendingInc:'دخل معلّق',dashUnpaidExp:'مصروفات غير مدفوعة',dashRecent:'آخر الحركات',dashAllTime:'كل الفترات',dashNoRecords:'لا توجد سجلات',dashMore:'أكثر من',dashLess:'أقل من',dashThisMonth:'هذا الشهر',language:'English',
     dash_dashboard:'لوحة التحكم',dash_income:'الإيرادات',dash_expenses:'المصروفات',dash_overdue:'المتأخرات',dash_horses:'الخيل',dash_breeding:'التناسل',dash_bookings:'الحجوزات',dash_notifications:'التنبيهات',dash_schedule:'الجدول',dash_instructors:'المدربون',
     homeTrainingTitle:'تدريب ركوب الخيل',homeTrainingSub:'للمبتدئين والمحترفين — حصص فردية وجماعية',registerNow:'🎯 التسجيل الآن',
     homeRidesTitle:'جولات ركوب الخيل',homeRidesSub:'جولات ممتعة على أجمل الخيول',bookNow:'🐴 احجز الآن',
@@ -464,12 +464,33 @@ function populateDashPeriodFilters(){
   const years=[...new Set(keys.map(k=>k.slice(0,4)))].sort();
   ySel.innerHTML='<option value="">All Years</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join('');
   mSel.innerHTML='<option value="">All Months</option>'+MN.slice(1).map((name,i)=>`<option value="${String(i+1).padStart(2,'0')}">${name}</option>`).join('');
+  if(!window.cceDashPeriodSet && keys.length){
+    // First open lands on the current month; "All Years / All Months" stay one tap away.
+    window.cceDashPeriodSet=true;
+    const now=currentMonthKey();
+    if(!years.includes(now.slice(0,4))) ySel.insertAdjacentHTML('beforeend',`<option value="${now.slice(0,4)}">${now.slice(0,4)}</option>`);
+    ySel.value=now.slice(0,4); mSel.value=now.slice(5,7);
+    return;
+  }
   if(years.includes(curY)) ySel.value=curY;
   if(curM) mSel.value=curM;
 }
 function resetDashPeriod(){
   const y=document.getElementById('dashYearFilter'),m=document.getElementById('dashMonthFilter');
-  if(y)y.value=''; if(m)m.value=''; buildDash();
+  const now=currentMonthKey();
+  if(y)y.value=now.slice(0,4); if(m)m.value=now.slice(5,7); buildDash();
+}
+// Net profit for the chosen month against the month before. For the month
+// that is still running, the previous month is cut to the same days
+// (2 December compares with 1–2 November), so a fresh month never looks
+// like a collapse or a +1000% jump.
+function dashComparison(p){
+  if(!p.year||!p.month)return null;
+  const k=p.year+'-'+p.month, prevK=previousMonthKey(k);
+  const running=k===currentMonthKey();
+  const day=running?new Date().getDate():null;
+  const prev=periodStatsForMonth(prevK,day);
+  return {prevK,day,prevNet:prev.netCash};
 }
 
 const fmt=d=>{if(!d)return '—';try{return new Date(d+'T00:00:00').toLocaleDateString('en-GB');}catch(e){return d;}};
@@ -876,11 +897,8 @@ function buildDash(){
   const pend=calcPendingAmount(expRows);
   const profit=rev-exp;
   const pendInc=calcIncomePending(incRows);
-  const netOverdue=pendInc-pend;
-
-  // Dashboard no longer uses due-date Overdue totals. Net Overdue = Pending Income - Unpaid Expenses.
-  const ov=[];
-  const ovAmt=netOverdue;
+  // Net Overdue (pending income minus unpaid expenses) was dropped from the
+  // dashboard: the summary card shows what we are owed and what we owe separately.
 
   const actH=horses.filter(h=>h.status==='Available').length;
   const totL=incRows.filter(r=>r.activity==='Lesson').length;
@@ -890,24 +908,20 @@ function buildDash(){
     const label=hasPeriod?[(p.month?MN[parseInt(p.month,10)]:'All Months'),(p.year||'All Years')].join(' / '):'Showing all-time data';
     note.textContent=label+' — '+incRows.length+' income, '+expRows.length+' expense records';
   }
-  // Hide legacy Overdue alert on dashboard; use Net Overdue card instead.
+  // Hide legacy Overdue alert on dashboard; the summary card shows pending and unpaid.
   document.getElementById('overdueBanner').classList.add('hidden');
   document.getElementById('overdueBadge').classList.add('hidden');
   // Read-only/limited roles (e.g. accountant) don't get the revenue and
   // expense aggregate tiles — they get a simple Overdue list instead
   // (renderDashboardOverdueSummary below), independent of dashboard.view.
   const canSeeFinancialSummary=typeof window.canUser==='function'&&window.canUser('dashboard.financial_summary.view');
+  // The summary card (renderDashHero) carries net profit, collected, paid,
+  // pending and unpaid; these tiles hold only what the card does not.
   const stats=[
     ...(canSeeFinancialSummary?[
       {l:'Gross Collected',v:BD(gross),c:'var(--ink,#1E2B4A)'},
-      {l:'Stable Revenue',v:BD(rev),c:'var(--green)'},
       {l:'Instructor Shares',v:BD(trainerShares),c:'var(--amber)'},
-      {l:'Total Expenses',v:BD(exp),c:'var(--red)'},
     ]:[]),
-    {l:'Net Profit',v:BD(profit),c:profit>=0?'var(--green)':'var(--red)'},
-    {l:'Pending Income',v:BD(pendInc),c:'var(--amber)'},
-    {l:'Unpaid Expenses',v:BD(pend),c:'var(--amber)'},
-    ...(canSeeFinancialSummary?[{l:'Net Overdue',v:BD(netOverdue),c:netOverdue>=0?'var(--green)':'var(--red)'}]:[]),
     {l:'Horses (Active)',v:actH,c:'var(--ink,#1E2B4A)'},
     ...(canSeeFinancialSummary?[
       {l:'Total Lessons',v:totL,c:'var(--ink,#1E2B4A)'},
@@ -916,13 +930,13 @@ function buildDash(){
   ];
   document.getElementById('statsGrid').innerHTML=stats.map(s=>`<div class="stat-box"><div class="stat-label">${s.l}</div><div class="stat-value" style="color:${s.c}">${s.v}</div></div>`).join('');
   renderDashboardOverdueSummary(canSeeFinancialSummary);
-  renderDashHero({p,hasPeriod,rev,exp,profit,pendInc,pend,incRows,expRows,full:canSeeFinancialSummary});
+  renderDashHero({p,hasPeriod,rev,exp,profit,pendInc,pend,incRows,expRows,full:canSeeFinancialSummary,cmp:dashComparison(p)});
   const mo={};
   const chartIncome=(p.year&&!p.month)?income.filter(r=>rowMonthKey(r).slice(0,4)===p.year):income;
   const chartExpenses=(p.year&&!p.month)?expenses.filter(r=>rowMonthKey(r).slice(0,4)===p.year):expenses;
   chartIncome.forEach(r=>{const m=rowMonthKey(r);if(!m)return;mo[m]=mo[m]||{rev:0,exp:0};mo[m].rev+=incomeStableShare(r);});
   chartExpenses.forEach(r=>{const m=rowMonthKey(r);if(!m)return;mo[m]=mo[m]||{rev:0,exp:0};mo[m].exp+=calcPaidExpenseAmount(r);});
-  const months=Object.entries(mo).sort(([a],[b])=>a.localeCompare(b)).slice(-9);
+  const months=Object.entries(mo).sort(([a],[b])=>a.localeCompare(b)).slice(-6);
   const mx=Math.max(...months.flatMap(([,v])=>[v.rev,v.exp]),1);
   document.getElementById('barChart').innerHTML=months.length?months.map(([m,v])=>`<div class="bar-group"><div class="bar-pair"><div class="bar" style="width:18px;height:${Math.max(4,(v.rev/mx)*110)}px;background:var(--green)" title="${BD(v.rev)}"></div><div class="bar" style="width:18px;height:${Math.max(4,(v.exp/mx)*110)}px;background:var(--red)" title="${BD(v.exp)}"></div></div><div class="bar-label">${MN[+m.split('-')[1]]}</div></div>`).join(''):'<p style="color:var(--muted);padding:12px">No monthly data</p>';
   const aM={};incRows.forEach(r=>{const a=normalizeActivityCategory(r.activity);aM[a]=(aM[a]||0)+incomeStableShare(r);});
@@ -947,6 +961,12 @@ function renderDashHero(d){
     if(/livery|boarding|إيواء/.test(c))return '🏠';if(/feed|bran|hay|علف|نخال/.test(c))return '🌾';
     if(/vet|med|farrier|بيطر/.test(c))return '🩺';if(/salary|wage|راتب/.test(c))return '👤';
     return isIncome?'🐴':'🧾';};
+  let cmpLine='';
+  if(d.cmp){
+    const pm=parseInt(d.cmp.prevK.slice(5,7),10), diff=d.profit-d.cmp.prevNet;
+    const span=d.cmp.day?(ar?`1–${d.cmp.day} ${AR_MONTHS[pm]}`:`${EN_MONTHS[pm]} 1–${d.cmp.day}`):(ar?AR_MONTHS[pm]:EN_MONTHS[pm]);
+    cmpLine=`<div class="dash-hero-cmp ${diff>=0?'up':'down'}">${diff>=0?'▲':'▼'} <b dir="ltr">${num(Math.abs(diff))}</b> ${t(diff>=0?'dashMore':'dashLess')} ${span} <span dir="ltr">(${num(d.cmp.prevNet)})</span></div>`;
+  }
   const rows=recentFinancialActivityRows(d.incRows,d.expRows,5);
   const list=rows.length?rows.map(item=>{
     const r=item.row,isIncome=item.kind==='Income';
@@ -957,7 +977,7 @@ function renderDashHero(d){
     return `<div class="dash-move"><span class="dash-move-ic" aria-hidden="true">${icon(isIncome,cat)}</span><div class="dash-move-tx"><strong>${esc(party||'—')}</strong><small>${sub||'—'}</small></div><em class="${isIncome?'in':'out'}">${isIncome?'+':'−'}${num(r.amount_bd)}</em></div>`;
   }).join(''):`<p class="dash-move-empty">${t('dashNoRecords')}</p>`;
   el.innerHTML=`<div class="dash-hero-period"><b>${esc(period)}</b></div>
-<div class="dash-hero-card"><small>${t('dashNetProfit')}</small><div class="dash-hero-value ${d.profit>=0?'pos':'neg'}">${num(d.profit)} BD</div>
+<div class="dash-hero-card"><small>${t('dashNetProfit')}</small><div class="dash-hero-value ${d.profit>=0?'pos':'neg'}">${num(d.profit)} BD</div>${cmpLine}
 ${d.full?`<div class="dash-hero-row"><div><i>${t('dashCollected')}</i><strong>${num(d.rev)}</strong></div><div><i>${t('dashPaidExp')}</i><strong>${num(d.exp)}</strong></div></div>`:''}</div>
 <div class="dash-hero-kpis"><div class="dash-kpi warn"><i>${t('dashPendingInc')}</i><strong>${num(d.pendInc)}</strong></div><div class="dash-kpi neg"><i>${t('dashUnpaidExp')}</i><strong>${num(d.pend)}</strong></div></div>
 <div class="dash-moves"><h3>${t('dashRecent')}</h3>${list}</div>`;
@@ -5103,9 +5123,10 @@ function previousMonthKey(k=currentMonthKey()){
   const [y,m]=k.split('-').map(Number); const d=new Date(y,m-2,1);
   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 }
-function periodStatsForMonth(k){
-  const inc=income.filter(r=>monthKeyFromDate(r.date)===k);
-  const exp=expenses.filter(r=>monthKeyFromDate(r.date)===k);
+function periodStatsForMonth(k,maxDay=null){
+  const inPeriod=r=>monthKeyFromDate(r.date)===k&&(!maxDay||parseInt(String(r.date).slice(8,10),10)<=maxDay);
+  const inc=income.filter(inPeriod);
+  const exp=expenses.filter(inPeriod);
   const grossCollected=calcGrossIncomeReceived(inc);
   const cashRevenue=calcIncomeReceived(inc);
   const instructorShares=calcInstructorShares(inc);
@@ -5126,7 +5147,10 @@ function renderMiniTable(rows,title,color='var(--ink,#1E2B4A)'){
 function renderAdvancedReports(){
   const el=document.getElementById('advancedReports'); if(!el)return;
   const curK=currentMonthKey(), prevK=previousMonthKey(curK);
-  const cur=periodStatsForMonth(curK), prev=periodStatsForMonth(prevK);
+  // Fair comparison: the running month against the same days of last month.
+  const today=new Date().getDate();
+  const cur=periodStatsForMonth(curK), prev=periodStatsForMonth(prevK,today);
+  const prevLabel=`1–${today} ${MN[parseInt(prevK.slice(5,7),10)]}`;
   const topCustomers=topBy(income,r=>(r.customer_name||'').split('|')[0].trim(),r=>moneyNum(r.paid_bd),10);
   const topServices=topBy(income,r=>r.activity,r=>incomeStableShare(r),10);
   const topExpenses=topBy(expenses,r=>r.category,r=>calcPaidExpenseAmount(r),10);
@@ -5134,7 +5158,7 @@ function renderAdvancedReports(){
   const metric=(tone,label,value,sub,icon)=>`<article class="report-metric ${tone}"><div class="report-metric-icon">${icon}</div><div class="report-metric-copy"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div></article>`;
   el.innerHTML=`
     <div class="report-metrics">
-      ${metric('positive','Stable cash profit',BD(cur.netCash),`vs last month ${pctDelta(cur.netCash,prev.netCash)}`,'↗')}
+      ${metric('positive','Stable cash profit',BD(cur.netCash),`vs ${prevLabel}: ${pctDelta(cur.netCash,prev.netCash)}`,'↗')}
       ${metric('navy','Gross collected',BD(cur.grossCollected),'Full customer payments before training split','◎')}
       ${metric('gold','Instructor shares',BD(cur.instructorShares),'Immediate 50% of paid training cash','½')}
       ${metric('navy','Expected profit',BD(cur.expected),'Includes pending and unpaid totals','◎')}
@@ -5281,7 +5305,7 @@ function renderToolsPanel(){
   const lastSnap=localStorage.getItem('cce_daily_snapshot_date')||'Not created yet';
   el.innerHTML=`
     <div class="stats-grid" style="margin-bottom:14px">
-      <div class="stat-card navy"><div class="stat-label">Security Mode</div><div class="stat-value" style="font-size:18px">${esc(authStatus)}</div><div class="stat-sub">Enable RLS using the SQL file</div></div>
+      <div class="stat-card navy"><div class="stat-label">Security Mode</div><div class="stat-value" style="font-size:18px">${esc(authStatus)}</div><div class="stat-sub">Data access is controlled by Supabase row-level security</div></div>
       <div class="stat-card green"><div class="stat-label">Loaded Rows</div><div class="stat-value">${income.length+expenses.length+horses.length+schedule_data.length}</div><div class="stat-sub">income / expenses / horses / schedule</div></div>
       <div class="stat-card amber"><div class="stat-label">Local Daily Snapshot</div><div class="stat-value" style="font-size:20px">${esc(lastSnap)}</div><div class="stat-sub">created when dashboard opens</div></div>
     </div>
@@ -5311,7 +5335,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4490', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4500', {scope:'./'})
       .then(reg => {
 
         reg.update();
@@ -5383,7 +5407,9 @@ function dismissInstall() {
 window.addEventListener('load', () => {
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const isInStandalone = window.navigator.standalone;
-  const dismissed = sessionStorage.getItem('iosDismissed');
+  // Remembered on this device (not just this Safari tab) so the hint shows once.
+  let dismissed = null;
+  try { dismissed = localStorage.getItem('iosDismissed') || sessionStorage.getItem('iosDismissed'); } catch (e) {}
   if (isIOS && !isInStandalone && !dismissed) {
     setTimeout(showIOSInstallHint, 2000);
   }
@@ -5419,7 +5445,7 @@ function showIOSInstallHint() {
 function dismissIOS() {
   const h = document.getElementById('iosHint');
   if (h) h.remove();
-  sessionStorage.setItem('iosDismissed', '1');
+  try { localStorage.setItem('iosDismissed', '1'); } catch (e) {}
 }
 
 // App installed event

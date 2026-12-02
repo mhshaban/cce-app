@@ -1025,3 +1025,12 @@ body.member-authenticated textarea{min-height:116px!important;padding:14px!impor
 
 /* v4.6.1: HeaderSystem owns all action icons; suppress legacy generated glyphs. */
 #globalHeader .cce-header-action::before,#globalHeader .cce-header-action::after,#globalHeader .cce-header-bell::before,#globalHeader .cce-header-bell::after{content:none!important;display:none!important}
+/* Health page on phones: a long diagnosis must wrap, not widen the alert panel past the screen */
+@media(max-width:760px){.health-layout{grid-template-columns:minmax(0,1fr)}}
+.health-layout>*,.health-alert>div{min-width:0}
+.health-alert small{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.health-alert b{overflow-wrap:anywhere}
+@media(max-width:760px){.stable-horse-grid{grid-template-columns:minmax(0,1fr)}}
+.stable-horse-card{grid-template-columns:minmax(0,1fr)}
+.stable-horse-card>*,.stable-horse-main,.stable-horse-main>div,.health-horses-panel{min-width:0}
+.stable-horse-card *{overflow-wrap:anywhere}
