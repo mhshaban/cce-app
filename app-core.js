@@ -4446,28 +4446,28 @@ function getAllEvents(){
 }
 
 function adminSessionCard(ev){
+  // v4.57.2: tidy card. Time on the leading side, title and people in the middle,
+  // tags on the trailing side; colours and spacing live in unify.css (.sess-*).
   const statusKey=sessionStatusKey(ev.status);
-  const isDone=statusKey==='done';
-  const statusColor=isDone?'var(--green)':statusKey==='cancelled'?'var(--red)':'var(--amber)';
-  const statusBg=isDone?'#E8F5EE':statusKey==='cancelled'?'#FDECEA':'#FEF3E2';
-  return `<div onclick="viewEvent('${ev.id}')" style="background:var(--surface,#fff);border:1px solid var(--line,#E3D9C6);border-radius:14px;padding:16px;margin-bottom:10px;border-left:4px solid ${ev.color};cursor:pointer;opacity:${isDone?0.75:1}">
-    <div style="display:flex;align-items:flex-start;gap:12px">
-      <div style="font-size:28px">🐴</div>
-      <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-          <span style="font-weight:700;font-size:15px;color:var(--ink,#1E2B4A)">${esc(fmtTimeShort(ev.start||''))} ${esc(ev.activity||'')}</span>
-          <span style="background:${statusBg};color:${statusColor};border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">${esc(ev.status)}</span>
-          ${ev.paymentStatus?`<span style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">Payment: ${esc(ev.paymentStatus)}</span>`:''}
-          ${ev.source==='income'?'<span style="background:color-mix(in srgb,#E8F0FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700">Income</span>':''}
-        </div>
-        <div style="font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap">
-          ${ev.horse?`<span>🐴 ${esc(ev.horse)}</span>`:''}
-          ${ev.customer?`<span>👤 ${esc(ev.customer)}</span>`:''}
-          ${ev.instructor?`<span>🎓 ${esc(ev.instructor)}</span>`:''}
-          ${(ev.date||ev.start)?`<span>📅 ${esc(fmtDisplayDate(ev.date))} &nbsp; ⏱ ${esc(fmtTimeShort(ev.start))}${ev.end?' → '+esc(fmtTimeShort(ev.end)):''}</span>`:''}
-        </div>
-        ${ev.notes?`<div style="margin-top:8px;background:color-mix(in srgb,#F5EDD8 var(--tint,100%),var(--surface,#fff));border-radius:8px;padding:8px 10px;font-size:12px">${esc(ev.notes)}</div>`:''}
-      </div>
+  const tone=statusKey==='done'?'done':statusKey==='cancelled'?'cancelled':statusKey==='pending'?'pending':'scheduled';
+  const start=fmtTimeShort(ev.start||'');
+  const end=ev.end?fmtTimeShort(ev.end):'';
+  const people=[
+    ev.horse?`<span class="sess-chip">🐴 ${esc(ev.horse)}</span>`:'',
+    ev.customer?`<span class="sess-chip">👤 ${esc(ev.customer)}</span>`:'',
+    ev.instructor?`<span class="sess-chip">🎓 ${esc(ev.instructor)}</span>`:''
+  ].join('');
+  return `<div class="sess-card sess-${tone}" onclick="viewEvent('${ev.id}')" style="--sess-accent:${ev.color}">
+    <div class="sess-time"><strong>${esc(start)}</strong>${end?`<small>${esc(end)}</small>`:''}</div>
+    <div class="sess-body">
+      <div class="sess-title">${esc(ev.activity||'')}</div>
+      ${people?`<div class="sess-people">${people}</div>`:''}
+      ${ev.notes?`<div class="sess-notes">${esc(ev.notes)}</div>`:''}
+    </div>
+    <div class="sess-tags">
+      <span class="sess-tag sess-tag-status">${esc(ev.status)}</span>
+      ${ev.paymentStatus?`<span class="sess-tag">Payment: ${esc(ev.paymentStatus)}</span>`:''}
+      ${ev.source==='income'?'<span class="sess-tag">Income</span>':''}
     </div>
   </div>`;
 }
@@ -4503,9 +4503,7 @@ function renderSchedule(){
         lastDate=ev.date;
         const d=new Date(ev.date+'T00:00:00');
         const isToday=ev.date===fmtDateKey(today);
-        html+=`<div style="font-weight:700;font-size:13px;color:${isToday?'var(--green)':'var(--muted)'};margin:14px 0 6px;padding:4px 0;border-bottom:2px solid ${isToday?'var(--green)':'var(--border)'}">
-          ${isToday?'🟢 ':''}${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}
-        </div>`;
+        html+=`<div class="sess-day${isToday?' is-today':''}">${isToday?'🟢 ':''}${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}</div>`;
       }
       html+=adminSessionCard(ev);
     });
@@ -4539,9 +4537,7 @@ function renderSchedule(){
       const isToday=key===fmtDateKey(today);
       const daySess=visibleEvents.filter(e=>e.date===key);
       html+=`<div style="margin-bottom:14px">
-        <div style="font-weight:700;font-size:13px;color:${isToday?'var(--green)':'var(--muted)'};margin-bottom:6px;padding:4px 0;border-bottom:2px solid ${isToday?'var(--green)':'var(--border)'}">
-          ${isToday?'🟢 ':''}${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}
-        </div>
+        <div class="sess-day${isToday?' is-today':''}">${isToday?'🟢 ':''}${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}</div>
         ${daySess.length?daySess.map(ev=>adminSessionCard(ev)).join(''):'<div style="padding:10px;color:var(--muted);font-size:12px">No sessions</div>'}
       </div>`;
     });
@@ -5255,7 +5251,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4571', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4572', {scope:'./'})
       .then(reg => {
 
         reg.update();

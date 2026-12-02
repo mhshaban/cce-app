@@ -343,3 +343,85 @@ html,body{overflow-x:clip}
   html body.member-authenticated #globalHeader.cce-workspace-header{position:sticky!important;top:0!important;z-index:3000!important}
   html body.member-authenticated .dash-nav-wrap{position:sticky!important;top:var(--cce-header-h,0px)!important;z-index:2990!important}
 }
+
+/* ───────────────────────── 9. Cards (v4.57.2) ───────────────────────── */
+/* Show Office shortcuts look like the number cards: white, rounded, accent bar */
+:root body .show-office-launch{
+  position:relative;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:4px;
+  min-height:120px!important;padding:18px 20px 18px 24px!important;text-align:start!important;
+  background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:20px!important;
+  box-shadow:var(--shadow-soft)!important;color:var(--ink)!important;overflow:hidden;cursor:pointer;transform:none!important
+}
+:root body .show-office-launch::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--launch-accent,var(--gold))}
+:root body .show-office-launch:nth-child(5n+2){--launch-accent:var(--green)}
+:root body .show-office-launch:nth-child(5n+3){--launch-accent:#3E68A8}
+:root body .show-office-launch:nth-child(5n+4){--launch-accent:var(--navy)}
+:root body .show-office-launch:nth-child(5n+5){--launch-accent:#B8862E}
+:root body .show-office-launch:hover{border-color:var(--gold)!important}
+:root body .show-office-launch span{font-size:22px;line-height:1;margin-bottom:6px}
+:root body .show-office-launch strong{font-size:15px;font-weight:800;color:var(--ink)}
+:root body .show-office-launch small{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* Session cards: time | title + people | tags */
+:root body .schedule-calendar-card{padding:14px!important}
+html[dir="ltr"] body .schedule-calendar{direction:ltr}
+html[dir="rtl"] body .schedule-calendar{direction:rtl}
+.sess-day{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-size:13px;font-weight:800;color:var(--muted)}
+.sess-day::after{content:"";flex:1;height:1px;background:var(--line)}
+.sess-day.is-today{color:var(--green)}
+.schedule-calendar>.sess-day:first-child,.schedule-calendar>div:first-child>.sess-day{margin-top:2px}
+.sess-card{
+  position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;
+  margin:0 0 10px;padding:14px 16px 14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 2px 8px rgba(30,43,74,.04);cursor:pointer;overflow:hidden;transition:border-color .15s ease
+}
+.sess-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--sess-accent,var(--gold))}
+html[dir="rtl"] .sess-card::before{inset:0 0 0 auto}
+html[dir="rtl"] .sess-card{padding:14px 18px 14px 16px}
+.sess-card:hover{border-color:var(--gold)}
+.sess-card.sess-done,.sess-card.sess-cancelled{opacity:.78}
+.sess-time{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--page);direction:ltr}
+.sess-time strong{font-size:16px;font-weight:800;color:var(--ink);line-height:1.1}
+.sess-time small{font-size:11.5px;color:var(--muted);line-height:1.2}
+.sess-body{min-width:0}
+.sess-title{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.3}
+.sess-people{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:13px;color:var(--muted)}
+.sess-chip{white-space:nowrap}
+.sess-notes{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--gold-soft);font-size:12.5px;color:var(--ink)}
+.sess-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:260px}
+.sess-tag{padding:3px 10px;border-radius:var(--pill);background:color-mix(in srgb,#E8EEF9 80%,var(--surface));color:var(--ink);font-size:11.5px;font-weight:700;white-space:nowrap}
+.sess-scheduled .sess-tag-status{background:color-mix(in srgb,var(--gold) 20%,var(--surface));color:var(--gold-ink)}
+.sess-pending .sess-tag-status{background:#FFF1DB;color:#9A5B00}
+.sess-done .sess-tag-status{background:#E5F3EB;color:var(--green)}
+.sess-cancelled .sess-tag-status{background:#FBE7E4;color:var(--red)}
+@media (max-width:700px){
+  :root body .schedule-calendar-card{padding:12px!important}
+  .sess-card{grid-template-columns:56px minmax(0,1fr);grid-template-areas:"time body" "time tags";gap:6px 12px;padding:12px 12px 12px 16px}
+  html[dir="rtl"] .sess-card{padding:12px 16px 12px 12px}
+  .sess-time{grid-area:time;align-self:stretch}
+  .sess-body{grid-area:body}
+  .sess-tags{grid-area:tags;justify-content:flex-start;max-width:none}
+}
+.sess-card,.sess-day{text-align:start}
+@media (max-width:700px){.sess-time{align-self:start!important;min-height:52px}}
+
+/* ───────────────────────── 10. General tidy-up (v4.57.2) ───────────────────────── */
+/* Cards read in the page language: English left-to-right, Arabic right-to-left */
+html[dir="ltr"] body .card,html[dir="ltr"] body .note-box,html[dir="ltr"] body .success-box{direction:ltr;text-align:start}
+html[dir="ltr"] body #page-admin .login-box{text-align:center}
+/* Search boxes and filters: pill fields */
+:root body .search-bar input,:root body .search-bar select{border-radius:var(--pill)!important;min-height:44px!important;padding:0 16px!important}
+@media (min-width:701px){
+  /* Search + filters on one line */
+  html body.member-authenticated .search-bar{display:flex!important;flex-wrap:nowrap!important;gap:10px!important}
+  html body.member-authenticated .search-bar input{flex:1 1 auto!important;width:auto!important;min-width:0!important}
+  html body.member-authenticated .search-bar select{flex:0 0 220px!important;width:220px!important;max-width:220px!important}
+  /* Dashboard period: one row of pills */
+  #page-main-dashboard .dash-period-card select{flex:0 0 200px!important;width:200px!important;height:40px!important;min-height:40px!important;padding:0 16px!important}
+  #page-main-dashboard .dash-period-card>div{flex-wrap:nowrap!important}
+}
+/* Users / Roles switch fits both words */
+:root body .member-admin-tabs{display:inline-flex!important;width:auto!important;max-width:100%}
+:root body .member-admin-tabs button{white-space:nowrap}
+:root body .member-admin-tabs button{flex:0 0 auto!important;padding:0 18px!important}
+html[dir="ltr"] body .search-bar input,html[dir="ltr"] body .search-bar select{direction:ltr;text-align:left}
