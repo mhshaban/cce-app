@@ -7,6 +7,8 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+// v4.56.0: reports/receipts/backup/tools moved out of app-core.js into a module.
+const reportsTools=()=>read('src/modules/finance/reports-tools.js');
 const functionBlock=(source,name,nextName)=>{
   const start=source.indexOf(`function ${name}`);
   const end=source.indexOf(`function ${nextName}`,start+1);
@@ -134,7 +136,7 @@ test('paddock board is wired into the dashboard and the owner portal, and owners
   assert.match(html,/id="ownerPaddockBoard"/);
   assert.match(html,/src\/modules\/paddocks\/paddock-board\.js\?v=/);
   assert.match(html,/src\/modules\/paddocks\/paddock-board\.css\?v=/);
-  assert.match(core,/horses:\['horses','health'(,'movement')?,'breeding','paddocks'(,'bran')?\]/);
+  assert.match(core,/operations:\['schedule','bookings','instructors','paddocks'\]/);
   assert.match(core,/if\(id==='paddocks'&&window\.CCE&&CCE\.paddocks\) CCE\.paddocks\.open/);
   assert.match(functionBlock(core,'applyLanguage','updateHeaderLanguage'),/CCE\.paddocks\.render\(\)/,'switching language re-renders the board');
   assert.match(portal,/paddocks: \['paddocks\.view', 'paddocks\.manage'\]/);
@@ -181,7 +183,7 @@ test('Bran stock is wired into the dashboard and the owner portal and renders th
   assert.match(html,/id="page-bran"[\s\S]*?id="branBoard"/);
   assert.match(html,/id="ownerBranBoard"/);
   assert.match(html,/src\/modules\/feed\/bran-stock\.js\?v=/);
-  assert.match(core,/horses:\['horses','health'(,'movement')?,'breeding','paddocks','bran'\]/);
+  assert.match(core,/horses:\['horses','health','movement','breeding','bran'\]/);
   assert.match(core,/if\(id==='bran'&&window\.CCE&&CCE\.bran\) CCE\.bran\.open/);
   assert.match(functionBlock(core,'applyLanguage','updateHeaderLanguage'),/CCE\.bran\.render\(\)/);
   assert.match(portal,/bran: \['feed\.view', 'feed\.manage'\]/);
@@ -1070,7 +1072,7 @@ test('a failed JSON module provider aborts backup creation and prevents download
     /module “showOffice”: Supabase unavailable/
   );
 
-  const core=read('app-core.js');
+  const core=reportsTools();
   const start=core.indexOf('async function backupObject');
   const end=core.indexOf('function exportCsvBundle',start);
   let downloads=0;
@@ -1086,8 +1088,8 @@ test('a failed JSON module provider aborts backup creation and prevents download
   await context.downloadJsonBackup();
   assert.equal(downloads,0);
   assert.match(alerts[0],/showOffice.*Supabase unavailable/);
-  assert.match(core,/Object\.entries\(window\.CCE\?\.backupProviders\|\|\{\}\)/);
-  assert.match(core,/Backup failed for module “\$\{name\}”/);
+  assert.match(read('app-core.js'),/Object\.entries\(window\.CCE\?\.backupProviders\|\|\{\}\)/);
+  assert.match(read('app-core.js'),/Backup failed for module “\$\{name\}”/);
 });
 
 test('Show Office aggregate provider exports all Sprint 4 entities as one portable snapshot',async()=>{
@@ -1331,7 +1333,7 @@ test('legacy restore skips rows whose id already exists, so running it twice (or
 });
 
 test('a second restore cannot start while one is running',()=>{
-  const core=read('app-core.js');
+  const core=reportsTools();
   const guard=functionBlock(core,'restoreBackupFile','runRestoreBackupFile');
   assert.match(guard,/if\(restoreInProgress\)\{alert\('A restore is already running/);
   assert.match(guard,/restoreInProgress=true;/);
@@ -1658,7 +1660,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.ok(html.indexOf('profile-shell.js')<html.indexOf('movement-log.js'));
   assert.match(html,/id="instrMovementBoard"/);
   assert.match(html,/id="staffMovementBoard"/);
-  assert.match(core,/horses:\['horses','health','movement','breeding','paddocks','bran'\]/);
+  assert.match(core,/horses:\['horses','health','movement','breeding','bran'\]/);
   assert.match(core,/if\(id==='movement'&&window\.CCE&&CCE\.movement\) CCE\.movement\.open/);
   assert.match(core,/CCE\.movement\.sessionButtons\(s\)/);
   assert.match(functionBlock(core,'applyLanguage','updateHeaderLanguage'),/CCE\.movement\.render\(\)/);
@@ -1669,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.55.0 cache key',()=>{
+test('all app assets use the v4.56.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1681,10 +1683,10 @@ test('all app assets use the v4.55.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261202-4550/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261202-4550/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4550/);
-  assert.equal(read('VERSION.txt').trim(),'4.55.0');
+  assert.ok((html.match(/20261202-4560/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261202-4560/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261202-4560/);
+  assert.equal(read('VERSION.txt').trim(),'4.56.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1731,13 +1733,13 @@ test('phone layout: bottom tab bar, pill sub-tabs, Arabic menu names and finance
   assert.match(css,/@media \(max-width:700px\)/);
 });
 
-test('v4.50.0 finance summary opens on this month, compares like-for-like, and quick phone fixes',()=>{
-  const core=read('app-core.js');
+test('v4.50.0 finance summary compares like-for-like, "This month" button, and quick phone fixes',()=>{
+  const core=read('app-core.js')+reportsTools();
   const html=read('index.html');
-  // the summary lands on the current month and the button goes back to it
+  // v4.56.0: the summary opens on All Years / All Months; the button jumps to this month
   const pop=functionBlock(core,'populateDashPeriodFilters','resetDashPeriod');
-  assert.match(pop,/window\.cceDashPeriodSet/);
-  assert.match(pop,/ySel\.value=now\.slice\(0,4\); mSel\.value=now\.slice\(5,7\)/);
+  assert.doesNotMatch(pop,/cceDashPeriodSet|currentMonthKey/);
+  assert.match(functionBlock(core,'resetDashPeriod','dashComparison'),/if\(y\)y\.value=now\.slice\(0,4\); if\(m\)m\.value=now\.slice\(5,7\)/);
   assert.match(html,/onclick="resetDashPeriod\(\)"[^>]*data-i18n="dashThisMonth">This month<\/button>/);
   // a running month is compared with the same days of the previous month
   assert.match(core,/function periodStatsForMonth\(k,maxDay=null\)/);
@@ -1761,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261202-4550"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261202-4550" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261202-4560"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261202-4560" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -1818,7 +1820,7 @@ test('Dashboard lives under Finance as its first sub-tab',()=>{
   assert.ok(!html.includes('dash-group-dashboard'));
   assert.match(html,/class="nav-group-btn active" id="dash-group-finance"/);
   assert.match(html,/data-dash-group="finance" id="nav-dashboard"/);
-  assert.match(core,/finance:\['dashboard','income','expenses','overdue','receipts','reports'\]/);
+  assert.match(core,/finance:\['dashboard','income','receipts','expenses','overdue','reports'\]/);
   assert.ok(!/\bdashboard:\['dashboard'\]/.test(core));
 });
 
@@ -2088,7 +2090,8 @@ test('submitLease() sends a request_type=lease booking with no date/price fields
   assert.match(submitFn,/p_request_type:'lease',p_service_code:'lease_request'/);
   assert.match(submitFn,/p_personal_id:personalId/);
   assert.match(submitFn,/p_horse_name:horse\|\|null/);
-  const resetFn=functionBlock(core,'resetLease','monthKeyFromDate');
+  const resetStart=core.indexOf('function resetLease');
+  const resetFn=core.slice(resetStart,core.indexOf('\n}\n',resetStart)+2);
   assert.match(resetFn,/le-name.*le-phone.*le-personal-id.*le-address.*le-horse.*le-notes/);
 });
 
@@ -2417,12 +2420,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4550/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261202-4560/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4550/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261202-4560/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2446,9 +2449,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261202-4550');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261202-4550'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261202-4550" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261202-4560');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261202-4560'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261202-4560" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2456,8 +2459,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261202-4550');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261202-4550'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261202-4560');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261202-4560'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2515,4 +2518,19 @@ test('v4.55.0 prompts use the in-app dialog and management/show office labels re
   assert.equal(T.translate('Latest 4 changes from the server, from all devices and users.'),'آخر 4 تعديل من القاعدة، من كل الأجهزة والمستخدمين.');
   assert.equal(T.trMessage('Enter WhatsApp number (e.g. 39001234):'),'اكتب رقم الواتساب (مثلاً 39001234):');
   assert.equal(T.trMessage('Payment date'),'تاريخ الدفع');
+});
+
+test('v4.56.0 inner tabs, parallel loading, lazy Excel and no local snapshot',()=>{
+  const core=read('app-core.js');
+  assert.match(core,/const INNER_TABS=/);
+  for(const k of ['income','schedule','health','users'])assert.match(core,new RegExp(k+":\\["),k+' has inner tabs');
+  assert.match(core,/function renderInnerTabs\(/);
+  assert.match(core,/await Promise\.all\(\[/);
+  const tools=reportsTools();
+  assert.match(tools+core,/function ensureXlsx\(/);
+  assert.doesNotMatch(tools+core,/function dailyBackupSnapshot\(/);
+  const html=read('index.html');
+  assert.match(html,/src\/modules\/finance\/reports-tools\.js/);
+  assert.doesNotMatch(html,/<script[^>]+xlsx[^>]*>/);
+  assert.match(read('member-portal.js'),/window\.cceCanOpenDashPage = canOpenDashPage/);
 });

@@ -149,7 +149,7 @@ Supabase PostgreSQL هو مصدر البيانات. مخطط الجداول ال
 5. تطبيق الترحيل على الإنتاج في نافذة صيانة قصيرة، ثم نشر الواجهة المتوافقة مباشرة.
 6. تسجيل النتيجة الفعلية في CHANGELOG.
 
-تعليمات v4.7.0 موجودة في `docs/DEPLOYMENT_V470.md`، وتعليمات تقسيم التدريب في `docs/DEPLOYMENT_V480.md`، وتصحيح القطع التاريخي الإلزامي في `docs/DEPLOYMENT_V481.md`، وتعليمات إنشاء حصص الباقة في `docs/DEPLOYMENT_V482.md`، وتعليمات Show Office في `docs/DEPLOYMENT_V490.md` و`docs/DEPLOYMENT_V491.md` و`docs/DEPLOYMENT_V4100.md` و`docs/DEPLOYMENT_V4110.md` و`docs/DEPLOYMENT_V4120.md`. ملفات Rollback التوافقية لا تحذف بيانات وتستخدم للطوارئ فقط.
+تعليمات v4.7.0 موجودة في `docs/archive/DEPLOYMENT_V470.md`، وتعليمات تقسيم التدريب في `docs/archive/DEPLOYMENT_V480.md`، وتصحيح القطع التاريخي الإلزامي في `docs/archive/DEPLOYMENT_V481.md`، وتعليمات إنشاء حصص الباقة في `docs/archive/DEPLOYMENT_V482.md`، وتعليمات Show Office في `docs/archive/DEPLOYMENT_V490.md` و`docs/archive/DEPLOYMENT_V491.md` و`docs/archive/DEPLOYMENT_V4100.md` و`docs/archive/DEPLOYMENT_V4110.md` و`docs/archive/DEPLOYMENT_V4120.md`. ملفات Rollback التوافقية لا تحذف بيانات وتستخدم للطوارئ فقط.
 
 ## ضوابط الأمان
 

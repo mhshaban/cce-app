@@ -136,3 +136,10 @@ body.member-authenticated #globalHeader #langBtn{display:inline-flex!important}
 .dash-hero-cmp span{color:var(--muted);font-weight:600}
 #barChart.bar-chart{direction:ltr;justify-content:space-around;overflow-x:visible}
 #barChart .bar-group{flex:1 1 0;min-width:0}
+
+/* v4.56.0 inner tabs: pages that share one sub-tab switch here */
+.inner-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 0 14px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;scrollbar-width:none}
+.inner-tabs::-webkit-scrollbar{display:none}
+.inner-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);font:700 13px 'Cairo',system-ui,sans-serif;padding:7px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.inner-tab.active{background:color-mix(in srgb,var(--gold) 18%,var(--surface));color:var(--ink)}
+.inner-tab-badge{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center}

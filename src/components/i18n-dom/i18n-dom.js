@@ -211,7 +211,7 @@
     'Search stable horses or type a new competition horse': 'ابحث في خيل الإسطبل أو اكتب خيل جديد', 'Optional — search or create': 'اختياري، ابحث أو أنشئ',
     'With entries': 'مع المشاركات', 'Blank': 'فارغة', 'Preparing scoring forms…': 'جارٍ تجهيز أوراق التحكيم…', 'Preparing forms…': 'جارٍ تجهيز الأوراق…',
     'Refresh failed': 'فشل التحديث', 'Judge signature': 'توقيع الحكم', 'Time of signing': 'وقت التوقيع',
-    'Loading the server log…': 'جارٍ تحميل السجل…', 'No audit entries yet': 'لا توجد سجلات تدقيق بعد', 'mark_paid': 'تسجيل دفع',
+    'Loading data...': 'جارٍ تحميل البيانات...', 'Done!': 'تم!', 'Loading the server log…': 'جارٍ تحميل السجل…', 'No audit entries yet': 'لا توجد سجلات تدقيق بعد', 'mark_paid': 'تسجيل دفع',
     'Search...': 'بحث...', 'Search customer, horse, service...': 'ابحث بالعميل أو الخيل أو الخدمة...', 'Name...': 'الاسم...',
     // Months (period picker, chart, comparisons)
     'Jan': 'يناير', 'Feb': 'فبراير', 'Mar': 'مارس', 'Apr': 'أبريل', 'May': 'مايو', 'Jun': 'يونيو', 'Jul': 'يوليو', 'Aug': 'أغسطس',
@@ -298,6 +298,9 @@
       [/^Session (\d+) of (\d+)$/, m => 'الحصة ' + m[1] + ' من ' + m[2]],
       [/^moved to end \(missed (\S+), not counted\)$/, m => 'نُقلت للنهاية (فاتت ' + m[1] + '، ما تنحسب)'],
       [/^Latest (\d+) changes from the server, from all devices and users\.$/, m => 'آخر ' + m[1] + ' تعديل من القاعدة، من كل الأجهزة والمستخدمين.'],
+      [/^Show more \((\d+)\)$/, m => 'عرض المزيد (' + m[1] + ')'],
+      [/^(\d+) income, (\d+) expense records$/, m => m[1] + ' سجل دخل، ' + m[2] + ' سجل مصروفات'],
+      [/^Showing all-time data$/, () => 'كل البيانات'],
       [/^Day (\d+)$/, m => 'اليوم ' + m[1]],
       [/^All Dates — (.+)$/, m => 'كل التواريخ — ' + (DICT[m[1]] || m[1])],
       [/^(\d\d?:\d\d) (.+)$/, m => DICT[m[2]] ? m[1] + ' ' + DICT[m[2]] : null],

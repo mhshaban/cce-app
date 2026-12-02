@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <!-- PWA -->
 <link href="manifest.json" id="cceManifestLink" rel="manifest"/>
-<script src="app-bootstrap.js?v=20261202-4550"></script>
+<script src="app-bootstrap.js?v=20261202-4560"></script>
 <meta content="light" name="color-scheme"/>
 <meta content="#1E2B4A" name="theme-color"/>
 <meta content="Country Club Equestrian — horse ride bookings, training packages, and livery services in Bahrain. يدعم الموقع اللغة العربية بشكل كامل." name="description"/>
@@ -23,19 +23,18 @@
 <link href="icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&amp;display=swap" rel="stylesheet"/>
 <title>Country Club Equestrian | نادي الريف للفروسية</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<link href="app-core.css?v=20261202-4550" rel="stylesheet"/>
-<link href="member-portal.css?v=20261202-4550" rel="stylesheet"/>
-<link href="show-office.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/styles/design-system.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/modules/paddocks/paddock-board.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/modules/feed/bran-stock.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/modules/health/movement-log.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/components/header/header-system.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/components/table-cards/table-cards.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/components/dialogs/dialogs.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/styles/theme.css?v=20261202-4550" rel="stylesheet"/>
-<link href="src/styles/phone-layout.css?v=20261202-4550" rel="stylesheet"/>
+<link href="app-core.css?v=20261202-4560" rel="stylesheet"/>
+<link href="member-portal.css?v=20261202-4560" rel="stylesheet"/>
+<link href="show-office.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/styles/design-system.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/modules/paddocks/paddock-board.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/modules/feed/bran-stock.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/modules/health/movement-log.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/components/header/header-system.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/components/table-cards/table-cards.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/components/dialogs/dialogs.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/styles/theme.css?v=20261202-4560" rel="stylesheet"/>
+<link href="src/styles/phone-layout.css?v=20261202-4560" rel="stylesheet"/>
 </head>
 <body class="page-home">
 <div aria-hidden="true" class="cce-top-tint"></div>
@@ -981,22 +980,22 @@
 <button class="nav-btn" data-dash-group="finance" id="nav-overdue" onclick="showDashPage('overdue',this)"><span class="nv-ic" aria-hidden="true">⚠️</span><span class="nv-tx" data-i18n="nav_overdue">Overdue</span></button>
 <button class="nav-btn" data-dash-group="finance" id="nav-receipts" onclick="showDashPage('receipts',this)"><span class="nv-ic" aria-hidden="true">🧾</span><span class="nv-tx" data-i18n="nav_receipts">Receipts</span></button>
 <button class="nav-btn" data-dash-group="finance" id="nav-reports" onclick="showDashPage('reports',this)"><span class="nv-ic" aria-hidden="true">📈</span><span class="nv-tx" data-i18n="nav_reports">Reports</span></button>
-<button class="nav-btn" data-dash-group="operations" id="nav-bookings" onclick="showDashPage('bookings',this)"><span class="nv-ic" aria-hidden="true">📋</span><span class="nv-tx" data-i18n="nav_bookings">Bookings</span></button>
 <button class="nav-btn" data-dash-group="operations" id="nav-schedule" onclick="showDashPage('schedule',this)"><span class="nv-ic" aria-hidden="true">📅</span><span class="nv-tx" data-i18n="nav_schedule">Schedule</span></button>
+<button class="nav-btn" data-dash-group="operations" id="nav-bookings" onclick="showDashPage('bookings',this)"><span class="nv-ic" aria-hidden="true">📋</span><span class="nv-tx" data-i18n="nav_bookings">Bookings</span></button>
 <button class="nav-btn" data-dash-group="operations" id="nav-instructors" onclick="showDashPage('instructors',this)"><span class="nv-ic" aria-hidden="true">🎓</span><span class="nv-tx" data-i18n="nav_instructors">Instructors</span></button>
+<button class="nav-btn" data-dash-group="operations" id="nav-paddocks" onclick="showDashPage('paddocks',this)"><span class="nv-ic" aria-hidden="true">🌿</span><span class="nv-tx" data-i18n="nav_paddocks">Paddocks</span></button>
 <button class="nav-btn" data-dash-group="horses" id="nav-horses" onclick="showDashPage('horses',this)"><span class="nv-ic" aria-hidden="true">🐴</span><span class="nv-tx" data-i18n="nav_horses">Horses</span></button>
 <button class="nav-btn" data-dash-group="horses" id="nav-health" onclick="showDashPage('health',this)"><span class="nv-ic" aria-hidden="true">🩺</span><span class="nv-tx" data-i18n="nav_health">Horse Health</span></button>
 <button class="nav-btn" data-dash-group="horses" id="nav-movement" onclick="showDashPage('movement',this)"><span class="nv-ic" aria-hidden="true">🦶</span><span class="nv-tx" data-i18n="nav_movement">Movement</span></button>
 <button class="nav-btn" data-dash-group="horses" id="nav-breeding" onclick="showDashPage('breeding',this)"><span class="nv-ic" aria-hidden="true">🔬</span><span class="nv-tx" data-i18n="nav_breeding">Breeding</span></button>
-<button class="nav-btn" data-dash-group="horses" id="nav-paddocks" onclick="showDashPage('paddocks',this)"><span class="nv-ic" aria-hidden="true">🌿</span><span class="nv-tx" data-i18n="nav_paddocks">Paddocks</span></button>
 <button class="nav-btn" data-dash-group="horses" id="nav-bran" onclick="showDashPage('bran',this)"><span class="nv-ic" aria-hidden="true">🌾</span><span class="nv-tx" data-i18n="nav_bran">Bran</span></button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office" onclick="showDashPage('show-office',this)"><span class="nv-ic" aria-hidden="true">🏆</span><span class="nv-tx" data-i18n="nav_show_office">Overview</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office" onclick="showDashPage('show-office',this)"><span class="nv-ic" aria-hidden="true">🏆</span><span class="nv-tx" data-i18n="nav_shows">Shows</span></button>
 <button class="nav-btn" data-dash-group="showoffice" id="nav-competitions" onclick="showDashPage('competitions',this)"><span class="nv-ic" aria-hidden="true">🏅</span><span class="nv-tx" data-i18n="nav_competitions">Competitions</span></button>
 <button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-classes" onclick="showDashPage('show-office-classes',this)"><span class="nv-ic" aria-hidden="true">🏇</span><span class="nv-tx" data-i18n="nav_show_office_classes">Classes</span></button>
 <button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-entries" onclick="showDashPage('show-office-entries',this)"><span class="nv-ic" aria-hidden="true">👥</span><span class="nv-tx" data-i18n="nav_show_office_entries">Entries</span></button>
 <button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-judge" onclick="showDashPage('show-office-judge',this)"><span class="nv-ic" aria-hidden="true">⚖️</span><span class="nv-tx" data-i18n="nav_show_office_judge">Judge Panel</span></button>
 <button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-results" onclick="showDashPage('show-office-results',this)"><span class="nv-ic" aria-hidden="true">📊</span><span class="nv-tx" data-i18n="nav_show_office_results">Live Results</span></button>
-<button class="nav-btn" data-dash-group="management" id="nav-users" onclick="showDashPage('users',this)"><span class="nv-ic" aria-hidden="true">👥</span><span class="nv-tx" data-i18n="nav_users">Users &amp; Permissions</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-users" onclick="showDashPage('users',this)"><span class="nv-ic" aria-hidden="true">⚙️</span><span class="nv-tx" data-i18n="nav_settings">Settings</span></button>
 <button class="nav-btn" data-dash-group="management" id="nav-notifications" onclick="showDashPage('notifications',this)"><span class="nv-ic" aria-hidden="true">🔔</span><span class="nv-tx" data-i18n="nav_notifications">Notifications</span></button>
 <button class="nav-btn" data-dash-group="management" id="nav-audit" onclick="showDashPage('audit',this)"><span class="nv-ic" aria-hidden="true">📝</span><span class="nv-tx" data-i18n="nav_audit">Audit Log</span></button>
 <button class="nav-btn" data-dash-group="management" id="nav-tools" onclick="showDashPage('tools',this)"><span class="nv-ic" aria-hidden="true">🛠️</span><span class="nv-tx" data-i18n="nav_tools">Tools</span></button>
@@ -1413,40 +1412,41 @@
 <div class="modal-overlay hidden" id="modalOverlay" onclick="if(event.target===this)closeModal()">
 <div class="modal"><div class="modal-title"><span id="modalTitle">Edit</span><button class="modal-close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div>
 </div>
-<script src="src/components/dialogs/dialogs.js?v=20261202-4550"></script>
-<script src="src/components/i18n-dom/i18n-dom.js?v=20261202-4550"></script>
-<script src="src/core/events.js?v=20261202-4550"></script>
-<script src="src/core/config.js?v=20261202-4550"></script>
-<script src="src/core/store.js?v=20261202-4550"></script>
-<script src="src/services/supabase-runtime.js?v=20261202-4550"></script>
-<script src="src/services/backup-runtime.js?v=20261202-4550"></script>
-<script src="src/modules/show-office/competition-service.js?v=20261202-4550"></script>
-<script src="src/modules/show-office/class-service.js?v=20261202-4550"></script>
-<script src="src/modules/show-office/entry-service.js?v=20261202-4550"></script>
-<script src="src/modules/show-office/judging-service.js?v=20261202-4550"></script>
-<script src="src/modules/show-office/scoring-forms.js?v=20261202-4550"></script>
-<script src="src/modules/show-office/course-designer.js?v=20261202-4550"></script>
-<script src="src/modules/show-office/show-office-module-service.js?v=20261202-4550"></script>
-<script src="src/modules/horses/horse-service.js?v=20261202-4550"></script>
-<script src="src/modules/health/health-service.js?v=20261202-4550"></script>
-<script src="src/modules/timeline/timeline-service.js?v=20261202-4550"></script>
-<script src="src/modules/horses/profile/overview-panel.js?v=20261202-4550"></script>
-<script src="src/modules/horses/profile/medical-panel.js?v=20261202-4550"></script>
-<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261202-4550"></script>
-<script src="src/modules/horses/profile/care-panel.js?v=20261202-4550"></script>
-<script src="src/modules/horses/profile/timeline-panel.js?v=20261202-4550"></script>
-<script src="src/modules/horses/profile/profile-shell.js?v=20261202-4550"></script>
-<script src="src/modules/health/movement-log.js?v=20261202-4550"></script>
-<script src="src/modules/paddocks/paddock-board.js?v=20261202-4550"></script>
-<script src="src/modules/feed/bran-stock.js?v=20261202-4550"></script>
-<script src="app-core.js?v=20261202-4550"></script>
-<script src="app-branding.js?v=20261202-4550"></script>
-<script src="show-office.js?v=20261202-4550"></script>
-<script src="judge-panel.js?v=20261202-4550"></script>
-<script src="live-results.js?v=20261202-4550"></script>
-<script src="horse-health.js?v=20261202-4550"></script>
-<script src="member-portal.js?v=20261202-4550"></script>
-<script src="src/components/header/header-system.js?v=20261202-4550"></script>
-<script src="src/components/table-cards/table-cards.js?v=20261202-4550"></script>
+<script src="src/components/dialogs/dialogs.js?v=20261202-4560"></script>
+<script src="src/components/i18n-dom/i18n-dom.js?v=20261202-4560"></script>
+<script src="src/core/events.js?v=20261202-4560"></script>
+<script src="src/core/config.js?v=20261202-4560"></script>
+<script src="src/core/store.js?v=20261202-4560"></script>
+<script src="src/services/supabase-runtime.js?v=20261202-4560"></script>
+<script src="src/services/backup-runtime.js?v=20261202-4560"></script>
+<script src="src/modules/show-office/competition-service.js?v=20261202-4560"></script>
+<script src="src/modules/show-office/class-service.js?v=20261202-4560"></script>
+<script src="src/modules/show-office/entry-service.js?v=20261202-4560"></script>
+<script src="src/modules/show-office/judging-service.js?v=20261202-4560"></script>
+<script src="src/modules/show-office/scoring-forms.js?v=20261202-4560"></script>
+<script src="src/modules/show-office/course-designer.js?v=20261202-4560"></script>
+<script src="src/modules/show-office/show-office-module-service.js?v=20261202-4560"></script>
+<script src="src/modules/horses/horse-service.js?v=20261202-4560"></script>
+<script src="src/modules/health/health-service.js?v=20261202-4560"></script>
+<script src="src/modules/timeline/timeline-service.js?v=20261202-4560"></script>
+<script src="src/modules/horses/profile/overview-panel.js?v=20261202-4560"></script>
+<script src="src/modules/horses/profile/medical-panel.js?v=20261202-4560"></script>
+<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261202-4560"></script>
+<script src="src/modules/horses/profile/care-panel.js?v=20261202-4560"></script>
+<script src="src/modules/horses/profile/timeline-panel.js?v=20261202-4560"></script>
+<script src="src/modules/horses/profile/profile-shell.js?v=20261202-4560"></script>
+<script src="src/modules/health/movement-log.js?v=20261202-4560"></script>
+<script src="src/modules/paddocks/paddock-board.js?v=20261202-4560"></script>
+<script src="src/modules/feed/bran-stock.js?v=20261202-4560"></script>
+<script src="app-core.js?v=20261202-4560"></script>
+<script src="src/modules/finance/reports-tools.js?v=20261202-4560"></script>
+<script src="app-branding.js?v=20261202-4560"></script>
+<script src="show-office.js?v=20261202-4560"></script>
+<script src="judge-panel.js?v=20261202-4560"></script>
+<script src="live-results.js?v=20261202-4560"></script>
+<script src="horse-health.js?v=20261202-4560"></script>
+<script src="member-portal.js?v=20261202-4560"></script>
+<script src="src/components/header/header-system.js?v=20261202-4560"></script>
+<script src="src/components/table-cards/table-cards.js?v=20261202-4560"></script>
 </body>
 </html>

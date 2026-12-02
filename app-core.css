@@ -631,3 +631,6 @@ html[dir="rtl"] .instructor-session-card::before{inset:0 0 0 auto}
   #ownerPortal .info-grid{grid-template-columns:1fr!important}
   .capacity-icon{display:none}
 }
+/* Icons use the system colour-emoji font first: on Windows "Segoe UI" claims some
+   emoji (🗓️ 🧾 📋) and drew them as empty boxes in the tabs (v4.56.0). */
+.nv-ic,html[lang="ar"] .nv-ic{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif!important}
