@@ -149,7 +149,7 @@
   }
   async function editStable(){
     const t=T();
-    const value=prompt(t.stableBags,num(data&&data.stable_monthly_bags));
+    const value=await ccePrompt(t.stableBags,num(data&&data.stable_monthly_bags));
     if(value===null)return;
     const bags=Number(value);
     if(!(bags>=0)){alert(t.qtyInvalid);return;}

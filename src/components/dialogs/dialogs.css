@@ -15,3 +15,4 @@ body.member-authenticated #cceToastHost{bottom:calc(84px + env(safe-area-inset-b
 .cce-dialog-cancel{background:var(--surface,#fff);color:var(--ink,#1E2B4A)}
 .cce-dialog-ok{background:var(--navy,#1E2B4A);color:#fff;border-color:var(--navy,#1E2B4A)!important}
 .cce-dialog-ok.is-danger{background:var(--red,#C0392B);border-color:var(--red,#C0392B)!important}
+.cce-dialog-input{width:100%;min-height:44px;margin:-6px 0 16px;padding:8px 12px;border:1px solid var(--line,#E6DECD);border-radius:12px;font:600 15px 'Cairo',system-ui,sans-serif;background:var(--page,#FCFAF4);color:var(--ink,#1E2B4A);box-sizing:border-box}

@@ -1511,13 +1511,13 @@ async function payExpenseInstallment(expenseId,instId){
   const instRem=installmentRemaining(inst);
   const expRem=calcRemaining(r);
   if(instRem<=0.0004){alert('This installment is already paid.');return;}
-  const amtRaw=prompt('Payment amount BD',Math.min(instRem,expRem).toFixed(3));
+  const amtRaw=await ccePrompt('Payment amount BD',Math.min(instRem,expRem).toFixed(3));
   if(amtRaw===null)return;
   const amount=money3(amtRaw);
   if(amount<=0){alert('Payment amount must be greater than zero.');return;}
   if(amount-instRem>0.0004){alert('Payment cannot be greater than installment remaining.');return;}
   if(amount-expRem>0.0004){alert('Payment cannot be greater than expense remaining.');return;}
-  const date=prompt('Payment date',todayISOForInstallment());
+  const date=await ccePrompt('Payment date',todayISOForInstallment());
   if(date===null)return;
   const payDate=(date||todayISOForInstallment()).trim();
   inst.payments.push({date:payDate,amount,note:''});
@@ -1612,13 +1612,13 @@ async function editExpenseInstallment(expenseId,instId){
   const meta=expenseMeta(r);
   const rows=expenseInstallments(r);
   const inst=rows.find(i=>String(i.id)===String(instId));if(!inst)return;
-  const due=prompt('Due date',inst.due_date||'');if(due===null)return;
-  const amountRaw=prompt('Installment amount BD',moneyNum(inst.amount).toFixed(3));if(amountRaw===null)return;
+  const due=await ccePrompt('Due date',inst.due_date||'');if(due===null)return;
+  const amountRaw=await ccePrompt('Installment amount BD',moneyNum(inst.amount).toFixed(3));if(amountRaw===null)return;
   const amount=money3(amountRaw);
   const paid=installmentPaid(inst);
   if(amount<=0){alert('Installment amount must be greater than zero.');return;}
   if(amount-paid < -0.0004){alert('Installment amount cannot be less than already paid amount.');return;}
-  const note=prompt('Note',inst.note||'');if(note===null)return;
+  const note=await ccePrompt('Note',inst.note||'');if(note===null)return;
   inst.due_date=(due||'').trim();inst.amount=amount;inst.note=(note||'').trim();
   const planRemaining=rows.reduce((s,i)=>s+installmentRemaining(i),0);
   if(planRemaining-calcRemaining(r)>0.0004){alert('Installment plan cannot exceed expense remaining by '+BD(planRemaining-calcRemaining(r))+'.');return;}
@@ -1724,12 +1724,12 @@ function findContactForIncome(r){
   if(m) return waPhone(m[1]);
   return null;
 }
-function sendWhatsAppReminder(id){
+async function sendWhatsAppReminder(id){
   const r=income.find(x=>String(x.id)===String(id));
   if(!r){alert('Record not found');return;}
   let phone=findContactForIncome(r);
   if(!phone){
-    const entered=prompt('No phone found for "'+(r.customer_name||'')+'".\nEnter WhatsApp number (e.g. 39001234):');
+    const entered=await ccePrompt('No phone found for "'+(r.customer_name||'')+'".\nEnter WhatsApp number (e.g. 39001234):');
     if(!entered) return;
     phone=waPhone(entered);
     if(!phone){alert('Invalid phone number');return;}
@@ -1820,12 +1820,12 @@ function startWaBroadcast(){
     <div style="max-height:50vh;overflow-y:auto">${rows}</div>
     <div class="btn-row" style="margin-top:10px"><button class="btn" style="background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A)" onclick="closeModal()">Done</button></div>`);
 }
-function waSendGroup(i){
+async function waSendGroup(i){
   const g=window._waGroups&&window._waGroups[i];
   if(!g)return;
   let phone=g.phone;
   if(!phone){
-    const entered=prompt('Enter WhatsApp number for '+g.name+' (e.g. 39001234):');
+    const entered=await ccePrompt('Enter WhatsApp number for '+g.name+' (e.g. 39001234):');
     if(!entered)return;
     phone=waPhone(entered);
     if(!phone){alert('Invalid phone number');return;}
@@ -3171,10 +3171,10 @@ async function markPaid(t,id,amt){
   }catch(e){showError('Error',e);}
 }
 
-function sendWhatsAppThanks(r,amount){
+async function sendWhatsAppThanks(r,amount){
   let phone=findContactForIncome(r);
   if(!phone){
-    const entered=prompt('Enter WhatsApp number (e.g. 39001234):');
+    const entered=await ccePrompt('Enter WhatsApp number (e.g. 39001234):');
     if(!entered)return;
     phone=waPhone(entered);
     if(!phone){alert('Invalid phone number');return;}
@@ -5269,7 +5269,7 @@ function receiptHtml(r,mode='receipt'){
   </div>`;
 }
 function printReceipt(id){const r=income.find(x=>String(x.id)===String(id));if(!r)return;const w=window.open('','_blank');w.document.write('<html><head><title>'+receiptNo(r)+'</title></head><body>'+receiptHtml(r)+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();}
-function whatsappReceipt(id){const r=income.find(x=>String(x.id)===String(id));if(!r)return;let phone=findContactForIncome(r);if(!phone){const entered=prompt('Enter WhatsApp number (e.g. 39001234):');if(!entered)return;phone=waPhone(entered);}if(!phone){alert('Invalid phone number');return;}const total=moneyNum(r.amount_bd),paid=moneyNum(r.paid_bd),rem=Math.max(0,total-paid);const msg='🐴 *Country Club Equestrian*\nReceipt: '+receiptNo(r)+'\nCustomer: '+(r.customer_name||'—')+'\nService: '+(r.activity||'—')+(r.horse_name?' — '+r.horse_name:'')+'\nTotal: '+BD(total)+'\nPaid: '+BD(paid)+'\nRemaining: '+BD(rem)+'\nThank you 🙏';window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');}
+async function whatsappReceipt(id){const r=income.find(x=>String(x.id)===String(id));if(!r)return;let phone=findContactForIncome(r);if(!phone){const entered=await ccePrompt('Enter WhatsApp number (e.g. 39001234):');if(!entered)return;phone=waPhone(entered);}if(!phone){alert('Invalid phone number');return;}const total=moneyNum(r.amount_bd),paid=moneyNum(r.paid_bd),rem=Math.max(0,total-paid);const msg='🐴 *Country Club Equestrian*\nReceipt: '+receiptNo(r)+'\nCustomer: '+(r.customer_name||'—')+'\nService: '+(r.activity||'—')+(r.horse_name?' — '+r.horse_name:'')+'\nTotal: '+BD(total)+'\nPaid: '+BD(paid)+'\nRemaining: '+BD(rem)+'\nThank you 🙏';window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');}
 function renderReceipts(){
   const el=document.getElementById('receiptsTable'); if(!el)return;
   const q=(document.getElementById('receiptSearch')?.value||'').toLowerCase(); const st=document.getElementById('receiptStatusFilter')?.value||'';
@@ -5277,8 +5277,8 @@ function renderReceipts(){
   if(!rows.length){el.innerHTML='<p style="color:var(--muted);padding:12px">No receipts found</p>';return;}
   el.innerHTML='<table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Horse</th><th>Service</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Actions</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><strong>${receiptNo(r)}</strong></td><td>${fmt(r.date)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td>${esc(r.activity||'—')}</td><td>${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td>${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="printReceipt(${r.id})">Print/PDF</button> <button class="action-btn" style="background:#25D366;color:#fff" onclick="whatsappReceipt(${r.id})">WhatsApp</button></td></tr>`).join('')+'</tbody></table>';
 }
-function openCustomerStatement(){
-  const name=prompt('Customer name contains:'); if(!name)return;
+async function openCustomerStatement(){
+  const name=await ccePrompt('Customer name contains:'); if(!name)return;
   const rows=income.filter(r=>(r.customer_name||'').toLowerCase().includes(name.toLowerCase())).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   if(!rows.length){alert('No records found');return;}
   const total=rows.reduce((s,r)=>s+moneyNum(r.amount_bd),0), paid=rows.reduce((s,r)=>s+moneyNum(r.paid_bd),0), rem=Math.max(0,total-paid);
@@ -5399,7 +5399,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4540', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4550', {scope:'./'})
       .then(reg => {
 
         reg.update();
