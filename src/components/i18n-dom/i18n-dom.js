@@ -73,6 +73,76 @@
     'Trash Container': 'حاوية نفايات', 'Leading': 'قيادة', 'Rent': 'إيجار', 'Others': 'أخرى', 'Feed': 'علف', 'Training': 'تدريب',
     // Shared labels used inside "Label: value"
     'Gross': 'الإجمالي', 'Stable': 'الإسطبل', 'Next': 'التالي', 'Unplanned': 'غير مخطط', 'Over planned': 'أكثر من المخطط',
+    // Horses
+    'Add New Horse': 'إضافة خيل جديد', 'Stable No': 'رقم الإسطبل', 'Owner': 'المالك', 'Contact': 'التواصل', 'Sex': 'الجنس',
+    'Stallion': 'فحل', 'Mare': 'فرس', 'Gelding': 'مخصي', 'Color': 'اللون', 'Breed': 'السلالة', 'Livery BD/month': 'الإيواء د.ب/شهر',
+    'Available': 'متاح', 'Out': 'خارج', 'Sold': 'مباع', 'Dead': 'نافق', 'Start Date': 'تاريخ البداية', 'End Date': 'تاريخ النهاية',
+    'Microchip': 'الشريحة', '15 digits': '15 رقم', 'All microchips': 'كل الشرائح', 'Missing microchip': 'بدون شريحة',
+    'No microchip': 'بدون شريحة', 'Check microchip': 'راجع الشريحة', 'No microchip number on file': 'ما في رقم شريحة مسجل',
+    'Operational status — click to change': 'الحالة التشغيلية، اضغط للتغيير', 'Operational status': 'الحالة التشغيلية',
+    'Health Profile': 'الملف الصحي', 'Print Livery Contract': 'طباعة عقد الإيواء', 'Delete': 'حذف', 'End': 'انتهى',
+    'Healthy': 'سليم', 'Injured': 'مصاب', 'Under Treatment': 'تحت العلاج', 'Under treatment': 'تحت العلاج', 'Pregnant': 'حامل',
+    'Resting': 'راحة', 'Critical': 'حرج', 'Observation': 'مراقبة', 'Vaccination': 'تطعيم', 'Isolation': 'عزل',
+    'Horse Profile': 'ملف الخيل', 'Edit Horse': 'تعديل الخيل', 'Owner Email': 'بريد المالك', 'Owner ID / Passport': 'هوية / جواز المالك',
+    'Birth Date': 'تاريخ الميلاد', 'Birth date': 'تاريخ الميلاد', 'Date of Birth': 'تاريخ الميلاد', 'Passport': 'الجواز',
+    'Farrier Date': 'تاريخ البيطار', 'Deworm Date': 'تاريخ الديدان', 'Vaccine Date': 'تاريخ التطعيم', 'Teeth Date': 'تاريخ الأسنان',
+    'Med Date': 'تاريخ الدواء', 'Vaccine Dr': 'طبيب التطعيم', 'Farrier Name': 'اسم البيطار', 'Farrier Frequency (weeks)': 'دورة البيطار (أسابيع)',
+    'Farrier Share': 'حصة البيطار', 'Livery Type': 'نوع الإيواء', 'Livery Notes': 'ملاحظات الإيواء', 'AC Livery BD': 'إيواء مكيف د.ب',
+    'Monthly Stabling Price (BD)': 'سعر الإيواء الشهري (د.ب)', 'Boarding Plan': 'خطة الإيواء', 'Boarding Days': 'أيام الإيواء',
+    'Feed Selection': 'اختيار العلف', 'Extra Care Add-ons': 'خدمات رعاية إضافية', 'Long-Term Lease Active': 'إيجار طويل فعّال',
+    'Lease Start Date': 'بداية الإيجار', 'Lessee Name': 'اسم المستأجر', 'Lessee Mobile': 'جوال المستأجر', 'Lessee CPR': 'الرقم الشخصي للمستأجر',
+    'Lessee Address': 'عنوان المستأجر', 'Agreement Date': 'تاريخ الاتفاقية', 'Save Changes': 'حفظ التغييرات',
+    // Health
+    'Stable Management Pro': 'إدارة الإسطبل', 'Horse Health & Care': 'صحة الخيل والعناية',
+    'Health status, medical history, vaccinations, treatments and upcoming care in one place.': 'الحالة الصحية والتاريخ الطبي والتطعيمات والعلاجات والرعاية القادمة في مكان واحد.',
+    'Refresh Health': 'تحديث الصحة', 'Active horses': 'الخيل النشطة', 'Injured / Critical': 'مصاب / حرج', 'Pregnant mares': 'أفراس حوامل',
+    'Attention required': 'يحتاج انتباه', 'Horse profiles': 'ملفات الخيل', 'Open a horse to manage its health file': 'افتح الخيل لإدارة ملفه الصحي',
+    'All health statuses': 'كل الحالات الصحية', 'No active diagnosis': 'لا يوجد تشخيص حالي', 'No upcoming care': 'لا توجد رعاية قادمة',
+    'No urgent health alerts.': 'لا توجد تنبيهات صحية عاجلة.', 'Medical records': 'السجلات الطبية', 'Vaccinations': 'التطعيمات',
+    'Care tasks & alerts': 'مهام الرعاية والتنبيهات', 'Health status': 'الحالة الصحية', 'Health score': 'مؤشر الصحة', 'Allergies': 'الحساسية',
+    'Current medication': 'الأدوية الحالية', 'Diagnosis': 'التشخيص', 'Diagnosis / current condition': 'التشخيص / الحالة الحالية',
+    'Last dental': 'آخر أسنان', 'Last farrier': 'آخر بيطار', 'Last vaccine': 'آخر تطعيم', 'Next review': 'المراجعة القادمة',
+    'Pregnant since': 'حامل منذ', 'Expected foaling': 'الولادة المتوقعة', 'Medical notes': 'ملاحظات طبية', 'Veterinarian': 'الطبيب البيطري',
+    'Treatment': 'العلاج', 'Medication': 'الدواء', 'Severity': 'الشدة', 'Priority': 'الأولوية', 'Assigned to': 'مسند إلى', 'Due date': 'تاريخ الاستحقاق',
+    'Title': 'العنوان', 'Vaccine name': 'اسم التطعيم', 'Administered date': 'تاريخ الإعطاء', 'Batch number': 'رقم التشغيلة',
+    'Next dose after (days)': 'الجرعة التالية بعد (أيام)', 'Next dose name': 'اسم الجرعة التالية', 'After dose': 'بعد الجرعة',
+    'Schedule dose': 'جدولة الجرعة', 'Next dose': 'الجرعة التالية', 'Add record': 'إضافة سجل', 'Add task': 'إضافة مهمة',
+    'Add vaccination': 'إضافة تطعيم', 'Add medical record': 'إضافة سجل طبي', 'Add care task': 'إضافة مهمة رعاية',
+    'Save health profile': 'حفظ الملف الصحي', 'Save record': 'حفظ السجل', 'Save task': 'حفظ المهمة', 'Save vaccination': 'حفظ التطعيم',
+    'No care tasks yet.': 'لا توجد مهام رعاية بعد.', 'No medical records yet.': 'لا توجد سجلات طبية بعد.', 'No vaccination records yet.': 'لا توجد تطعيمات بعد.',
+    'Injuries, treatments, veterinary visits and procedures.': 'الإصابات والعلاجات وزيارات البيطري والإجراءات.',
+    'Completed, upcoming and overdue vaccine doses.': 'جرعات التطعيم المنتهية والقادمة والمتأخرة.',
+    'Veterinary reviews, medications, farrier, dental and observations.': 'مراجعات البيطري والأدوية والبيطار والأسنان والملاحظات.',
+    'The timeline will appear as records are added.': 'يظهر الخط الزمني مع إضافة السجلات.', 'Complete': 'إنهاء', 'Close': 'إغلاق',
+    'Overview': 'نظرة عامة', 'Medical': 'طبي', 'Care & Alerts': 'الرعاية والتنبيهات', 'Movement': 'الحركة', 'Timeline': 'الخط الزمني',
+    'Low': 'منخفض', 'Moderate': 'متوسط', 'High': 'مرتفع', 'Farrier visit': 'زيارة بيطار', 'Deworming': 'ديدان', 'Dental': 'أسنان',
+    'Treatment course': 'كورس علاج', 'Imported from horse record': 'منقول من سجل الخيل', 'Legacy deworming': 'ديدان (سجل قديم)',
+    'Legacy deworming summary': 'ملخص الديدان (سجل قديم)', 'Breed not recorded': 'السلالة غير مسجلة', 'Sex not recorded': 'الجنس غير مسجل',
+    'Optional notes...': 'ملاحظات اختيارية...',
+    // Breeding
+    'Add Breeding Record': 'إضافة سجل تلقيح', 'Edit Breeding': 'تعديل التلقيح', 'Mare Name': 'اسم الفرس', 'Mare Breed': 'سلالة الفرس',
+    'Stallion Name': 'اسم الفحل', 'Stallion Breed': 'سلالة الفحل', 'Mobile': 'الجوال', 'Phone': 'الهاتف',
+    // Operations
+    'Search name or horse...': 'ابحث بالاسم أو الخيل...', 'All Types': 'كل الأنواع', 'Hack Rides': 'جولات', 'Hack Ride': 'جولة',
+    'Training Packages': 'باقات التدريب', 'Lease': 'إيجار', 'Requested': 'مطلوب', 'Confirmed': 'مؤكد', 'Scheduled': 'مجدول',
+    'Completed': 'مكتمل', 'Cancelled': 'ملغي', 'Rejected': 'مرفوض', 'Legacy': 'قديم', 'Payment': 'الدفع', 'Package / Notes': 'الباقة / ملاحظات',
+    'Booking, Training & Livery Requests': 'طلبات الحجز والتدريب والإيواء', 'All Dates': 'كل التواريخ', 'Day': 'يوم', 'Week': 'أسبوع',
+    'All': 'الكل', 'Done': 'منتهية', 'Today': 'اليوم', 'Add Session': 'إضافة حصة', 'Edit Session': 'تعديل حصة', 'Save Session': 'حفظ الحصة',
+    'Mark Done': 'تسجيل كمنتهية', 'From Income': 'من الدخل', 'Activity': 'النشاط', 'Package': 'الباقة', 'Sessions': 'الحصص',
+    'Package (cycles)': 'الباقة (دورات)', 'Package Price (BD)': 'سعر الباقة (د.ب)', 'Standard Package': 'الباقة العادية',
+    'Selected session slots': 'مواعيد الحصص المختارة', 'Assign Instructor & Schedule Package': 'تعيين مدرب وجدولة الباقة',
+    'Training Payment — 50/50 Split': 'دفعة تدريب، تقسيم 50/50', 'Confirm Payment & Split': 'تأكيد الدفع والتقسيم',
+    'Gross payment': 'إجمالي الدفعة', 'Instructor receiving the 50% share': 'المدرب المستلم لحصة 50%',
+    'Optional for non-training sessions.': 'اختياري للحصص غير التدريبية.', 'Add Note': 'إضافة ملاحظة', 'Save Note': 'حفظ الملاحظة',
+    'Protected Rider Safety Details': 'بيانات سلامة الفارس المحمية', 'Health / Safety Notes': 'ملاحظات الصحة / السلامة',
+    'Emergency Contact': 'جهة اتصال للطوارئ', 'Personal ID': 'الرقم الشخصي', 'CPR': 'الرقم الشخصي', 'Address': 'العنوان', 'Full Name': 'الاسم الكامل',
+    'Restricted information — access is recorded in the audit log.': 'معلومات محمية، والاطلاع عليها يُسجَّل في سجل التدقيق.',
+    'Lunging / Free': 'لنج / حر', 'Session': 'حصة', 'CCE Session': 'حصة النادي', 'Trainer Name': 'اسم المدرب',
+    'Manage Instructors': 'إدارة المدربين', 'Add Instructor': 'إضافة مدرب', 'Edit Instructor': 'تعديل مدرب', 'Active': 'نشط', 'Inactive': 'غير نشط',
+    'Instructor share': 'حصة المدرب', 'Password protected': 'محمي بكلمة مرور', 'Reset Password': 'تغيير كلمة المرور', 'Deactivate': 'إيقاف', 'Activate': 'تفعيل',
+    'Password': 'كلمة المرور', 'New Password': 'كلمة المرور الجديدة', 'Confirm Password': 'تأكيد كلمة المرور', 'Save Password': 'حفظ كلمة المرور',
+    'Instructor name...': 'اسم المدرب...', 'Enter password...': 'اكتب كلمة المرور...', 'New password': 'كلمة المرور الجديدة', 'Repeat password': 'أعد كلمة المرور',
+    'No instructors added yet': 'لا يوجد مدربين بعد', 'Customer:': 'العميل:',
     'Search...': 'بحث...', 'Search customer, horse, service...': 'ابحث بالعميل أو الخيل أو الخدمة...', 'Name...': 'الاسم...',
     // Months (period picker, chart, comparisons)
     'Jan': 'يناير', 'Feb': 'فبراير', 'Mar': 'مارس', 'Apr': 'أبريل', 'May': 'مايو', 'Jun': 'يونيو', 'Jul': 'يوليو', 'Aug': 'أغسطس',
@@ -88,7 +158,8 @@
 
   // Cells that are otherwise left alone may hold one of these words only.
   const CELL_WORDS = new Set(['Paid', 'Pending', 'Partial', 'Unpaid', 'Income', 'Expense', 'Hack', 'Lesson', 'Livery', 'Breeding', 'Bran', 'Salary',
-    'Wood Shavings', 'Hay', 'Sand', 'Maintenance', 'Farrier', 'Medicant', 'Trash Container', 'Leading', 'Rent', 'Others', 'Feed', 'Training']);
+    'Wood Shavings', 'Hay', 'Sand', 'Maintenance', 'Farrier', 'Medicant', 'Trash Container', 'Leading', 'Rent', 'Others', 'Feed', 'Training', 'Requested', 'Confirmed', 'Scheduled', 'Completed', 'Cancelled', 'Rejected', 'Done', 'Active', 'Inactive',
+    'Available', 'Out', 'Sold', 'Dead', 'Healthy', 'Injured', 'Under Treatment', 'Pregnant', 'Resting', 'Critical', 'Stallion', 'Mare', 'Gelding']);
 
   // Messages shown in toasts and confirm dialogs.
   const MESSAGES = [
@@ -115,8 +186,10 @@
     [/^Error: (.+)$/s, (m) => 'خطأ: ' + m[1]]
   ];
 
+  const DAYS = { Sun: 'الأحد', Mon: 'الاثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس', Fri: 'الجمعة', Sat: 'السبت' };
+
   const ar = () => (typeof currentLang !== 'undefined' ? currentLang : document.documentElement.lang) === 'ar';
-  const LEAD = /^[\s -⯿←-⇿️‍\u{1F000}-\u{1FAFF}&#;✓✕▼▲]*/u;
+  const LEAD = /^[\s+\uFF0B\u2000-\u2BFF\u2190-\u21FF\uFE0F\u200D\u{1F000}-\u{1FAFF}&#;✓✕▼▲]*/u;
 
   // Translate one phrase: keep leading emoji/space, trailing " *" or ":".
   function phrase(text) {
@@ -132,6 +205,25 @@
     // "Plan (3)"
     const pc = core.match(/^([A-Za-z][A-Za-z ]*?) \((\d+)\)$/);
     if (pc && DICT[pc[1]]) return lead + DICT[pc[1]] + ' (' + pc[2] + ')' + tail;
+    // Counts, schedule lines and dates
+    const SPECIAL = [
+      [/^(\d+) alerts?$/, m => m[1] + ' تنبيه'],
+      [/^(\d+) visits?$/, m => m[1] + ' زيارة'],
+      [/^(\d+) sessions? this month$/, m => m[1] + ' حصة هذا الشهر'],
+      [/^(\d+) done$/, m => m[1] + ' منتهية'],
+      [/^Stable (\S+)$/, m => 'إسطبل ' + m[1]],
+      [/^Microchip not (\d+) digits(?: \((\d+)\))?$/, m => 'الشريحة ليست ' + m[1] + ' رقم' + (m[2] ? ' (' + m[2] + ')' : '')],
+      [/^Microchip (\S+) is not (\d+) digits$/, m => 'الشريحة ' + m[1] + ' ليست ' + m[2] + ' رقم'],
+      [/^Training booking #(\d+)$/, m => 'حجز تدريب #' + m[1]],
+      [/^(\d+) Sessions Package$/, m => 'باقة ' + m[1] + ' حصص'],
+      [/^Session (\d+) of (\d+)$/, m => 'الحصة ' + m[1] + ' من ' + m[2]],
+      [/^moved to end \(missed (\S+), not counted\)$/, m => 'نُقلت للنهاية (فاتت ' + m[1] + '، ما تنحسب)'],
+      [/^Day (\d+)$/, m => 'اليوم ' + m[1]],
+      [/^All Dates — (.+)$/, m => 'كل التواريخ — ' + (DICT[m[1]] || m[1])],
+      [/^(\d\d?:\d\d) (.+)$/, m => DICT[m[2]] ? m[1] + ' ' + DICT[m[2]] : null],
+      [/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\d+) ([A-Za-z]+) (\d{4})$/, m => DAYS[m[1]] + ' ' + m[2] + ' ' + (DICT[m[3]] || m[3]) + ' ' + m[4]]
+    ];
+    for (const [re, fn] of SPECIAL) { const m = core.match(re); if (m) { const r = fn(m); if (r) return lead + r + tail; } }
     // "vs 1–2 Nov: +5%" (numbers kept left-to-right inside the Arabic line)
     const vs = core.match(/^vs (.+?)(?:: (.+))?$/s);
     if (vs) {

@@ -2879,7 +2879,7 @@ async function viewBookingSafety(bookingRequestId){
 
 // Owner access is managed through unified member accounts; legacy horse passwords are no longer edited here.
 
-function openModal(t,b){document.getElementById('modalTitle').textContent=t;document.getElementById('modalBody').innerHTML=b;document.getElementById('modalOverlay').classList.remove('hidden');}
+function openModal(t,b){document.getElementById('modalTitle').textContent=String(t??'').replace(/&#(\d+);/g,(m,n)=>String.fromCodePoint(+n));document.getElementById('modalBody').innerHTML=b;document.getElementById('modalOverlay').classList.remove('hidden');}
 function closeModal(){document.getElementById('modalOverlay').classList.add('hidden');}
 function hOpts(sel=''){return horses.map(h=>h.horse_name).filter(Boolean).sort().map(n=>'<option value="'+escAttr(n)+'" '+(n===sel?'selected':'')+'>'+esc(n)+'</option>').join('');}
 function editIncome(id){
@@ -5399,7 +5399,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4530', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4540', {scope:'./'})
       .then(reg => {
 
         reg.update();
