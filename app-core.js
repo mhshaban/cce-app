@@ -335,6 +335,7 @@ function showDashPage(id, btn) {
   if(id==='bran'&&window.CCE&&CCE.bran) CCE.bran.open(document.getElementById('branBoard'));
   if(id==='movement'&&window.CCE&&CCE.movement) CCE.movement.open(document.getElementById('movementBoard'));
   if(id==='tools') renderToolsPanel();
+  if(id==='audit') loadServerAudit();
   if(id==='show-office'&&typeof renderShowOfficeDashboard==='function') renderShowOfficeDashboard();
   if(id==='competitions'&&typeof renderCompetitions==='function') renderCompetitions();
   if(id==='show-office-classes'&&typeof renderShowOfficeClasses==='function') renderShowOfficeClasses();
@@ -564,11 +565,34 @@ function auditSummary(e){
   const name=after.customer_name||after.horse_name||after.supplier||after.name||after.mare_name||before.customer_name||before.horse_name||before.supplier||before.name||before.mare_name||'';
   return name?esc(name):'—';
 }
+// The audit log is read from the audit_logs table (every device, every
+// user). The browser copy is only a fallback for offline use and for entries
+// written moments ago that the server list has not picked up yet.
+let auditServerRows=null, auditServerError='';
+async function loadServerAudit(){
+  try{
+    const rows=await sbGet('audit_logs','select=id,ts,actor,action,table_name,record_id,before_data,after_data&order=ts.desc&limit=500');
+    auditServerRows=(rows||[]).map(r=>({ts:r.ts,actor:r.actor,action:r.action,table_name:r.table_name,record_id:r.record_id,before:r.before_data,after:r.after_data}));
+    auditServerError='';
+  }catch(e){auditServerRows=null;auditServerError='Showing this browser only: the server log could not be read.';}
+  renderAuditLog();
+}
+function auditRows(){
+  const local=readAuditLog();
+  if(!auditServerRows)return local;
+  const newest=auditServerRows.length?Date.parse(auditServerRows[0].ts):0;
+  const key=e=>[e.ts,e.table_name,e.record_id,e.action].join('|');
+  const seen=new Set(auditServerRows.map(key));
+  const fresh=local.filter(e=>Date.parse(e.ts)>newest-60000&&!seen.has(key(e)));
+  return [...fresh,...auditServerRows].sort((a,b)=>Date.parse(b.ts)-Date.parse(a.ts));
+}
 function renderAuditLog(){
   const el=document.getElementById('auditTable'); if(!el)return;
   const q=(document.getElementById('auditSearch')?.value||'').toLowerCase();
   const ac=document.getElementById('auditActionFilter')?.value||'';
-  let rows=readAuditLog();
+  const note=document.getElementById('auditSourceNote');
+  if(note)note.textContent=auditServerRows?`Latest ${auditServerRows.length} changes from the server, from all devices and users.`:(auditServerError||'Loading the server log…');
+  let rows=auditRows();
   rows=rows.filter(e=>(!ac||e.action===ac)&&(!q||[e.actor,e.action,e.table_name,e.record_id,auditSummary(e)].join(' ').toLowerCase().includes(q)));
   if(!rows.length){el.innerHTML='<p style="color:var(--muted);padding:12px">No audit entries yet</p>';return;}
   el.innerHTML='<table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Table</th><th>Record</th><th>Summary</th></tr></thead><tbody>'+rows.slice(0,200).map(e=>`<tr><td>${new Date(e.ts).toLocaleString('en-GB')}</td><td>${esc(e.actor)}</td><td><span class="badge ${e.action==='delete'?'badge-red':e.action==='create'?'badge-green':'badge-amber'}">${esc(e.action)}</span></td><td>${esc(e.table_name)}</td><td>${esc(e.record_id)}</td><td>${auditSummary(e)}</td></tr>`).join('')+'</tbody></table>';
@@ -2515,17 +2539,24 @@ function buildAlerts(){
         type:overdue||event.priority==='Urgent'?'red':'amber',icon:event.event_type==='Farrier'?'🔧':'✚',
         title:`${overdue?'Overdue':'Due soon'}: ${event.title||event.event_type} — ${horse.horse_name||'Unknown'}`,
         desc:`${event.event_type} · ${fmt(event.due_date)}${event.assigned_to?' · '+event.assigned_to:''}`,
+        group:`${overdue?'Overdue':'Due soon'}: ${event.event_type}`,horse:horse.horse_name||'Unknown',
         action:healthDestination(horse)
       });
     });
+    // A horse whose next farrier/vaccine/... is already booked as an open
+    // health event is covered by that event's own alert above; the
+    // "last date + interval" reminder would only repeat it.
+    const FIELD_EVENT={farrier_date:'Farrier',deworm_date:'Deworming',vaccine_date:'Vaccination',teeth_date:'Dental'};
+    const scheduled=new Set(visibleHealthEvents.filter(e=>!['Completed','Cancelled'].includes(e.status)).map(e=>String(e.horse_id)+'|'+e.event_type));
     myHorses.forEach(h=>{
       const name=h.horse_name||'Unknown';
       const destination=isOwner?openOwner:()=>openAdmin('horses');
       const dateAlert=(field,daysLimit,type,icon,title,extra='')=>{
         if(!h[field])return;
+        if(scheduled.has(String(h.id)+'|'+FIELD_EVENT[field]))return;
         const d=new Date(h[field]);d.setHours(0,0,0,0);
         const days=Math.floor((today-d)/(1000*60*60*24));
-        if(days>daysLimit)alerts.push({type,icon,title:`${title} — ${name}`,desc:`Last: ${fmt(h[field])} (${days} days ago)${extra}`,action:destination});
+        if(days>daysLimit)alerts.push({type,icon,title:`${title} — ${name}`,desc:`Last: ${fmt(h[field])} (${days} days ago)${extra}`,group:title,horse:name,days,action:destination});
       };
       dateAlert('farrier_date',30,'red','🔧','Farrier overdue',h.farrier_name?' · '+h.farrier_name:'');
       dateAlert('deworm_date',90,'amber','◉','Deworming overdue');
@@ -2537,7 +2568,7 @@ function buildAlerts(){
       if(!h.deworm_date)missing.push('Deworming');
       if(!h.vaccine_date)missing.push('Vaccine');
       if(!h.teeth_date)missing.push('Teeth');
-      if(missing.length)alerts.push({type:'amber',icon:'!',title:`Missing health dates — ${name}`,desc:missing.join(' · '),action:destination});
+      if(missing.length)alerts.push({type:'amber',icon:'!',title:`Missing health dates — ${name}`,desc:missing.join(' · '),group:'Missing health dates',horse:name+' ('+missing.join(', ')+')',action:destination});
     });
   }
 
@@ -2550,10 +2581,14 @@ function buildAlerts(){
     }
   }
 
-  const actionableCount=alerts.reduce((sum,alert)=>sum+(Number(alert.count)||1),0);
+  // The bell number counts what needs action now: red items (overdue,
+  // critical) and blue ones (requests waiting). Amber reminders are listed
+  // but not counted, so the number stays meaningful.
+  const actionableCount=alerts.filter(a=>a.type==='red'||a.type==='blue').reduce((sum,alert)=>sum+(Number(alert.count)||1),0);
+  groupAlerts(alerts,summaryLines);
   count.textContent=String(actionableCount);
   bell.setAttribute('aria-label',`Notifications: ${actionableCount}`);
-  bell.classList.toggle('has-alerts',alerts.length>0);
+  bell.classList.toggle('has-alerts',actionableCount>0);
   if(!alerts.length){
     list.innerHTML='<div style="padding:20px;text-align:center;color:var(--green);font-weight:700">✓ All clear — no alerts!</div>';
     window._alertActions=[];
@@ -2569,6 +2604,34 @@ function buildAlerts(){
       </div>
     </div>`).join('');
   window._alertActions=alerts.map(a=>a.action);
+}
+
+// Per-horse reminders of the same kind become one line ("Farrier overdue —
+// 14 horses") listing the horses, most overdue first. Red groups come first.
+function groupAlerts(alerts,summaryLines){
+  const groups=new Map();
+  const out=[];
+  alerts.forEach(a=>{
+    if(!a.group){out.push(a);return;}
+    if(!groups.has(a.group)){groups.set(a.group,[]);out.push({__group:a.group});}
+    groups.get(a.group).push(a);
+  });
+  const merged=out.map(item=>{
+    if(!item.__group)return item;
+    const members=groups.get(item.__group);
+    if(members.length===1)return members[0];
+    members.sort((x,y)=>(y.days||0)-(x.days||0));
+    const first=members[0];
+    return {
+      type:members.some(m=>m.type==='red')?'red':first.type,icon:first.icon,
+      title:`${item.__group} — ${members.length} horses`,
+      desc:summaryLines(members,m=>m.horse+(m.days?` · ${m.days} days`:''),8),
+      count:members.length,action:first.action
+    };
+  });
+  const rank={red:0,blue:1,amber:2};
+  merged.sort((a,b)=>(rank[a.type]??3)-(rank[b.type]??3));
+  alerts.splice(0,alerts.length,...merged);
 }
 
 function handleAlertClick(i){
@@ -5335,7 +5398,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4510', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4520', {scope:'./'})
       .then(reg => {
 
         reg.update();
