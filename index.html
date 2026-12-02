@@ -33,6 +33,7 @@
 <link href="src/modules/health/movement-log.css?v=20261202-4490" rel="stylesheet"/>
 <link href="src/components/header/header-system.css?v=20261202-4490" rel="stylesheet"/>
 <link href="src/styles/theme.css?v=20261202-4490" rel="stylesheet"/>
+<link href="src/styles/phone-layout.css?v=20261202-4490" rel="stylesheet"/>
 </head>
 <body class="page-home">
 <div aria-hidden="true" class="cce-top-tint"></div>
@@ -52,12 +53,13 @@
 <button class="sync-btn hidden" data-i18n="backup" id="backupBtn" onclick="downloadBackup()" style="background:#1E7D4E">Backup</button>
 <button class="sync-btn hidden" data-i18n="logout" id="logoutAdminBtn" onclick="logoutAdmin()" style="background:#C0392B">Logout</button>
 <button class="sync-btn hidden" data-i18n="logout" id="logoutOwnerBtn" onclick="logoutOwner()" style="background:#C0392B">Logout</button>
+<button class="sync-btn cce-lang-btn" id="langBtn" onclick="togglePublicLanguage()" type="button">ع</button>
 <button class="home-btn hidden" id="backBtn" onclick="goHome()">Home</button>
 <span class="overdue-badge hidden" id="overdueBadge" onclick="showDashPage('overdue',null)" style="display:none !important;">⚠️ <span id="overdueCount">0</span></span>
 <button aria-controls="alertsPanel" aria-expanded="false" aria-label="Notifications: 0" class="alert-bell hidden" id="alertBell" onclick="toggleAlertsPanel()" type="button"><span class="alert-bell-badge" id="alertBellCount">0</span></button>
 </div>
 <div class="header-brand">
-<div><div class="header-title">Country Club Equestrian</div><div class="header-sub" id="headerSub">Dashboard</div></div>
+<div><div class="header-title" data-i18n="hdrTitle">Country Club Equestrian</div><div class="header-sub" id="headerSub">Dashboard</div></div>
 <img alt="Country Club Equestrian" src="icons/logo-transparent.png"/>
 </div>
 </div>
@@ -964,38 +966,38 @@
 <div class="app-page" id="page-dashboard">
 <div class="dash-nav-wrap" id="dashNav">
 <div aria-label="Dashboard groups" class="nav-groups" id="dashGroupNav">
-<button class="nav-group-btn active" id="dash-group-finance" onclick="showDashGroup('finance')">💰 Finance</button>
-<button class="nav-group-btn" id="dash-group-operations" onclick="showDashGroup('operations')">🗓️ Operations</button>
-<button class="nav-group-btn" id="dash-group-horses" onclick="showDashGroup('horses')">🐴 Horses</button>
-<button class="nav-group-btn" id="dash-group-showoffice" onclick="showDashGroup('showoffice')">🏆 Show Office</button>
-<button class="nav-group-btn" id="dash-group-management" onclick="showDashGroup('management')">⚙️ Management</button>
+<button class="nav-group-btn active" id="dash-group-finance" onclick="showDashGroup('finance')"><span class="nv-ic" aria-hidden="true">💰</span><span class="nv-tx" data-i18n="grp_finance">Finance</span></button>
+<button class="nav-group-btn" id="dash-group-operations" onclick="showDashGroup('operations')"><span class="nv-ic" aria-hidden="true">🗓️</span><span class="nv-tx" data-i18n="grp_operations">Operations</span></button>
+<button class="nav-group-btn" id="dash-group-horses" onclick="showDashGroup('horses')"><span class="nv-ic" aria-hidden="true">🐴</span><span class="nv-tx" data-i18n="grp_horses">Horses</span></button>
+<button class="nav-group-btn" id="dash-group-showoffice" onclick="showDashGroup('showoffice')"><span class="nv-ic" aria-hidden="true">🏆</span><span class="nv-tx" data-i18n="grp_showoffice">Show Office</span></button>
+<button class="nav-group-btn" id="dash-group-management" onclick="showDashGroup('management')"><span class="nv-ic" aria-hidden="true">⚙️</span><span class="nv-tx" data-i18n="grp_management">Management</span></button>
 </div>
 <div aria-label="Dashboard section tabs" class="nav nav-subtabs" id="dashSubNav">
-<button class="nav-btn active" data-dash-group="finance" id="nav-dashboard" onclick="showDashPage('dashboard',this)">📊 Dashboard</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-income" onclick="showDashPage('income',this)">💰 Income</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-expenses" onclick="showDashPage('expenses',this)">💸 Expenses</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-overdue" onclick="showDashPage('overdue',this)">⚠️ Overdue</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-receipts" onclick="showDashPage('receipts',this)">🧾 Receipts</button>
-<button class="nav-btn" data-dash-group="finance" id="nav-reports" onclick="showDashPage('reports',this)">📈 Reports</button>
-<button class="nav-btn" data-dash-group="operations" id="nav-bookings" onclick="showDashPage('bookings',this)">📋 Bookings</button>
-<button class="nav-btn" data-dash-group="operations" id="nav-schedule" onclick="showDashPage('schedule',this)">📅 Schedule</button>
-<button class="nav-btn" data-dash-group="operations" id="nav-instructors" onclick="showDashPage('instructors',this)">🎓 Instructors</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-horses" onclick="showDashPage('horses',this)">🐴 Horses</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-health" onclick="showDashPage('health',this)">🩺 Horse Health</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-movement" onclick="showDashPage('movement',this)">🦶 Movement</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-breeding" onclick="showDashPage('breeding',this)">🔬 Breeding</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-paddocks" onclick="showDashPage('paddocks',this)">🌿 Paddocks</button>
-<button class="nav-btn" data-dash-group="horses" id="nav-bran" onclick="showDashPage('bran',this)">🌾 Bran</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office" onclick="showDashPage('show-office',this)">🏆 Overview</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-competitions" onclick="showDashPage('competitions',this)">🏅 Competitions</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-classes" onclick="showDashPage('show-office-classes',this)">🏇 Classes</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-entries" onclick="showDashPage('show-office-entries',this)">👥 Entries</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-judge" onclick="showDashPage('show-office-judge',this)">⚖️ Judge Panel</button>
-<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-results" onclick="showDashPage('show-office-results',this)">📊 Live Results</button>
-<button class="nav-btn" data-dash-group="management" id="nav-users" onclick="showDashPage('users',this)">👥 Users &amp; Permissions</button>
-<button class="nav-btn" data-dash-group="management" id="nav-notifications" onclick="showDashPage('notifications',this)">🔔 Notifications</button>
-<button class="nav-btn" data-dash-group="management" id="nav-audit" onclick="showDashPage('audit',this)">📝 Audit Log</button>
-<button class="nav-btn" data-dash-group="management" id="nav-tools" onclick="showDashPage('tools',this)">🛠️ Tools</button>
+<button class="nav-btn active" data-dash-group="finance" id="nav-dashboard" onclick="showDashPage('dashboard',this)"><span class="nv-ic" aria-hidden="true">📊</span><span class="nv-tx" data-i18n="nav_dashboard">Dashboard</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-income" onclick="showDashPage('income',this)"><span class="nv-ic" aria-hidden="true">💰</span><span class="nv-tx" data-i18n="nav_income">Income</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-expenses" onclick="showDashPage('expenses',this)"><span class="nv-ic" aria-hidden="true">💸</span><span class="nv-tx" data-i18n="nav_expenses">Expenses</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-overdue" onclick="showDashPage('overdue',this)"><span class="nv-ic" aria-hidden="true">⚠️</span><span class="nv-tx" data-i18n="nav_overdue">Overdue</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-receipts" onclick="showDashPage('receipts',this)"><span class="nv-ic" aria-hidden="true">🧾</span><span class="nv-tx" data-i18n="nav_receipts">Receipts</span></button>
+<button class="nav-btn" data-dash-group="finance" id="nav-reports" onclick="showDashPage('reports',this)"><span class="nv-ic" aria-hidden="true">📈</span><span class="nv-tx" data-i18n="nav_reports">Reports</span></button>
+<button class="nav-btn" data-dash-group="operations" id="nav-bookings" onclick="showDashPage('bookings',this)"><span class="nv-ic" aria-hidden="true">📋</span><span class="nv-tx" data-i18n="nav_bookings">Bookings</span></button>
+<button class="nav-btn" data-dash-group="operations" id="nav-schedule" onclick="showDashPage('schedule',this)"><span class="nv-ic" aria-hidden="true">📅</span><span class="nv-tx" data-i18n="nav_schedule">Schedule</span></button>
+<button class="nav-btn" data-dash-group="operations" id="nav-instructors" onclick="showDashPage('instructors',this)"><span class="nv-ic" aria-hidden="true">🎓</span><span class="nv-tx" data-i18n="nav_instructors">Instructors</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-horses" onclick="showDashPage('horses',this)"><span class="nv-ic" aria-hidden="true">🐴</span><span class="nv-tx" data-i18n="nav_horses">Horses</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-health" onclick="showDashPage('health',this)"><span class="nv-ic" aria-hidden="true">🩺</span><span class="nv-tx" data-i18n="nav_health">Horse Health</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-movement" onclick="showDashPage('movement',this)"><span class="nv-ic" aria-hidden="true">🦶</span><span class="nv-tx" data-i18n="nav_movement">Movement</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-breeding" onclick="showDashPage('breeding',this)"><span class="nv-ic" aria-hidden="true">🔬</span><span class="nv-tx" data-i18n="nav_breeding">Breeding</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-paddocks" onclick="showDashPage('paddocks',this)"><span class="nv-ic" aria-hidden="true">🌿</span><span class="nv-tx" data-i18n="nav_paddocks">Paddocks</span></button>
+<button class="nav-btn" data-dash-group="horses" id="nav-bran" onclick="showDashPage('bran',this)"><span class="nv-ic" aria-hidden="true">🌾</span><span class="nv-tx" data-i18n="nav_bran">Bran</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office" onclick="showDashPage('show-office',this)"><span class="nv-ic" aria-hidden="true">🏆</span><span class="nv-tx" data-i18n="nav_show_office">Overview</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-competitions" onclick="showDashPage('competitions',this)"><span class="nv-ic" aria-hidden="true">🏅</span><span class="nv-tx" data-i18n="nav_competitions">Competitions</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-classes" onclick="showDashPage('show-office-classes',this)"><span class="nv-ic" aria-hidden="true">🏇</span><span class="nv-tx" data-i18n="nav_show_office_classes">Classes</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-entries" onclick="showDashPage('show-office-entries',this)"><span class="nv-ic" aria-hidden="true">👥</span><span class="nv-tx" data-i18n="nav_show_office_entries">Entries</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-judge" onclick="showDashPage('show-office-judge',this)"><span class="nv-ic" aria-hidden="true">⚖️</span><span class="nv-tx" data-i18n="nav_show_office_judge">Judge Panel</span></button>
+<button class="nav-btn" data-dash-group="showoffice" id="nav-show-office-results" onclick="showDashPage('show-office-results',this)"><span class="nv-ic" aria-hidden="true">📊</span><span class="nv-tx" data-i18n="nav_show_office_results">Live Results</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-users" onclick="showDashPage('users',this)"><span class="nv-ic" aria-hidden="true">👥</span><span class="nv-tx" data-i18n="nav_users">Users &amp; Permissions</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-notifications" onclick="showDashPage('notifications',this)"><span class="nv-ic" aria-hidden="true">🔔</span><span class="nv-tx" data-i18n="nav_notifications">Notifications</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-audit" onclick="showDashPage('audit',this)"><span class="nv-ic" aria-hidden="true">📝</span><span class="nv-tx" data-i18n="nav_audit">Audit Log</span></button>
+<button class="nav-btn" data-dash-group="management" id="nav-tools" onclick="showDashPage('tools',this)"><span class="nv-ic" aria-hidden="true">🛠️</span><span class="nv-tx" data-i18n="nav_tools">Tools</span></button>
 </div>
 </div>
 <div class="content">
@@ -1004,7 +1006,7 @@
 <div style="font-size:32px">⚠️</div>
 <div><div style="font-weight:700;font-size:16px">Overdue Payments</div><div id="overdueText" style="font-size:13px;opacity:.9"></div></div>
 </div>
-<div class="card" style="padding:12px 16px;margin-bottom:14px">
+<div class="card dash-period-card" style="padding:12px 16px;margin-bottom:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <strong style="color:var(--ink,#1E2B4A);font-size:14px">📅 Dashboard Period</strong>
 <select id="dashYearFilter" onchange="buildDash()" style="padding:8px 10px;border:1px solid var(--line,#E3D9C6);border-radius:8px;background:var(--surface,#fff);min-width:120px"><option value="">All Years</option></select>
@@ -1013,13 +1015,14 @@
 <span id="dashPeriodNote" style="margin-left:auto;color:var(--muted);font-size:12px"></span>
 </div>
 </div>
+<div class="dash-hero" id="dashHero"></div>
 <div class="stats-grid" id="statsGrid"></div>
 <div class="card"><div class="card-title">📅 Monthly Stable Revenue vs Expenses</div><div class="bar-chart" id="barChart"></div><div class="chart-legend"><span><span class="legend-dot" style="background:var(--green)"></span>Stable Revenue</span><span><span class="legend-dot" style="background:var(--red)"></span>Expenses</span></div></div>
 <div class="two-col">
 <div class="card"><div class="card-title">🏷️ Stable Revenue by Activity</div><div id="actPie"></div></div>
 <div class="card"><div class="card-title">💸 Expenses by Category</div><div id="expPie"></div></div>
 </div>
-<div class="card"><div class="card-title">📋 Recent Financial Activity (Last 10)</div><div class="tbl-wrap" id="recentInc"></div></div>
+<div class="card dash-recent-card"><div class="card-title">📋 Recent Financial Activity (Last 10)</div><div class="tbl-wrap" id="recentInc"></div></div>
 <div id="dashOverdueSummary" class="hidden"></div>
 </div>
 <div class="section" id="page-show-office">

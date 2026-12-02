@@ -1690,9 +1690,9 @@ test('all app assets use the v4.49.0 cache key',()=>{
 test('one theme file holds the brand colours and dark mode',()=>{
   const html=read('index.html');
   const theme=read('src/styles/theme.css');
-  // theme.css loads after every other stylesheet so its tokens win
+  // theme.css loads after every other stylesheet (only the phone layout, which uses its tokens, follows it)
   const links=[...html.matchAll(/<link href="([^"]+\.css)[^"]*"/g)].map(m=>m[1]);
-  assert.equal(links.at(-1),'src/styles/theme.css');
+  assert.deepEqual(links.slice(-2),['src/styles/theme.css','src/styles/phone-layout.css']);
   assert.match(html,/name="color-scheme"/);
   assert.match(theme,/--navy:#1E2B4A/);
   assert.match(theme,/--gold:#C9A24C/);
@@ -1705,6 +1705,30 @@ test('one theme file holds the brand colours and dark mode',()=>{
     assert.ok(!/#1A2744/i.test(css),f+' still has #1A2744');
     assert.ok(!/#C8923A/i.test(css),f+' still has #C8923A');
   }
+});
+
+test('phone layout: bottom tab bar, pill sub-tabs, Arabic menu names and finance summary',()=>{
+  const html=read('index.html');
+  const core=read('app-core.js');
+  const css=read('src/styles/phone-layout.css');
+  // every section and sub-tab label is translatable
+  for(const g of ['finance','operations','horses','showoffice','management']){
+    assert.match(html,new RegExp('data-i18n="grp_'+g+'"'));
+    assert.match(core,new RegExp('grp_'+g+":'"));
+  }
+  const subs=[...html.matchAll(/data-i18n="(nav_[a-z_]+)"/g)].map(m=>m[1]);
+  assert.equal(subs.length,25);
+  for(const k of subs) assert.equal((core.match(new RegExp('\\b'+k+":'",'g'))||[]).length,2,k+' needs en + ar');
+  assert.match(core,/grp_finance:'المالية'/);
+  // language switch in the workspace header
+  assert.match(html,/id="langBtn" onclick="togglePublicLanguage\(\)"/);
+  // finance summary card
+  assert.match(html,/<div class="dash-hero" id="dashHero"><\/div>/);
+  assert.match(core,/function renderDashHero\(d\)/);
+  assert.match(core,/renderDashHero\(\{[^}]*full:canSeeFinancialSummary\}\)/);
+  // the bottom bar stays under modals (overlay z-index 500)
+  assert.match(css,/#dashGroupNav\.nav-groups\{[^}]*position:fixed!important[^}]*z-index:95!important/);
+  assert.match(css,/@media \(max-width:700px\)/);
 });
 
 test('Dashboard lives under Finance as its first sub-tab',()=>{

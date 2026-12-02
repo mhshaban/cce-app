@@ -1,0 +1,134 @@
+/* CCE StableOS phone layout (v4.49.0).
+   Loaded after theme.css. On phones the member workspace becomes:
+   a one-line header, a row of pill sub-tabs, and a bottom tab bar
+   for the five sections. Colours come from theme.css tokens only. */
+
+/* Language button: only inside the member workspace */
+#globalHeader #langBtn{display:none!important}
+body.member-authenticated #globalHeader #langBtn{display:inline-flex!important}
+
+/* Finance summary card (all widths) */
+.dash-hero{display:grid;gap:10px;margin-bottom:14px}
+.dash-hero:empty{display:none}
+.dash-hero-period b{font-size:18px;font-weight:800;color:var(--ink)}
+.dash-hero-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.dash-hero-card small{color:var(--muted);font-size:12px;font-weight:700}
+.dash-hero-value{font-size:30px;font-weight:800;direction:ltr;text-align:end;margin-top:2px}
+.dash-hero-value.pos{color:var(--green)}.dash-hero-value.neg{color:var(--red)}
+.dash-hero-row{display:flex;gap:8px;margin-top:10px}
+.dash-hero-row>div{flex:1;background:var(--page);border-radius:12px;padding:8px 10px}
+.dash-hero-row i,.dash-kpi i{font-style:normal;font-size:11px;color:var(--muted);font-weight:700;display:block}
+.dash-hero-row strong{display:block;font-size:15px;direction:ltr;text-align:end;color:var(--ink)}
+.dash-hero-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dash-kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.dash-kpi strong{display:block;font-size:19px;font-weight:800;direction:ltr;text-align:end}
+.dash-kpi.warn strong{color:var(--gold)}.dash-kpi.neg strong{color:var(--red)}
+.dash-moves h3{font-size:14px;font-weight:800;margin:4px 0 8px;color:var(--ink)}
+.dash-move{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.dash-move-ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:color-mix(in srgb,var(--gold) 18%,var(--surface));display:grid;place-items:center;font-size:16px}
+.dash-move-tx{flex:1;min-width:0}
+.dash-move-tx strong{display:block;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-move-tx small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash-move em{font-style:normal;font-weight:800;direction:ltr;white-space:nowrap}
+.dash-move em.in{color:var(--green)}.dash-move em.out{color:var(--red)}
+.dash-move-empty{color:var(--muted);padding:8px 2px}
+@media (min-width:701px){
+  .dash-hero{grid-template-columns:2fr 1fr;align-items:stretch}
+  .dash-hero-period{grid-column:1/-1}
+  .dash-hero-kpis{grid-template-columns:1fr}
+  .dash-moves{display:none}
+}
+
+@media (max-width:700px){
+  /* One-line header on the page colour */
+  html body.member-authenticated #globalHeader.cce-workspace-header{
+    background:var(--page)!important;background-color:var(--page)!important;background-image:none!important;
+    color:var(--ink)!important;box-shadow:none!important;border:0!important;
+    grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions"!important;
+    align-items:center!important;gap:8px!important;padding-bottom:8px!important;padding-left:16px!important;padding-right:16px!important;
+  }
+  body.member-authenticated #globalHeader .cce-header-brand{
+    grid-area:brand!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+    display:flex!important;flex-direction:row-reverse!important;justify-content:flex-end!important;align-items:center!important;gap:10px!important;min-width:0!important
+  }
+  body.member-authenticated #globalHeader .cce-header-brand img{width:38px!important;height:38px!important;filter:none!important}
+  body.member-authenticated #globalHeader .cce-header-brand .header-title{font-size:16px!important;font-weight:800!important;color:var(--ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.member-authenticated #globalHeader .cce-header-brand .header-sub{font-size:11px!important;font-weight:700!important;color:var(--gold)!important}
+  body.member-authenticated #globalHeader .cce-header-actions{grid-area:actions!important;width:auto!important;justify-content:flex-end!important;gap:6px!important}
+  body.member-authenticated #globalHeader .cce-header-user{display:none!important}
+  body.member-authenticated #globalHeader .cce-header-action,
+  body.member-authenticated #globalHeader .cce-header-bell{
+    flex:0 0 36px!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;
+    border-radius:12px!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important
+  }
+  body.member-authenticated #globalHeader .cce-header-action[data-action-tone="danger"]{color:var(--red)!important}
+  body.member-authenticated #globalHeader .cce-header-action-icon{width:18px!important;height:18px!important}
+  body.member-authenticated #globalHeader .cce-header-action-icon svg{stroke:currentColor!important}
+
+  /* Sub-tabs: one scrolling row of pills under the header */
+  html body.member-authenticated .dash-nav-wrap{
+    position:sticky!important;top:0!important;z-index:90!important;padding:0!important;
+    background:var(--page)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+  }
+  html body.member-authenticated .nav-subtabs{
+    display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;margin:0!important;
+    padding:10px 16px!important;background:transparent!important;border:0!important;border-radius:0!important;scrollbar-width:none
+  }
+  html body.member-authenticated .nav-subtabs::-webkit-scrollbar{display:none}
+  html body.member-authenticated .nav-subtabs .nav-btn{
+    flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:0!important;
+    padding:7px 14px!important;border-radius:999px!important;font-size:13px!important;font-weight:700!important;
+    background:transparent!important;border:0!important;color:var(--muted)!important;box-shadow:none!important
+  }
+  html body.member-authenticated .nav-subtabs .nav-btn.active{background:var(--gold)!important;color:#1E2B4A!important}
+  html body.member-authenticated .nav-subtabs .nv-ic{display:none}
+
+  /* Bottom tab bar for the five sections */
+  html body.member-authenticated #dashGroupNav.nav-groups{
+    position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:95!important;
+    display:flex!important;flex-wrap:nowrap!important;overflow:visible!important;gap:0!important;margin:0!important;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))!important;
+    background:var(--surface)!important;border-top:1px solid var(--line)!important;box-shadow:0 -4px 16px rgba(15,22,38,.06)!important
+  }
+  html body.member-authenticated #dashGroupNav .nav-group-btn{
+    flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:0!important;
+    flex-direction:column;align-items:center;justify-content:center;gap:2px;display:flex;
+    padding:4px 2px!important;border:0!important;border-radius:10px!important;background:transparent!important;box-shadow:none!important;transform:none!important;
+    color:var(--muted)!important;font-size:10.5px!important;font-weight:700!important;white-space:nowrap
+  }
+  html body.member-authenticated #dashGroupNav .nav-group-btn .nv-ic{font-size:20px;line-height:1.2;filter:grayscale(1) opacity(.65)}
+  html body.member-authenticated #dashGroupNav .nav-group-btn.active{color:var(--gold)!important;background:transparent!important}
+  html body.member-authenticated #dashGroupNav .nav-group-btn.active .nv-ic{filter:none}
+  html body.member-authenticated #page-dashboard{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+
+  /* Finance dashboard: the list replaces the wide table on phones */
+  #page-main-dashboard .dash-recent-card{display:none}
+}
+
+@media (max-width:700px){
+  /* Fewer header buttons so the club name fits: Home lives in the bottom bar's world */
+  body.member-authenticated #globalHeader #backBtn{display:none!important}
+  body.member-authenticated #globalHeader .cce-header-action,
+  body.member-authenticated #globalHeader .cce-header-bell{flex-basis:34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important}
+  body.member-authenticated #globalHeader .cce-header-brand .header-title{font-size:15px!important}
+
+  /* Period picker: one compact row of pills, title comes from the summary */
+  #page-main-dashboard .dash-period-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:8px!important}
+  #page-main-dashboard .dash-period-card>div{flex-wrap:nowrap!important;gap:6px!important}
+  #page-main-dashboard .dash-period-card strong,#page-main-dashboard .dash-period-card #dashPeriodNote{display:none!important}
+  #page-main-dashboard .dash-period-card select{flex:1 1 0;min-width:0!important;width:auto!important;height:34px!important;min-height:34px!important;padding:4px 12px!important;border-radius:999px!important;font-size:12px!important}
+  #page-main-dashboard .dash-period-card .action-btn{height:34px;padding:4px 12px!important;border-radius:999px!important;font-size:12px!important}
+}
+
+@media (max-width:700px){
+  html body.member-authenticated #globalHeader.cce-workspace-header .cce-header-action,
+  html body.member-authenticated #globalHeader.cce-workspace-header .cce-header-bell{background:var(--surface)!important;background-image:none!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+  html body.member-authenticated #globalHeader.cce-workspace-header .cce-header-action[data-action-tone="danger"]{color:var(--red)!important}
+}
+@media screen and (max-width:700px) and (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body.member-authenticated #globalHeader .cce-header-brand img{filter:brightness(0) invert(1) opacity(.92)!important}
+}
+@media (max-width:700px){
+  html body.member-authenticated #globalHeader #logoutAdminBtn,
+  html body.member-authenticated #globalHeader #logoutOwnerBtn{background:var(--surface)!important;color:var(--red)!important;border:1px solid var(--line)!important}
+}

@@ -13,6 +13,12 @@ const CCE_I18N={
   en:{
     backHome:'← Home',refresh:'🔄 Refresh',backup:'💾 Backup',logout:'🔓 Logout',alerts:'🔔 Alerts',
     page_home:'Bahrain · Country Club Equestrian',page_booking:'Book a Horse Ride',page_training:'Training Packages',page_livery:'Livery Booking',page_lease:'Horse Lease',page_owner:'Owner Portal',page_instructor:'Instructor Portal',page_staff:'Staff Portal',page_admin:'Member Login',page_dashboard:'Dashboard',
+    hdrTitle:'Country Club Equestrian',grp_finance:'Finance',grp_operations:'Operations',grp_horses:'Horses',grp_showoffice:'Show Office',grp_management:'Management',
+    nav_dashboard:'Dashboard',nav_income:'Income',nav_expenses:'Expenses',nav_overdue:'Overdue',nav_receipts:'Receipts',nav_reports:'Reports',nav_bookings:'Bookings',nav_schedule:'Schedule',nav_instructors:'Instructors',
+    nav_horses:'Horses',nav_health:'Horse Health',nav_movement:'Movement',nav_breeding:'Breeding',nav_paddocks:'Paddocks',nav_bran:'Bran',
+    nav_show_office:'Overview',nav_competitions:'Competitions',nav_show_office_classes:'Classes',nav_show_office_entries:'Entries',nav_show_office_judge:'Judge Panel',nav_show_office_results:'Live Results',
+    nav_users:'Users & Permissions',nav_notifications:'Notifications',nav_audit:'Audit Log',nav_tools:'Tools',
+    dashNetProfit:'Stable net profit',dashCollected:'Income collected',dashPaidExp:'Expenses paid',dashPendingInc:'Pending income',dashUnpaidExp:'Unpaid expenses',dashRecent:'Recent activity',dashAllTime:'All time',dashNoRecords:'No records',language:'العربية',
     dash_dashboard:'Dashboard',dash_income:'Income',dash_expenses:'Expenses',dash_overdue:'Overdue',dash_horses:'Horses',dash_breeding:'Breeding',dash_bookings:'Bookings',dash_notifications:'Notifications',dash_schedule:'Schedule',dash_instructors:'Instructors',
     homeTrainingTitle:'Horse Riding Training',homeTrainingSub:'Private and group sessions for beginners and advanced riders',registerNow:'🎯 Register Now',
     homeRidesTitle:'Hack Rides',homeRidesSub:'Enjoyable rides on our beautiful horses',bookNow:'🐴 Book Now',
@@ -55,6 +61,12 @@ const CCE_I18N={
   ar:{
     backHome:'← الرئيسية',refresh:'🔄 تحديث',backup:'💾 نسخة احتياطية',logout:'🔓 تسجيل الخروج',alerts:'🔔 التنبيهات',
     page_home:'البحرين · نادي الريف للفروسية',page_booking:'حجز جولة ركوب الخيل',page_training:'باقات التدريب',page_livery:'حجز إيواء الخيل',page_lease:'إيجار طويل الأمد',page_owner:'بوابة المالك',page_instructor:'بوابة المدرب',page_staff:'بوابة الطاقم',page_admin:'دخول الأعضاء',page_dashboard:'لوحة التحكم',
+    hdrTitle:'نادي الريف للفروسية',grp_finance:'المالية',grp_operations:'العمليات',grp_horses:'الخيل',grp_showoffice:'البطولات',grp_management:'الإدارة',
+    nav_dashboard:'الملخص',nav_income:'الدخل',nav_expenses:'المصروفات',nav_overdue:'المتأخرات',nav_receipts:'الإيصالات',nav_reports:'التقارير',nav_bookings:'الحجوزات',nav_schedule:'الجدول',nav_instructors:'المدربون',
+    nav_horses:'الخيل',nav_health:'صحة الخيل',nav_movement:'الحركة والعرج',nav_breeding:'التناسل',nav_paddocks:'البادوك',nav_bran:'النخالة',
+    nav_show_office:'نظرة عامة',nav_competitions:'المسابقات',nav_show_office_classes:'الأشواط',nav_show_office_entries:'التسجيلات',nav_show_office_judge:'لجنة التحكيم',nav_show_office_results:'النتائج المباشرة',
+    nav_users:'المستخدمون والصلاحيات',nav_notifications:'التنبيهات',nav_audit:'سجل التعديلات',nav_tools:'الأدوات',
+    dashNetProfit:'صافي ربح الإسطبل',dashCollected:'الدخل المحصّل',dashPaidExp:'المصروفات المدفوعة',dashPendingInc:'دخل معلّق',dashUnpaidExp:'مصروفات غير مدفوعة',dashRecent:'آخر الحركات',dashAllTime:'كل الفترات',dashNoRecords:'لا توجد سجلات',language:'English',
     dash_dashboard:'لوحة التحكم',dash_income:'الإيرادات',dash_expenses:'المصروفات',dash_overdue:'المتأخرات',dash_horses:'الخيل',dash_breeding:'التناسل',dash_bookings:'الحجوزات',dash_notifications:'التنبيهات',dash_schedule:'الجدول',dash_instructors:'المدربون',
     homeTrainingTitle:'تدريب ركوب الخيل',homeTrainingSub:'للمبتدئين والمحترفين — حصص فردية وجماعية',registerNow:'🎯 التسجيل الآن',
     homeRidesTitle:'جولات ركوب الخيل',homeRidesSub:'جولات ممتعة على أجمل الخيول',bookNow:'🐴 احجز الآن',
@@ -119,11 +131,18 @@ function applyLanguage(lang){
   if(window.CCE&&CCE.paddocks)CCE.paddocks.render();
   if(window.CCE&&CCE.bran)CCE.bran.render();
   if(window.CCE&&CCE.movement)CCE.movement.render();
+  if(document.getElementById('dashHero')&&typeof income!=='undefined'&&(income.length||expenses.length))try{buildDash();}catch(e){}
   tagArabicLeafText();
 }
 function updateHeaderLanguage(){
   const headerSub=document.getElementById('headerSub');
-  if(headerSub && typeof currentPage!=='undefined') headerSub.textContent=t('page_'+currentPage);
+  if(headerSub && typeof currentPage!=='undefined'){
+    headerSub.textContent=(currentPage==='dashboard'&&window.cceDashPage)
+      ? t('grp_'+dashGroupForPage(window.cceDashPage))+' · '+t('nav_'+window.cceDashPage.replace(/-/g,'_'))
+      : t('page_'+currentPage);
+  }
+  const langBtn=document.getElementById('langBtn');
+  if(langBtn){langBtn.setAttribute('aria-label',t('language'));langBtn.setAttribute('title',t('language'));}
 }
 function tagArabicLeafText(){
   const arabic=/[\u0600-\u06FF]/;
@@ -289,6 +308,8 @@ function dashGroupForPage(id){
 }
 function updateDashGroupedNav(id){
   const group=dashGroupForPage(id);
+  window.cceDashPage=id;
+  if(typeof updateHeaderLanguage==='function')updateHeaderLanguage();
   document.querySelectorAll('.nav-group-btn').forEach(b=>b.classList.toggle('active',b.id==='dash-group-'+group));
   document.querySelectorAll('#dashSubNav .nav-btn').forEach(b=>{
     const inGroup=b.dataset.dashGroup===group;
@@ -895,6 +916,7 @@ function buildDash(){
   ];
   document.getElementById('statsGrid').innerHTML=stats.map(s=>`<div class="stat-box"><div class="stat-label">${s.l}</div><div class="stat-value" style="color:${s.c}">${s.v}</div></div>`).join('');
   renderDashboardOverdueSummary(canSeeFinancialSummary);
+  renderDashHero({p,hasPeriod,rev,exp,profit,pendInc,pend,incRows,expRows,full:canSeeFinancialSummary});
   const mo={};
   const chartIncome=(p.year&&!p.month)?income.filter(r=>rowMonthKey(r).slice(0,4)===p.year):income;
   const chartExpenses=(p.year&&!p.month)?expenses.filter(r=>rowMonthKey(r).slice(0,4)===p.year):expenses;
@@ -908,6 +930,37 @@ function buildDash(){
   const eM={};expRows.forEach(r=>{const c=normalizeActivityCategory(r.category);eM[c]=(eM[c]||0)+calcPaidExpenseAmount(r);});
   document.getElementById('expPie').innerHTML='<div class="pie-legend">'+Object.entries(eM).sort(([,a],[,b])=>b-a).slice(0,7).map(([k,v],i)=>`<div class="pie-legend-item"><div class="pie-dot" style="background:${PC[i%8]}"></div><span>${esc(k)}</span><span style="margin-left:auto;font-weight:700;color:${PC[i%8]}">${BD(v)}</span></div>`).join('')+'</div>';
   document.getElementById('recentInc').innerHTML=recentFinancialActivityHTML(incRows,expRows,10);
+}
+
+// Summary card at the top of the Finance dashboard: net profit first,
+// then what is still owed both ways, then the latest movements as a list
+// that reads well on a phone (the full table stays below on wide screens).
+function renderDashHero(d){
+  const el=document.getElementById('dashHero');
+  if(!el)return;
+  const ar=currentLang==='ar';
+  const num=v=>(parseFloat(v)||0).toFixed(3);
+  const AR_MONTHS=['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const EN_MONTHS=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+  const period=d.hasPeriod?[(d.p.month?(ar?AR_MONTHS:EN_MONTHS)[parseInt(d.p.month,10)]:''),(d.p.year||'')].filter(Boolean).join(' '):t('dashAllTime');
+  const icon=(isIncome,cat)=>{const c=String(cat||'').toLowerCase();
+    if(/livery|boarding|إيواء/.test(c))return '🏠';if(/feed|bran|hay|علف|نخال/.test(c))return '🌾';
+    if(/vet|med|farrier|بيطر/.test(c))return '🩺';if(/salary|wage|راتب/.test(c))return '👤';
+    return isIncome?'🐴':'🧾';};
+  const rows=recentFinancialActivityRows(d.incRows,d.expRows,5);
+  const list=rows.length?rows.map(item=>{
+    const r=item.row,isIncome=item.kind==='Income';
+    const party=isIncome?r.customer_name:r.supplier;
+    const cat=isIncome?r.activity:r.category;
+    const horse=isIncome?r.horse_name:r.horse;
+    const sub=[cat,horse].filter(Boolean).map(esc).join(' · ');
+    return `<div class="dash-move"><span class="dash-move-ic" aria-hidden="true">${icon(isIncome,cat)}</span><div class="dash-move-tx"><strong>${esc(party||'—')}</strong><small>${sub||'—'}</small></div><em class="${isIncome?'in':'out'}">${isIncome?'+':'−'}${num(r.amount_bd)}</em></div>`;
+  }).join(''):`<p class="dash-move-empty">${t('dashNoRecords')}</p>`;
+  el.innerHTML=`<div class="dash-hero-period"><b>${esc(period)}</b></div>
+<div class="dash-hero-card"><small>${t('dashNetProfit')}</small><div class="dash-hero-value ${d.profit>=0?'pos':'neg'}">${num(d.profit)} BD</div>
+${d.full?`<div class="dash-hero-row"><div><i>${t('dashCollected')}</i><strong>${num(d.rev)}</strong></div><div><i>${t('dashPaidExp')}</i><strong>${num(d.exp)}</strong></div></div>`:''}</div>
+<div class="dash-hero-kpis"><div class="dash-kpi warn"><i>${t('dashPendingInc')}</i><strong>${num(d.pendInc)}</strong></div><div class="dash-kpi neg"><i>${t('dashUnpaidExp')}</i><strong>${num(d.pend)}</strong></div></div>
+<div class="dash-moves"><h3>${t('dashRecent')}</h3>${list}</div>`;
 }
 
 // Read-only summary for roles without dashboard.financial_summary.view
