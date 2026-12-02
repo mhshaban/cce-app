@@ -657,7 +657,7 @@
     const row = selectedEntry();
     const score = scoreFor(row);
     if (!row || !score || !canScore()) return;
-    if (!window.confirm('Reset this score? The action remains in the immutable score history.')) return;
+    if (!await cceConfirm('Reset this score? The action remains in the immutable score history.')) return;
     try {
       await service().resetScore(row.entry_id, selectedPhase, score.row_version);
       resetTimerState();
@@ -670,7 +670,7 @@
 
   window.finalizeShowOfficeClass = async function finalizeShowOfficeClass() {
     if (!selectedClassId || !can('show_office.judging.finalize')) return;
-    if (!window.confirm('Finalize and lock this class? Every entry must have a first-round result.')) return;
+    if (!await cceConfirm('Finalize and lock this class? Every entry must have a first-round result.')) return;
     try {
       await service().finalize(selectedClassId);
       await refreshAfterMutation();
@@ -679,7 +679,7 @@
 
   window.reopenShowOfficeClass = async function reopenShowOfficeClass() {
     if (!selectedClassId || !can('show_office.judging.reopen')) return;
-    if (!window.confirm('Reopen this finalized class for score corrections?')) return;
+    if (!await cceConfirm('Reopen this finalized class for score corrections?')) return;
     try {
       await service().reopen(selectedClassId);
       await refreshAfterMutation();

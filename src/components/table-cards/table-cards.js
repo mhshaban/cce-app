@@ -23,9 +23,12 @@
 
   function cardify(table, amountPrefs) {
     if (table.dataset.cards === '1') return;
-    const heads = Array.from(table.querySelectorAll(':scope > thead > tr > th')).map(th => norm(th.textContent));
+    const ths = Array.from(table.querySelectorAll(':scope > thead > tr > th'));
+    const heads = ths.map(th => norm(th.textContent));
     if (!heads.length) return;
-    const lower = heads.map(h => h.toLowerCase());
+    // Roles come from the English header even when the page is in Arabic
+    // (i18n-dom.js keeps the original in data-i18n-en).
+    const lower = ths.map((th, i) => (th.dataset.i18nEn || heads[i]).toLowerCase());
     const find = list => { for (const name of list) { const i = lower.indexOf(name.toLowerCase()); if (i >= 0) return i; } return -1; };
     const roles = {};
     const title = find(TITLE); if (title >= 0) roles[title] = 'title';

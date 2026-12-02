@@ -800,7 +800,7 @@
   window.deleteCompetition = async function deleteCompetition(id) {
     const row = competitionById(id);
     if (!row || !can('show_office.competitions.delete')) return reportError('Show Office', new Error('Permission denied'));
-    if (!window.confirm(`Delete “${row.competition_name}” on ${dateLabel(row.competition_date)}?\n\nThis action cannot be undone.`)) return;
+    if (!await cceConfirm(`Delete “${row.competition_name}” on ${dateLabel(row.competition_date)}?\n\nThis action cannot be undone.`)) return;
     try {
       await competitionService().remove(row.id, row);
       setCompetitions(competitions.filter(item => String(item.id) !== String(row.id)));
@@ -916,7 +916,7 @@
   window.deleteShowOfficeClass = async function deleteShowOfficeClass(id) {
     const row = classById(id);
     if (!row || !can('show_office.classes.delete')) return reportError('Show Office', new Error('Permission denied'));
-    if (!window.confirm(`Delete class “${row.class_number} · ${row.class_name}”?\n\nThis action cannot be undone.`)) return;
+    if (!await cceConfirm(`Delete class “${row.class_number} · ${row.class_name}”?\n\nThis action cannot be undone.`)) return;
     try {
       await classService().remove(row.id, row);
       setClasses(classRows.filter(item => String(item.id) !== String(row.id)));
@@ -1048,7 +1048,7 @@
   window.deleteShowOfficeEntry = async function deleteShowOfficeEntry(id) {
     const row = entryById(id);
     if (!row || !can('show_office.entries.delete')) return reportError('Show Office', new Error('Permission denied'));
-    if (!window.confirm(`Delete start number ${row.start_number}: ${row.rider_name} / ${row.horse_name}?\n\nThis action cannot be undone.`)) return;
+    if (!await cceConfirm(`Delete start number ${row.start_number}: ${row.rider_name} / ${row.horse_name}?\n\nThis action cannot be undone.`)) return;
     try {
       await entryService().remove(row.id, row);
       entryTotal = Math.max(0, entryTotal - 1);
