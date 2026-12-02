@@ -273,3 +273,6 @@ body.page-admin #globalHeader .cce-header-action{
 @media (max-width:480px){
   :root body .public-brand strong{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:12.5px!important;line-height:1.25!important;max-width:120px}
 }
+/* Status filters: each pill fits its word (e.g. "Scheduled", "Cancelled") */
+:root body .schedule-status-filter button,:root body .instructor-status-switch button{flex:1 0 auto!important;padding:0 8px!important;font-size:12px!important}
+:root body .schedule-status-filter,:root body .instructor-status-switch{gap:0!important;padding:3px!important}
