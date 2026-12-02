@@ -436,7 +436,7 @@
       return;
     }
     if(saved&&saved.schedule_id)sessionChecks.set(`${saved.schedule_id}:${saved.phase}`,saved);
-    if(saved&&!saved.cleared&&confirm(t.concernPrompt)){
+    if(saved&&!saved.cleared&&await cceConfirm(t.concernPrompt)){
       const keep=formCtx;
       formCtx=null;
       await newLog({horseId,rideCheckId:saved.id,onset:phase==='pre'?'before_ride':'after_ride',severity:'mild',date:saved.check_date,returnToProfile:keep&&keep.returnToProfile,onSaved:keep&&keep.onSaved});
@@ -451,7 +451,7 @@
   }
   async function remove(kind,id,btn){
     const t=T();
-    if(!confirm(t.confirmDel))return;
+    if(!await cceConfirm(t.confirmDel))return;
     const table=kind==='check'?'horse_ride_checks':'horse_movement_logs';
     if(btn)btn.disabled=true;
     try{

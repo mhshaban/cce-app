@@ -132,6 +132,7 @@ function applyLanguage(lang){
   if(window.CCE&&CCE.bran)CCE.bran.render();
   if(window.CCE&&CCE.movement)CCE.movement.render();
   if(document.getElementById('dashHero')&&typeof income!=='undefined'&&(income.length||expenses.length))try{buildDash();}catch(e){}
+  if(window.CCE&&CCE.i18nDom)CCE.i18nDom.refresh();
   tagArabicLeafText();
 }
 function updateHeaderLanguage(){
@@ -597,7 +598,7 @@ function renderAuditLog(){
   if(!rows.length){el.innerHTML='<p style="color:var(--muted);padding:12px">No audit entries yet</p>';return;}
   el.innerHTML='<table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Table</th><th>Record</th><th>Summary</th></tr></thead><tbody>'+rows.slice(0,200).map(e=>`<tr><td>${new Date(e.ts).toLocaleString('en-GB')}</td><td>${esc(e.actor)}</td><td><span class="badge ${e.action==='delete'?'badge-red':e.action==='create'?'badge-green':'badge-amber'}">${esc(e.action)}</span></td><td>${esc(e.table_name)}</td><td>${esc(e.record_id)}</td><td>${auditSummary(e)}</td></tr>`).join('')+'</tbody></table>';
 }
-function clearAuditLog(){if(!confirm('Clear local audit log in this browser?'))return;localStorage.removeItem('cce_audit_log');renderAuditLog();}
+async function clearAuditLog(){if(!await cceConfirm('Clear local audit log in this browser?'))return;localStorage.removeItem('cce_audit_log');renderAuditLog();}
 
 // Booking conflict helpers
 function timeToMin(t){const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);return m?(+m[1])*60+(+m[2]):0;}
@@ -1595,8 +1596,8 @@ async function syncExpensePaidIntoInstallments(expenseId){
   const currentPaid=money3(r.paid_bd);
   if(currentPaid<=0){alert('Expense Paid BD is zero. Nothing to distribute.');return;}
   const planned=rows.reduce((s,i)=>s+moneyNum(i.amount),0);
-  if(currentPaid-planned>0.0004 && !confirm('Paid BD is greater than planned installments by '+BD(currentPaid-planned)+'. Distribute only across planned installments?'))return;
-  if(!confirm('This will replace current installment payment rows and distribute Expense Paid BD across installments from earliest due date. Continue?'))return;
+  if(currentPaid-planned>0.0004 && !await cceConfirm('Paid BD is greater than planned installments by '+BD(currentPaid-planned)+'. Distribute only across planned installments?'))return;
+  if(!await cceConfirm('This will replace current installment payment rows and distribute Expense Paid BD across installments from earliest due date. Continue?'))return;
   let left=currentPaid;
   rows.forEach(i=>{
     const a=Math.min(moneyNum(i.amount),left);
@@ -1629,7 +1630,7 @@ async function deleteExpenseInstallment(expenseId,instId){
   const rows=expenseInstallments(r);
   const inst=rows.find(i=>String(i.id)===String(instId));if(!inst)return;
   if(installmentPaid(inst)>0.0004){alert('This installment has payments. Delete is blocked to protect the payment history.');return;}
-  if(!confirm('Delete this installment?'))return;
+  if(!await cceConfirm('Delete this installment?'))return;
   const next=rows.filter(i=>String(i.id)!==String(instId));
   try{await saveExpenseMetaPatch(expenseId,meta.details,next);viewExpenseInstallments(expenseId);}catch(e){showError('Error',e);}
 }
@@ -1940,7 +1941,7 @@ async function toggleHorse(id,cur){
   const opts=['Available','Out','Sold','Dead'];
   const idx=opts.indexOf(cur);
   const ns=opts[(idx+1)%opts.length];
-  if(!confirm('Change status to "'+ns+'"?'))return;
+  if(!await cceConfirm('Change status to "'+ns+'"?'))return;
   await sbPatch('horses',id,{status:ns});await loadAll();
 }
 function liveryContractNo(h){return 'CCE-LIV-'+String(h.id||'').padStart(5,'0');}
@@ -2800,7 +2801,7 @@ function renderBookings(){
 async function updateBookingStatus(bookingRequestId,status){
   const allowed=['Requested','Confirmed','Scheduled','Completed','Cancelled','Rejected'];
   if(!allowed.includes(status)||typeof window.canUser!=='function'||!window.canUser('bookings.update'))return;
-  if(['Cancelled','Rejected'].includes(status)&&!confirm('Change this booking request to '+status+'?')){renderBookings();return;}
+  if(['Cancelled','Rejected'].includes(status)&&!await cceConfirm('Change this booking request to '+status+'?')){renderBookings();return;}
   try{
     await sbRpc('cce_update_booking_status',{p_booking_request_id:bookingRequestId,p_status:status});
     await loadAll();
@@ -2809,7 +2810,7 @@ async function updateBookingStatus(bookingRequestId,status){
 
 async function deleteBookingRequest(bookingRequestId){
   if(typeof window.canUser!=='function'||!window.canUser('bookings.delete'))return;
-  if(!confirm('Delete this booking request and its linked income record? This cannot be undone.'))return;
+  if(!await cceConfirm('Delete this booking request and its linked income record? This cannot be undone.'))return;
   try{
     await sbRpc('cce_delete_booking_request',{p_booking_request_id:bookingRequestId});
     await loadAll();
@@ -3121,7 +3122,7 @@ async function confirmTrainingPayment(id){
   try{
     await sbPatch('income',id,{paid_bd:finalAmount,status:'Paid',date:bahrainDateISO(),training_split_enabled:true,instructor_id:trainer.id});
     closeModal();await loadAll();
-    if(confirm('✅ Payment split recorded.\n\nStable: '+BD(splitStableHalf(finalAmount))+'\n'+trainer.name+': '+BD(finalAmount-splitStableHalf(finalAmount))+'\n\nSend a thank-you WhatsApp message?'))sendWhatsAppThanks(r,finalAmount);
+    if(await cceConfirm('✅ Payment split recorded.\n\nStable: '+BD(splitStableHalf(finalAmount))+'\n'+trainer.name+': '+BD(finalAmount-splitStableHalf(finalAmount))+'\n\nSend a thank-you WhatsApp message?'))sendWhatsAppThanks(r,finalAmount);
   }catch(e){showError('Training payment',e);}
 }
 async function markPaid(t,id,amt){
@@ -3135,7 +3136,7 @@ async function markPaid(t,id,amt){
     const effectivePlanned=planned+expenseUntrackedPaid(row,plan);
     if(effectivePlanned-finalAmount>0.0004){alert('Installment plan exceeds the expense total by '+BD(effectivePlanned-finalAmount)+'. Adjust the plan before marking this expense paid.');return;}
   }
-  if(!confirm('Mark as Paid ('+BD(finalAmount)+')?'))return;
+  if(!await cceConfirm('Mark as Paid ('+BD(finalAmount)+')?'))return;
   // Capture record BEFORE reload (for the thank-you message)
   const rec=(t==='income')?row:null;
   try{
@@ -3164,7 +3165,7 @@ async function markPaid(t,id,amt){
     await sbPatch(t,id,payload);
     await loadAll();
     // Offer a thank-you WhatsApp message (income only)
-    if(rec&&confirm('✅ Marked as Paid!\n\nSend a thank-you WhatsApp message to '+(rec.customer_name||'the customer').split('|')[0].trim()+'?')){
+    if(rec&&await cceConfirm('✅ Marked as Paid!\n\nSend a thank-you WhatsApp message to '+(rec.customer_name||'the customer').split('|')[0].trim()+'?')){
       sendWhatsAppThanks(rec,finalAmount);
     }
   }catch(e){showError('Error',e);}
@@ -3202,7 +3203,7 @@ function sendWhatsAppThanks(r,amount){
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');
 }
 async function delRec(t,id){
-  if(!confirm('Delete this record? Cannot be undone.'))return;
+  if(!await cceConfirm('Delete this record? Cannot be undone.'))return;
   try{await sbDel(t,id);await loadAll();}catch(e){showError('Error',e);}
 }
 function toggleForm(id){const el=document.getElementById(id);el.style.display=el.style.display==='none'?'block':'none';}
@@ -4618,13 +4619,13 @@ async function updateSchedule(id){
 }
 
 async function markSchedDone(id){
-  if(!confirm('Mark this session as Done?'))return;
+  if(!await cceConfirm('Mark this session as Done?'))return;
   try{await sbPatch('schedule',id,{status:'Done'});closeModal();await loadAll();}
   catch(e){showError('Error',e);}
 }
 
 async function delSchedule(id){
-  if(!confirm('Delete this session?'))return;
+  if(!await cceConfirm('Delete this session?'))return;
   try{await sbDel('schedule',id);closeModal();await loadAll();}
   catch(e){showError('Error',e);}
 }
@@ -4875,7 +4876,7 @@ function instrHorseInfo(horseName){
 }
 
 async function instrMarkDone(id){
-  if(!confirm('Mark this session as Done?')) return;
+  if(!await cceConfirm('Mark this session as Done?')) return;
   try{
     await sbRpc('cce_instructor_update_schedule',{p_schedule_id:id,p_instructor_name:currentInstructor.name,p_status:'Done',p_notes:null});
     await loadInstrData();
@@ -5048,7 +5049,7 @@ async function saveInstrPIN(id){
 
 async function toggleInstructor(id,isActive){
   const action=isActive?'deactivate':'activate';
-  if(!confirm(`Are you sure you want to ${action} this instructor?`)) return;
+  if(!await cceConfirm(`Are you sure you want to ${action} this instructor?`)) return;
   try{
     await sbPatch('instructors',id,{active:!isActive});
     await loadAll();
@@ -5343,7 +5344,7 @@ async function runRestoreBackupFile(input){
     restorePlan.tables.length?restorePlan.tables.length+' legacy table(s)':'',
     restorePlan.modules.length?restorePlan.modules.length+' module(s)':''
   ].filter(Boolean).join(' and ');
-  if(!confirm('Restore will add missing records from '+scope+' to Supabase. Records that already exist (same ID) are skipped, so nothing is duplicated and existing data is not deleted or changed. Legacy tables are best-effort and may partially complete. Continue?'))return;
+  if(!await cceConfirm('Restore will add missing records from '+scope+' to Supabase. Records that already exist (same ID) are skipped, so nothing is duplicated and existing data is not deleted or changed. Legacy tables are best-effort and may partially complete. Continue?'))return;
   let result;
   try{result=await window.CCE.backupRestore.execute(restorePlan);}catch(error){alert('Restore failed: '+userSafeError(error));return;}
   const moduleImported=result.modules.reduce((sum,item)=>sum+Number(item.imported||0),0);
@@ -5398,7 +5399,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4520', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261202-4530', {scope:'./'})
       .then(reg => {
 
         reg.update();

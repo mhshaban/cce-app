@@ -229,10 +229,10 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
     render();
   }
 
-  window.closeCourseDesigner = function closeCourseDesigner(force = false) {
+  window.closeCourseDesigner = async function closeCourseDesigner(force = false) {
     if (!state) return;
     if (!force && state.canEdit && state.dirty
-        && !window.confirm('Close without saving the course? · تقفل بدون حفظ الكورس؟')) return;
+        && !await cceConfirm('Close without saving the course? · تقفل بدون حفظ الكورس؟')) return;
     state = null;
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('pointerup', onPointerUp);

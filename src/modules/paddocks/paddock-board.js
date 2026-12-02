@@ -191,7 +191,7 @@
   }
 
   async function remove(id){
-    if(!confirm(T().confirmDel))return;
+    if(!await cceConfirm(T().confirmDel))return;
     try{await sbDel('paddock_slots',id);closeModal();await open(target,{ownerView});}catch(e){showError('Paddock slot',e);}
   }
 

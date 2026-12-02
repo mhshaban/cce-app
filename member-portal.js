@@ -736,7 +736,7 @@
 
   window.instrMarkDone = async function secureInstructorDone(id) {
     if (!hasPermission('schedule.update_own')) return alert('You do not have permission to update this session.');
-    if (!confirm('Mark this session as Done?')) return;
+    if (!await cceConfirm('Mark this session as Done?')) return;
     try { await sbRpc('cce_member_instructor_update_schedule', {p_schedule_id:id,p_status:'Done',p_notes:null}); await loadInstrData(); }
     catch (error) { showError('Error', error); }
   };
@@ -999,7 +999,7 @@
 
   window.toggleMemberActive = async function toggleMemberActive(userId, activate) {
     const action = activate ? 'activate':'deactivate';
-    if (!confirm(`Are you sure you want to ${action} this user?`)) return;
+    if (!await cceConfirm(`Are you sure you want to ${action} this user?`)) return;
     try { await callAdminUsers('set_active', {user_id:userId,is_active:activate}); accessAdminData = null; await loadAccessAdmin(true); }
     catch (error) { showError('Update user', error); }
   };

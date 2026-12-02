@@ -119,7 +119,7 @@
     }catch(e){showError(t.title,e);}
   }
   async function remove(id){
-    if(!confirm(T().confirmDel))return;
+    if(!await cceConfirm(T().confirmDel))return;
     try{await sbDel('feed_ledger',id);await open(target,{ownerView});}catch(e){showError(T().title,e);}
   }
 
