@@ -19,7 +19,7 @@ html body :is(.form-group,#modalBody,.modal) select:not(.badge-select):not([mult
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%237A6A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
   background-repeat:no-repeat!important;background-size:12px 8px!important;background-position:right 16px center!important
 }
-html[dir="rtl"] body :is(.form-group,#modalBody,.modal) select:not(.badge-select):not([multiple]){background-position:left 16px center!important}
+html body :is(.form-group,#modalBody,.modal) select:not(.badge-select):not([multiple]):dir(rtl){background-position:left 16px center!important}
 html body :is(.form-group,#modalBody,.modal) :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month]){-webkit-appearance:none!important;appearance:none!important}
 html body :is(.form-group,#modalBody,.modal) :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month])::-webkit-date-and-time-value{text-align:start;margin:0}
 html body :is(.form-group,#modalBody,.modal) textarea{box-sizing:border-box!important;border-radius:var(--cce-field-r)!important;border:1px solid var(--cce-field-border)!important;padding:12px var(--cce-field-px)!important;font-size:15px!important;line-height:1.45!important;min-height:96px}
@@ -66,7 +66,21 @@ html body select:not(.badge-select):not([multiple]){
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%237A6A45' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
   background-repeat:no-repeat!important;background-size:12px 8px!important;background-position:right 16px center!important
 }
-html[dir="rtl"] body select:not(.badge-select):not([multiple]){background-position:left 16px center!important}
+/* the chevron follows the field's own direction (an Arabic board inside an English page, or the reverse) */
+html body select:not(.badge-select):not([multiple]):dir(rtl){background-position:left 16px center!important}
+html body select:not(.badge-select):not([multiple]):dir(ltr){background-position:right 16px center!important}
 /* Notes boxes always take the full width of the window */
 html body .form-grid>.form-group:has(>textarea){grid-column:1/-1!important}
 html body :is(.form-group,#modalBody,.modal) textarea{width:100%!important}
+
+/* v4.59.0: fields on the pages themselves (search bars, filters, the Bran form, Show Office pickers)
+   get the same 46px height as the add/edit windows, on computer and iPhone.
+   Compact toolbars (dashboard period, day/month arrows) and fields inside table cells keep their size. */
+html body #page-dashboard .section :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]),select:not(.badge-select):not([multiple])):not(.pd-day *):not(td *):not(.dash-period-card *):not(.inner-tabs *){
+  box-sizing:border-box!important;height:var(--cce-field-h)!important;min-height:var(--cce-field-h)!important;max-height:var(--cce-field-h)!important;
+  padding-top:0!important;padding-bottom:0!important;font-size:15px!important;line-height:1.2!important
+}
+html body #page-dashboard .section :is(input[type=date],input[type=time],input[type=month])::-webkit-date-and-time-value{text-align:start;margin:0}
+/* Fields follow the page language: an old global rule made every field right-to-left,
+   which right-aligned English choices and pushed them under the chevron. */
+html[dir="ltr"] body :is(input,select,textarea):not([dir]){direction:ltr;text-align:start}

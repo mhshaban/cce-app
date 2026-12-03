@@ -39,3 +39,15 @@
 .bs-note{background:color-mix(in srgb,#F5EDD8 var(--tint),var(--surface));border-radius:10px;padding:10px 12px;font-size:13px}
 #ownerBranBoard{margin-top:18px}
 @media (max-width:700px){.bs-hist th,.bs-hist td{padding:6px 4px;font-size:12px;white-space:normal}.bs-hist th{font-size:11px}.bs-form{grid-template-columns:1fr 1fr}.bs-form input[type="text"],.bs-form button{grid-column:1/-1}}
+
+/* v4.59.0: labelled record form on one even grid, no lone half-width field */
+.bs-board .bs-form{display:grid;grid-template-columns:170px 110px 170px minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:4px}
+.bs-board .bs-form .form-group{margin:0!important;min-width:0}
+.bs-board .bs-form .bs-record{display:inline-flex!important;align-items:center;justify-content:center;text-align:center!important;height:46px!important;min-height:46px!important;padding:0 26px!important;border-radius:999px!important;margin:0!important;white-space:nowrap}
+.bs-board .bs-acc-h .pd-add{white-space:nowrap;flex:0 0 auto}
+.bs-board .bs-toggle{align-self:stretch;min-height:40px;border-radius:999px;font-size:13px;padding:0 16px;text-align:center!important}
+@media (max-width:700px){
+  .bs-board .bs-form{grid-template-columns:1fr 1fr;gap:14px 12px}
+  .bs-board .bs-form .bs-f-note{grid-column:auto}
+  .bs-board .bs-form .bs-record{grid-column:1/-1;width:100%}
+}
