@@ -1692,9 +1692,9 @@ test('all app assets use the v4.58.0 cache key',()=>{
 test('one theme file holds the brand colours and the app is light only',()=>{
   const html=read('index.html');
   const theme=read('src/styles/theme.css');
-  // theme.css loads after every other stylesheet (only the phone layout and unify.css, which use its tokens, follow it)
+  // theme.css loads after every other stylesheet (only the phone layout, unify.css and forms.css, which use its tokens, follow it)
   const links=[...html.matchAll(/<link href="([^"]+\.css)[^"]*"/g)].map(m=>m[1]);
-  assert.deepEqual(links.slice(-3),['src/styles/theme.css','src/styles/phone-layout.css','src/styles/unify.css']);
+  assert.deepEqual(links.slice(-4),['src/styles/theme.css','src/styles/phone-layout.css','src/styles/unify.css','src/styles/forms.css']);
   assert.match(html,/name="color-scheme"/);
   assert.match(theme,/--navy:#1E2B4A/);
   assert.match(theme,/--gold:#C9A24C/);
@@ -2593,4 +2593,15 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
   const core=read('app-core.js');
   assert.match(core,/classList\.toggle\('sub-single',visible\.length<2\)/);
   assert.match(read('src/styles/unify.css'),/#dashSubNav\.nav-subtabs\.sub-single\{display:none!important\}/);
+});
+
+test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261203-4580/);
+  const css=read('src/styles/forms.css');
+  assert.match(css,/--cce-field-h:46px/);
+  assert.match(css,/input\[type=checkbox\]\{/);
+  assert.match(css,/label:has\(>input\[type=checkbox\]\)/);
+  const cards=read('src/components/table-cards/table-cards.css');
+  assert.match(cards,/td\.tc-status\{display:flex!important;flex-direction:column;align-items:flex-end/);
+  assert.match(cards,/td\.tc-detail\{max-width:none!important/);
 });
