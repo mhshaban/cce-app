@@ -4,14 +4,14 @@
    - Selects get the same chevron in both languages.
    - Checkboxes are a 20px rounded box in the brand gold; the choices inside a form
      sit in even chips that wrap cleanly on iPhone. */
-:root{--cce-field-h:46px;--cce-field-r:12px;--cce-field-px:14px;--cce-field-border:#E6DECD;--cce-check-border:#CDBF9F}
+:root{--cce-field-h:46px;--cce-field-r:999px;--cce-box-r:18px;--cce-field-px:14px;--cce-field-border:#E6DECD;--cce-check-border:#CDBF9F}
 
 /* Fields */
 html body :is(.form-group,#modalBody,.modal) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]),select:not(.badge-select):not([multiple])){
   box-sizing:border-box!important;height:var(--cce-field-h)!important;min-height:var(--cce-field-h)!important;
-  padding:0 var(--cce-field-px)!important;border-radius:var(--cce-field-r)!important;
+  padding:12px 18px!important;border-radius:var(--cce-field-r)!important;
   border:1px solid var(--cce-field-border)!important;background-color:var(--surface,#fff)!important;
-  font-size:15px!important;line-height:1.2!important;color:var(--ink,#1E2B4A)!important;margin:0!important;box-shadow:none!important
+  font-size:15px!important;line-height:20px!important;color:var(--ink,#1E2B4A)!important;margin:0!important;box-shadow:none!important
 }
 html body :is(.form-group,#modalBody,.modal) :is(input,select,textarea):focus{border-color:var(--gold,#C9A24C)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--gold,#C9A24C) 18%,transparent)!important;outline:0!important}
 html body :is(.form-group,#modalBody,.modal) select:not(.badge-select):not([multiple]){
@@ -21,8 +21,8 @@ html body :is(.form-group,#modalBody,.modal) select:not(.badge-select):not([mult
 }
 html body :is(.form-group,#modalBody,.modal) select:not(.badge-select):not([multiple]):dir(rtl){background-position:left 16px center!important}
 html body :is(.form-group,#modalBody,.modal) :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month]){-webkit-appearance:none!important;appearance:none!important}
-html body :is(.form-group,#modalBody,.modal) :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month])::-webkit-date-and-time-value{text-align:start;margin:0}
-html body :is(.form-group,#modalBody,.modal) textarea{box-sizing:border-box!important;border-radius:var(--cce-field-r)!important;border:1px solid var(--cce-field-border)!important;padding:12px var(--cce-field-px)!important;font-size:15px!important;line-height:1.45!important;min-height:96px}
+html body :is(.form-group,#modalBody,.modal) :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month])::-webkit-date-and-time-value{text-align:start;margin:0;min-height:20px;line-height:20px}
+html body :is(.form-group,#modalBody,.modal) textarea{box-sizing:border-box!important;border-radius:var(--cce-box-r)!important;border:1px solid var(--cce-field-border)!important;padding:12px var(--cce-field-px)!important;font-size:15px!important;line-height:1.45!important;min-height:96px}
 
 /* Field labels and spacing */
 html body .form-group>label:first-child:not(:has(input)){display:block!important;font-size:13px!important;font-weight:700!important;line-height:1.3!important;margin:0 0 6px!important;color:var(--muted,#6E7689)!important}
@@ -78,9 +78,24 @@ html body :is(.form-group,#modalBody,.modal) textarea{width:100%!important}
    Compact toolbars (dashboard period, day/month arrows) and fields inside table cells keep their size. */
 html body #page-dashboard .section :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]),select:not(.badge-select):not([multiple])):not(.pd-day *):not(td *):not(.dash-period-card *):not(.inner-tabs *){
   box-sizing:border-box!important;height:var(--cce-field-h)!important;min-height:var(--cce-field-h)!important;max-height:var(--cce-field-h)!important;
-  padding-top:0!important;padding-bottom:0!important;font-size:15px!important;line-height:1.2!important
+  padding-top:12px!important;padding-bottom:12px!important;font-size:15px!important;line-height:20px!important;border-radius:var(--cce-field-r)!important
 }
-html body #page-dashboard .section :is(input[type=date],input[type=time],input[type=month])::-webkit-date-and-time-value{text-align:start;margin:0}
+html body #page-dashboard .section :is(input[type=date],input[type=time],input[type=month])::-webkit-date-and-time-value{text-align:start;margin:0;min-height:20px;line-height:20px}
 /* Fields follow the page language: an old global rule made every field right-to-left,
    which right-aligned English choices and pushed them under the chevron. */
 html[dir="ltr"] body :is(input,select,textarea):not([dir]){direction:ltr;text-align:start}
+
+/* v4.60.0: iOS Safari draws date and time fields its own way. Keep the value on the
+   centre line, as wide as the field, with no inner padding of its own. */
+html body :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month]){-webkit-appearance:none!important;appearance:none!important;display:block}
+html body :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month])::-webkit-datetime-edit{padding:0;line-height:20px}
+html body :is(input[type=date],input[type=time],input[type=datetime-local],input[type=month])::-webkit-date-and-time-value{text-align:start;margin:0;min-height:20px;line-height:20px}
+
+/* Compact table rows everywhere: small buttons inside a cell no longer stretch the row */
+html body table:not(.tc-table) td :is(button:not(.action-btn),.btn){min-height:30px!important;height:30px!important;padding:0 12px!important;font-size:12px!important;line-height:30px!important;display:inline-flex!important;align-items:center;justify-content:center}
+@media (max-width:700px){
+  html body table:not(.tc-table)>tbody>tr>td{padding-top:9px!important;padding-bottom:9px!important}
+  html body table:not(.tc-table)>thead>tr>th{padding-top:9px!important;padding-bottom:9px!important}
+}
+/* Room for the chevron on every select (wins over the shared field padding above) */
+html body select:not(.badge-select):not([multiple]):not(#cce-a):not(#cce-b){padding-inline-end:44px!important}
