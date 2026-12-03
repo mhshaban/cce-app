@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.58.0 cache key',()=>{
+test('all app assets use the v4.59.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.58.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261203-4580/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261203-4580/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261203-4580/);
-  assert.equal(read('VERSION.txt').trim(),'4.58.0');
+  assert.ok((html.match(/20261203-4590/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261203-4590/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261203-4590/);
+  assert.equal(read('VERSION.txt').trim(),'4.59.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261203-4580"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261203-4580" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261203-4590"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261203-4590" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -2420,12 +2420,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261203-4580/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261203-4590/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261203-4580/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261203-4590/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2449,9 +2449,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261203-4580');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261203-4580'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261203-4580" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261203-4590');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261203-4590'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261203-4590" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2459,8 +2459,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261203-4580');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261203-4580'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261203-4590');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261203-4590'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2596,7 +2596,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261203-4580/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261203-4590/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);
@@ -2604,4 +2604,14 @@ test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
   const cards=read('src/components/table-cards/table-cards.css');
   assert.match(cards,/td\.tc-status\{display:flex!important;flex-direction:column;align-items:flex-end/);
   assert.match(cards,/td\.tc-detail\{max-width:none!important/);
+});
+
+test('v4.59.0 page fields share the form height and the Bran form is labelled',()=>{
+  const css=read('src/styles/forms.css');
+  assert.match(css,/#page-dashboard \.section :is\(input/);
+  assert.match(css,/html\[dir="ltr"\] body :is\(input,select,textarea\):not\(\[dir\]\)\{direction:ltr/);
+  assert.match(css,/select:not\(\.badge-select\):not\(\[multiple\]\):dir\(rtl\)/);
+  const bran=read('src/modules/feed/bran-stock.js');
+  assert.match(bran,/class="form-group bs-f/);
+  assert.match(read('src/modules/feed/bran-stock.css'),/\.bs-board \.bs-form \.bs-record\{/);
 });
