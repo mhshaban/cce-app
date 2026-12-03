@@ -447,3 +447,5 @@ html[dir="rtl"] :root body select.badge-select,html[dir="rtl"] body select.badge
 :root body select.badge-select.badge-green{background-color:color-mix(in srgb,var(--green) 13%,var(--surface))!important;color:var(--green)!important;border-color:color-mix(in srgb,var(--green) 25%,transparent)!important}
 :root body select.badge-select.badge-red{background-color:color-mix(in srgb,var(--red) 12%,var(--surface))!important;color:var(--red)!important;border-color:color-mix(in srgb,var(--red) 25%,transparent)!important}
 :root body select.badge-select.badge-amber{background-color:color-mix(in srgb,var(--gold) 18%,var(--surface))!important;color:var(--gold-ink)!important;border-color:color-mix(in srgb,var(--gold) 35%,transparent)!important}
+/* v4.58.0: one sub-tab is no choice, so the row is hidden and the inner tabs move up */
+html body #dashSubNav.nav-subtabs.sub-single,html body.member-authenticated #dashSubNav.nav-subtabs.sub-single{display:none!important}

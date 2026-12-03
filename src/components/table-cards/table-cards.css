@@ -23,3 +23,15 @@
   /* A row without a title column (e.g. installments) still reads well */
   html body table.tc-table>tbody>tr:not(:has(> .tc-title)) td.tc-date{font-size:13px;font-weight:700;color:var(--ink)}
 }
+
+/* v4.58.0: status pills stacked on the right with even gaps, full-width rows */
+@media (max-width:700px){
+  html body table.tc-table td.tc-date{align-self:flex-start;line-height:32px}
+  html body table.tc-table td.tc-status{display:flex!important;flex-direction:column;align-items:flex-end;gap:6px;align-self:flex-start;margin-inline-start:auto;padding-bottom:6px!important}
+  html body table.tc-table td.tc-status>div{margin:0!important;display:flex;justify-content:flex-end}
+  html body table.tc-table td.tc-status :is(select.badge-select,.badge){height:32px!important;min-height:32px!important;box-sizing:border-box;display:inline-flex!important;align-items:center;margin:0!important;font-size:13px!important;white-space:nowrap}
+  html body table.tc-table td.tc-status .badge{padding:0 14px!important}
+  html body table.tc-table td.tc-detail{max-width:none!important;width:auto!important;align-items:center;text-align:end!important;font-size:13px!important;color:var(--ink)!important;padding-top:6px!important}
+  html body table.tc-table td.tc-detail::before{text-align:start}
+  html body table.tc-table td.tc-detail .badge{display:inline-flex;align-items:center;height:28px;padding:0 12px!important}
+}

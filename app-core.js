@@ -368,6 +368,17 @@ function updateDashGroupedNav(id){
     b.classList.toggle('sub-hidden',!inGroup);
     b.classList.toggle('active',b.id==='nav-'+parent);
   });
+  // v4.58.0: a group with one sub-tab (Show Office, Management) hides the
+  // sub-nav row, so its inner tabs sit right under the main nav.
+  const can=typeof window.cceCanOpenDashPage==='function'?window.cceCanOpenDashPage:()=>true;
+  const visible=[...document.querySelectorAll('#dashSubNav .nav-btn')].filter(b=>{
+    const page=b.id.replace(/^nav-/,'');
+    return !b.classList.contains('sub-hidden')&&b.style.display!=='none'&&(INNER_TABS[page]||[page]).some(can);
+  });
+  const sub=document.getElementById('dashSubNav');
+  if(sub)sub.classList.toggle('sub-single',visible.length<2);
+  const wrap=document.getElementById('dashNav');
+  if(wrap)wrap.classList.toggle('has-single-sub',visible.length<2);
 }
 function showDashGroup(group){
   const first=(DASH_GROUPS[group]&&DASH_GROUPS[group][0])||'dashboard';
@@ -5251,7 +5262,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261202-4573', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261203-4580', {scope:'./'})
       .then(reg => {
 
         reg.update();
