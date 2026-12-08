@@ -451,7 +451,7 @@ ${jumpOff}
   // kind 'course' prints only the course plan (drawn from classRow.course_plan
   // when useSavedCourse is true, otherwise blank); any other kind prints the
   // scoring forms.
-  function buildDocument(options = {}) {
+  function classPages(options = {}) {
     const rules = classRules(options.classRow);
     const competition = options.competition && typeof options.competition === 'object' ? options.competition : {};
     const context = {rules, competition, logoUrl: text(options.logoUrl) || 'icons/logo-gold.png'};
@@ -464,10 +464,10 @@ ${jumpOff}
     else groups.forEach((group, index) => pages.push(scoreSheet(context, group, 'first_round', label(index))));
     if (!course && rules.jumpOff) groups.forEach((group, index) => pages.push(scoreSheet(context, [], 'jump_off', label(index))));
     if (!course) groups.forEach((group, index) => pages.push(resultsSheet(context, label(index))));
-    const kind = options.withEntries ? 'with entries' : 'blank';
-    const title = course
-      ? `Class ${rules.number} ${rules.name} — course plan`
-      : `Class ${rules.number} ${rules.name} — scoring forms (${kind})`;
+    return {rules, pages};
+  }
+
+  function documentShell(title, pages) {
     return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=block" rel="stylesheet">
@@ -476,6 +476,44 @@ ${jumpOff}
 ${pages.join('\n')}
 <script>(document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){document.body.setAttribute('data-ready','1');setTimeout(function(){window.print()},300)});<\/script>
 </body></html>`;
+  }
+
+  // options: {competition, classRow, entries, withEntries, logoUrl, kind, useSavedCourse}
+  // kind 'course' prints only the course plan (drawn from classRow.course_plan
+  // when useSavedCourse is true, otherwise blank); any other kind prints the
+  // scoring forms.
+  function buildDocument(options = {}) {
+    const {rules, pages} = classPages(options);
+    const kind = options.withEntries ? 'with entries' : 'blank';
+    const title = options.kind === 'course'
+      ? `Class ${rules.number} ${rules.name} — course plan`
+      : `Class ${rules.number} ${rules.name} — scoring forms (${kind})`;
+    return documentShell(title, pages);
+  }
+
+  // Every class of one show in a single print job, in class order.
+  // options: {competition, classes: [{classRow, entries}], withEntries, logoUrl, kind}
+  // kind 'course' prints each class's saved course plan (blank plan when none).
+  function buildShowDocument(options = {}) {
+    const competition = options.competition && typeof options.competition === 'object' ? options.competition : {};
+    const items = (Array.isArray(options.classes) ? options.classes : []).filter(item => item && item.classRow);
+    if (!items.length) throw new Error('This show has no classes to print yet.');
+    const course = options.kind === 'course';
+    const pages = [];
+    items.forEach(item => {
+      pages.push(...classPages({
+        competition,
+        classRow: item.classRow,
+        entries: item.entries,
+        withEntries: Boolean(options.withEntries),
+        logoUrl: options.logoUrl,
+        kind: course ? 'course' : 'scoring',
+        useSavedCourse: course
+      }).pages);
+    });
+    const name = text(competition.competition_name) || 'Show';
+    const kind = course ? 'course plans' : options.withEntries ? 'scoring forms with entries' : 'blank scoring forms';
+    return documentShell(`${name} — all classes, ${kind}`, pages);
   }
 
   function openPrintWindow(documentHtml) {
@@ -497,6 +535,7 @@ ${pages.join('\n')}
     allowedTimeFor,
     courseSvg,
     buildDocument,
+    buildShowDocument,
     openPrintWindow
   });
 })();
