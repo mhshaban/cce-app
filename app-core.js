@@ -15,7 +15,7 @@ const CCE_I18N={
     page_home:'Bahrain · Country Club Equestrian',page_booking:'Book a Horse Ride',page_training:'Training Packages',page_livery:'Livery Booking',page_lease:'Horse Lease',page_owner:'Owner Portal',page_instructor:'Instructor Portal',page_staff:'Staff Portal',page_admin:'Member Login',page_dashboard:'Dashboard',
     hdrTitle:'Country Club Equestrian',grp_finance:'Finance',grp_operations:'Operations',grp_horses:'Horses',grp_showoffice:'Show Office',grp_management:'Management',
     nav_dashboard:'Dashboard',nav_income:'Income',nav_expenses:'Expenses',nav_overdue:'Overdue',nav_receipts:'Receipts',nav_reports:'Reports',nav_bookings:'Bookings',nav_schedule:'Schedule',nav_instructors:'Instructors',
-    nav_horses:'Horses',nav_health:'Horse Health',nav_movement:'Movement',nav_breeding:'Breeding',nav_paddocks:'Paddocks',nav_bran:'Bran',
+    nav_horses:'Horses',nav_health:'Horse Health',nav_movement:'Movement',nav_farrier:'Farrier',farrier_due_title:'Farrier due',farrier_due_sub:'Horses not shod in the last 30 days. Press Done after shoeing.',nav_breeding:'Breeding',nav_paddocks:'Paddocks',nav_bran:'Bran',
     nav_show_office:'Overview',nav_shows:'Shows',nav_competitions:'Competitions',nav_show_office_classes:'Classes',nav_show_office_entries:'Entries',nav_show_office_judge:'Judge Panel',nav_show_office_results:'Live Results',
     nav_users:'Users & Permissions',nav_settings:'Settings',nav_notifications:'Notifications',nav_audit:'Audit Log',nav_tools:'Tools',
     dashNetProfit:'Stable net profit',dashCollected:'Income collected',dashPaidExp:'Expenses paid',dashPendingInc:'Pending income',dashUnpaidExp:'Unpaid expenses',dashRecent:'Recent activity',dashAllTime:'All time',dashNoRecords:'No records',dashMore:'more than',dashLess:'less than',dashThisMonth:'This month',language:'العربية',
@@ -63,7 +63,7 @@ const CCE_I18N={
     page_home:'البحرين · نادي الريف للفروسية',page_booking:'حجز جولة ركوب الخيل',page_training:'باقات التدريب',page_livery:'حجز إيواء الخيل',page_lease:'إيجار طويل الأمد',page_owner:'بوابة المالك',page_instructor:'بوابة المدرب',page_staff:'بوابة الطاقم',page_admin:'دخول الأعضاء',page_dashboard:'لوحة التحكم',
     hdrTitle:'نادي الريف للفروسية',grp_finance:'المالية',grp_operations:'العمليات',grp_horses:'الخيل',grp_showoffice:'البطولات',grp_management:'الإدارة',
     nav_dashboard:'الملخص',nav_income:'الدخل',nav_expenses:'المصروفات',nav_overdue:'المتأخرات',nav_receipts:'الإيصالات',nav_reports:'التقارير',nav_bookings:'الحجوزات',nav_schedule:'الجدول',nav_instructors:'المدربون',
-    nav_horses:'الخيل',nav_health:'صحة الخيل',nav_movement:'الحركة والعرج',nav_breeding:'التناسل',nav_paddocks:'البادوك',nav_bran:'النخالة',
+    nav_horses:'الخيل',nav_health:'صحة الخيل',nav_movement:'الحركة والعرج',nav_farrier:'التحذية',farrier_due_title:'خيول تحتاج تحذية',farrier_due_sub:'الخيول اللي ما انحذت من أكثر من 30 يوم. اضغط تم بعد التحذية.',nav_breeding:'التناسل',nav_paddocks:'البادوك',nav_bran:'النخالة',
     nav_show_office:'نظرة عامة',nav_shows:'البطولات',nav_competitions:'المسابقات',nav_show_office_classes:'الأشواط',nav_show_office_entries:'التسجيلات',nav_show_office_judge:'لجنة التحكيم',nav_show_office_results:'النتائج المباشرة',
     nav_users:'المستخدمون والصلاحيات',nav_settings:'الإعدادات',nav_notifications:'التنبيهات',nav_audit:'سجل التعديلات',nav_tools:'الأدوات',
     dashNetProfit:'صافي ربح الإسطبل',dashCollected:'الدخل المحصّل',dashPaidExp:'المصروفات المدفوعة',dashPendingInc:'دخل معلّق',dashUnpaidExp:'مصروفات غير مدفوعة',dashRecent:'آخر الحركات',dashAllTime:'كل الفترات',dashNoRecords:'لا توجد سجلات',dashMore:'أكثر من',dashLess:'أقل من',dashThisMonth:'هذا الشهر',language:'English',
@@ -306,7 +306,7 @@ function logoutAdmin() {
 const DASH_GROUPS={
   finance:['dashboard','income','receipts','expenses','overdue','reports'],
   operations:['schedule','bookings','instructors','paddocks'],
-  horses:['horses','health','movement','breeding','bran'],
+  horses:['horses','health','movement','farrier','breeding','bran'],
   showoffice:['show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results'],
   management:['users','notifications','audit','tools']
 };
@@ -316,7 +316,7 @@ const DASH_GROUPS={
 const INNER_TABS={
   income:['income','receipts'],
   schedule:['schedule','bookings'],
-  health:['health','movement'],
+  health:['health','movement','farrier'],
   'show-office':['show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results'],
   users:['users','notifications','audit','tools']
 };
@@ -5262,7 +5262,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261208-4610', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261208-4611', {scope:'./'})
       .then(reg => {
 
         reg.update();

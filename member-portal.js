@@ -34,7 +34,10 @@
     instructors: ['instructors.view'],
     horses: ['horses.view'],
     health: ['horse_health.view', 'horses.view'],
-    movement: ['horse_care.view', 'horse_events.view'],
+    // v4.61.1: Movement has its own permission, so a farrier/groom with
+    // horse_care.view sees the farrier list without the lameness log.
+    movement: ['horse_movement.view', 'horse_events.view'],
+    farrier: ['horse_care.view'],
     breeding: ['breeding.view'],
     paddocks: ['paddocks.view', 'paddocks.manage'],
     bran: ['feed.view', 'feed.manage'],
@@ -356,11 +359,11 @@
     const role = String(memberAccess?.role?.code || '').toLowerCase();
     if (role === 'judge' && canOpenDashPage('show-office-judge')) return 'show-office-judge';
     const order = prefersSchedule()
-      ? ['schedule','bookings','horses','dashboard','show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results','income','expenses','health','movement','breeding','paddocks','bran','instructors','reports','receipts','overdue','users','audit','notifications','tools']
+      ? ['schedule','bookings','horses','dashboard','show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results','income','expenses','health','movement','farrier','breeding','paddocks','bran','instructors','reports','receipts','overdue','users','audit','notifications','tools']
       // Operations (bookings/schedule) is the day-to-day workflow, so it
       // comes before Show Office whenever Dashboard itself isn't reachable
       // (e.g. an account restricted to operations-only access).
-      : ['dashboard','bookings','schedule','show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results','income','expenses','horses','health','movement','breeding','paddocks','bran','instructors','reports','receipts','overdue','users','audit','notifications','tools'];
+      : ['dashboard','bookings','schedule','show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results','income','expenses','horses','health','movement','farrier','breeding','paddocks','bran','instructors','reports','receipts','overdue','users','audit','notifications','tools'];
     return order.find(canOpenDashPage) || null;
   }
 
@@ -378,6 +381,7 @@
     }
     legacyShowDashPage(id, btn);
     if (id === 'users') loadAccessAdmin();
+    if (id === 'farrier') openFarrierDashPage();
     if (id === 'show-office' || id === 'competitions' || id === 'show-office-classes'
         || id === 'show-office-entries' || id === 'show-office-judge' || id === 'show-office-results') {
       window.CCE?.showOffice?.open?.(id);
@@ -392,20 +396,31 @@
     }
     const first = pages.find(canOpenDashPage);
     if (first) window.showDashPage(first, document.getElementById('nav-' + first));
-    else legacyShowDashGroup(group);
+    // A signed-in member with no page in this section stays where they are.
+    else if (!hasMemberSession()) legacyShowDashGroup(group);
   };
+
+  function setPermissionVisible(node, visible) {
+    if (visible) node.style.removeProperty('display');
+    else node.style.setProperty('display', 'none', 'important');
+    node.classList.toggle('perm-hidden', !visible);
+  }
 
   function applyMemberUI() {
     updateMemberChrome();
     syncMemberLogoutButtons();
+    // v4.61.1: the theme styles (unify.css) give the nav buttons
+    // display:...!important, which beat a plain style.display='none'. Hide
+    // with an important inline value so a section the account can't open
+    // (e.g. Finance for Staff) really disappears.
     document.querySelectorAll('#dashSubNav .nav-btn').forEach(button => {
       const id = button.id.replace(/^nav-/, '');
-      button.style.display = innerPagesOf(id).some(canOpenDashPage) ? '' : 'none';
+      setPermissionVisible(button, innerPagesOf(id).some(canOpenDashPage));
     });
     document.querySelectorAll('#dashGroupNav .nav-group-btn').forEach(groupButton => {
       const group = groupButton.id.replace('dash-group-', '');
       const pages = (window.DASH_GROUPS || DASH_GROUPS)[group] || [];
-      groupButton.style.display = pages.some(canOpenDashPage) ? '' : 'none';
+      setPermissionVisible(groupButton, pages.some(canOpenDashPage));
     });
     const roleCode = String(memberAccess?.role?.code || '').toLowerCase();
     const backup = document.getElementById('backupBtn');
@@ -599,18 +614,21 @@
 
   function staffCareRow(entry) {
     const canManage = hasPermission('horse_care.manage');
+    const ar = typeof currentLang !== 'undefined' && currentLang === 'ar';
     const label = html(entry.horse_name) + (entry.stable_no ? ` <span class="staff-care-stable">#${html(entry.stable_no)}</span>` : '')
-      + `<div class="staff-care-meta">${entry.farrier_date ? `Last: ${html(entry.farrier_date)} (${entry.days_overdue} days ago)` : 'No farrier record yet'}</div>`;
-    const action = canManage ? `<button class="btn btn-green staff-care-btn" onclick="staffMarkFarrierDone(${entry.horse_id},this)">✅ Done</button>` : '';
+      + `<div class="staff-care-meta">${entry.farrier_date
+        ? (ar ? `آخر تحذية: ${html(entry.farrier_date)} (قبل ${entry.days_overdue} يوم)` : `Last: ${html(entry.farrier_date)} (${entry.days_overdue} days ago)`)
+        : (ar ? 'ما في تحذية مسجلة' : 'No farrier record yet')}</div>`;
+    const action = canManage ? `<button class="btn btn-green staff-care-btn" onclick="staffMarkFarrierDone(${entry.horse_id},this)">✅ ${ar ? 'تم' : 'Done'}</button>` : '';
     return `<div class="staff-care-row" id="staff-farrier-${entry.horse_id}"><div class="staff-care-name">${label}</div>${action}</div>`;
   }
 
-  function renderStaffCareBoard(board) {
-    const farrierEl = document.getElementById('staffFarrierList');
+  function renderStaffCareBoard(board, target) {
+    const farrierEl = target || document.getElementById('staffFarrierList');
     if (farrierEl) {
       farrierEl.innerHTML = (board.farrier || []).length
         ? board.farrier.map(entry => staffCareRow(entry)).join('')
-        : '<div class="member-empty">✅ No overdue farrier visits.</div>';
+        : `<div class="member-empty">✅ ${typeof currentLang !== 'undefined' && currentLang === 'ar' ? 'ما في خيول تحتاج تحذية.' : 'No overdue farrier visits.'}</div>`;
     }
   }
 
@@ -670,12 +688,25 @@
     </div>`).join('');
   }
 
+  async function openFarrierDashPage() {
+    const el = document.getElementById('farrierBoard');
+    if (!el) return;
+    el.innerHTML = '<div class="member-empty">…</div>';
+    try {
+      const board = await sbRpc('cce_staff_care_board', {});
+      renderStaffCareBoard(board || {farrier: []}, el);
+    } catch (error) {
+      el.innerHTML = `<div class="permission-denied"><strong>Unable to load the farrier list.</strong><span>${html(typeof userSafeError === 'function' ? userSafeError(error) : error.message)}</span></div>`;
+    }
+  }
+
   window.staffMarkFarrierDone = async function markFarrierDoneFromStaffPortal(horseId, btn) {
     if (!hasPermission('horse_care.manage')) return;
     if (btn) { btn.disabled = true; btn.textContent = '…'; }
     try {
       await sbRpc('cce_mark_farrier_done', {p_horse_id: horseId});
-      await openStaffMemberPortal();
+      if (document.body.classList.contains('page-dashboard')) await openFarrierDashPage();
+      else await openStaffMemberPortal();
     } catch (error) {
       if (typeof showError === 'function') showError('Farrier', error);
       if (btn) { btn.disabled = false; btn.textContent = '✅ Done'; }
@@ -735,7 +766,7 @@
   function openPortalMovementBoard(prefix) {
     const section = document.getElementById(prefix + 'MovementSection');
     const board = document.getElementById(prefix + 'MovementBoard');
-    const allowed = ['horse_care.view', 'horse_events.view'].some(hasPermission);
+    const allowed = ['horse_movement.view', 'horse_events.view'].some(hasPermission);
     if (section) section.style.display = allowed ? '' : 'none';
     if (allowed && board && window.CCE && CCE.movement) CCE.movement.open(board);
   }
