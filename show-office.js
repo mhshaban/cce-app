@@ -165,6 +165,7 @@
     const actions = [];
     if (canViewClasses()) {
       actions.push(`<button class="action-btn so-class-link" onclick="openCompetitionClasses('${attr(row.id)}')" title="Manage Classes">🏇</button>`);
+      actions.push(`<button class="action-btn so-class-print" onclick="openShowScoringForms('${attr(row.id)}')" title="Print all show forms">🖨️</button>`);
     }
     if (can('show_office.competitions.update')) {
       actions.push(`<button class="action-btn" onclick="openCompetitionEditor('${attr(row.id)}')" title="Edit">✏️</button>`);
@@ -1116,6 +1117,55 @@
         withEntries: Boolean(withEntries),
         kind: kind === 'course-saved' ? 'course' : kind,
         useSavedCourse: kind === 'course-saved',
+        logoUrl: new URL('icons/logo-gold.png', window.location.href).href
+      });
+      printWindow.document.open();
+      printWindow.document.write(documentHtml);
+      printWindow.document.close();
+      if (typeof window.closeModal === 'function') window.closeModal();
+    } catch (error) {
+      printWindow.close();
+      reportError('Show Office', error);
+    }
+  };
+
+  window.openShowScoringForms = function openShowScoringForms(id) {
+    const competition = competitionById(id);
+    if (!competition) return reportError('Show Office', new Error('Competition is not available. Refresh Show Office and try again.'));
+    const withEntries = canViewEntries()
+      ? `<button class="btn btn-amber" onclick="printShowScoringForms('${attr(competition.id)}', true)">👥 With entries<br><small>مع المتسابقين</small></button>`
+      : '';
+    window.openModal('Print All Show Forms', `
+      <div class="so-modal-intro"><span>🖨️</span><div><strong>${html(competition.competition_name)}</strong><small>Every class in one print job, in class order: scoring sheet, jump-off sheet where the class has one, and results sheet, ${html(showOffice.scoringForms?.ROWS_PER_SHEET || 20)} riders per sheet, A4 landscape.</small></div></div>
+      <div class="so-print-choices so-print-choices-show">
+        ${withEntries}
+        <button class="btn" onclick="printShowScoringForms('${attr(competition.id)}', false)">📄 Blank<br><small>فاضية</small></button>
+        <button class="btn" onclick="printShowScoringForms('${attr(competition.id)}', false, 'course')">🗺️ Course plans<br><small>الكورسات</small></button>
+      </div>`);
+  };
+
+  window.printShowScoringForms = async function printShowScoringForms(id, withEntries, kind = 'scoring') {
+    const competition = competitionById(id);
+    const forms = showOffice.scoringForms;
+    if (!competition || !forms?.buildShowDocument) return reportError('Show Office', new Error('Scoring forms are not available. Refresh and try again.'));
+    let printWindow;
+    try {
+      printWindow = forms.openPrintWindow('<!doctype html><title>Preparing forms…</title><p style="font-family:sans-serif;padding:24px">Preparing all show forms…</p>');
+    } catch (error) {
+      return reportError('Show Office', error);
+    }
+    try {
+      const rows = (await classService().listForCompetition(competition.id) || [])
+        .sort((left, right) => Number(left.sort_order || 0) - Number(right.sort_order || 0) || Number(left.id || 0) - Number(right.id || 0));
+      const classes = [];
+      for (const classRow of rows) {
+        classes.push({classRow, entries: withEntries ? await allClassEntries(classRow.id) : []});
+      }
+      const documentHtml = forms.buildShowDocument({
+        competition,
+        classes,
+        withEntries: Boolean(withEntries),
+        kind,
         logoUrl: new URL('icons/logo-gold.png', window.location.href).href
       });
       printWindow.document.open();

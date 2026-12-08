@@ -29,6 +29,11 @@ html[dir="ltr"] #page-show-office-results,html[dir="ltr"] #page-show-office-resu
 @media(max-width:480px){.so-judge-fence-grid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}.so-judge-fence{min-height:48px}.so-judge-fence-joker-pair{min-height:48px}.so-judge-fence-joker-pair .so-judge-fence{min-height:22px}}
 .so-print-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.so-print-choices .btn{padding:14px;font-size:15px;line-height:1.4}.so-print-choices small{font-size:12px;opacity:.8}
 .so-print-choices .btn[disabled]{opacity:.45;cursor:not-allowed}
+/* v4.61.0: print dialogs never leave one button alone at half width, and keep space under the last row.
+   Class dialog (4 choices) = 2 x 2; all-show dialog (3 choices) = one row on desktop, one column on phones. */
+.so-print-choices{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:18px}
+.so-print-choices-show{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){.so-print-choices-show{grid-template-columns:1fr}}
 html.so-course-lock,html.so-course-lock body{overflow:hidden}
 .so-course-overlay{display:none}
 .so-course-overlay.is-open{display:block;position:fixed;inset:0;z-index:600;background:rgba(17,26,48,.55);padding:12px}
