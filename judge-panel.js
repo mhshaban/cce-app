@@ -105,9 +105,29 @@
     return competitionClass?.scoring_format === 'accumulator_joker';
   }
 
+  function phaseSplit(competitionClass = panelData?.class) {
+    return service().phaseSplit ? service().phaseSplit(competitionClass) : null;
+  }
+
+  // Two Phase classes record phase 2 in the jump-off round.
+  function phaseName(scorePhase, competitionClass = panelData?.class) {
+    if (phaseSplit(competitionClass)) return scorePhase === 'jump_off' ? 'Phase 2' : 'Phase 1';
+    return scorePhase === 'jump_off' ? 'Jump-Off' : 'First Round';
+  }
+
+  function clearInPhaseOne(row) {
+    const score = row?.first_round;
+    return Boolean(score && !score.did_not_start && !score.eliminated && !score.retired && Number(score.faults) === 0);
+  }
+
   function fencesFor(row, scorePhase = selectedPhase) {
     const fences = scorePhase === 'jump_off' ? row?.jump_off_fences : row?.first_round_fences;
-    return Array.isArray(fences) ? fences : [];
+    const list = Array.isArray(fences) ? fences : [];
+    const split = phaseSplit();
+    if (!split) return list;
+    return list.filter(fence => scorePhase === 'jump_off'
+      ? Number(fence.fence_number) > split.phaseOne
+      : Number(fence.fence_number) <= split.phaseOne);
   }
 
   function jokerFenceNumber(fences, competitionClass) {
@@ -298,14 +318,18 @@
     const score = scoreFor(row);
     const locked = competitionClass.judging_status === 'Finalized';
     const competitionRunning = competitionClass.competition_status === 'Running';
-    const editable = canScore() && !locked && competitionRunning;
+    const editable = canScore() && !locked && competitionRunning
+      && !(phaseSplit(competitionClass) && selectedPhase === 'jump_off' && !scoreFor(row) && !clearInPhaseOne(row));
     const disabled = editable ? '' : 'disabled';
     const eliminated = score?.eliminated === true;
     const retired = score?.retired === true;
     const dns = score?.did_not_start === true;
     const special = eliminated || retired || dns;
+    const split = phaseSplit(competitionClass);
+    const notQualified = Boolean(split && selectedPhase === 'jump_off' && !score && !clearInPhaseOne(row));
     const reason = locked
       ? 'Class finalized — scores are locked.'
+      : notQualified ? 'Only riders clear in Phase 1 continue to Phase 2.'
       : !competitionRunning
         ? 'Competition must be Running before scores can be changed.'
         : !canScore() ? 'View-only access.' : '';
@@ -359,7 +383,9 @@
       - (right.placing == null ? Number.MAX_SAFE_INTEGER : right.placing)
       || left.start_number - right.start_number
     );
-    const phaseTitle = competitionClass.jump_off ? 'First Round / Jump-Off' : 'First Round';
+    const phaseTitle = competitionClass.jump_off
+      ? `${phaseName('first_round', competitionClass)} / ${phaseName('jump_off', competitionClass)}`
+      : 'First Round';
     return `<div class="card so-judge-standings">
       <div class="card-title">🏁 Provisional Ranking · ${html(phaseTitle)}</div>
       <div class="so-judge-results">${ranked.map(row => {
@@ -368,11 +394,13 @@
         return `<div class="so-judge-result-row">
           <strong>${row.placing == null ? '—' : `#${html(row.placing)}`}</strong>
           <span><b>${html(row.start_number)} · ${html(row.rider_name)}</b><small>${html(row.horse_name)}</small></span>
-          <span><small>First Round</small><b>${html(first)}</b></span>
-          ${competitionClass.jump_off ? `<span><small>Jump-Off</small><b>${html(jump)}</b></span>` : ''}
+          <span><small>${html(phaseName('first_round', competitionClass))}</small><b>${html(first)}</b></span>
+          ${competitionClass.jump_off ? `<span><small>${html(phaseName('jump_off', competitionClass))}</small><b>${html(jump)}</b></span>` : ''}
         </div>`;
       }).join('')}</div>
-      <p class="so-judge-ranking-note">${isAccumulator(competitionClass)
+      <p class="so-judge-ranking-note">${phaseSplit(competitionClass)
+        ? 'Two Phase: riders clear in Phase 1 continue straight to Phase 2. Phase 2 riders rank first by Phase 2 faults, then Phase 2 time; the rest by Phase 1 faults, then time.'
+        : isAccumulator(competitionClass)
         ? 'Provisional order uses total points (highest first; the Joker fence doubles only when chosen and cleared), then time.'
         : 'Provisional order uses the official faults entered by the judge, then time. Refusals and allowed time are displayed but do not automatically add penalties.'
       }</p>
@@ -416,8 +444,8 @@
         <div class="so-judge-summary-action">${panelActions(competitionClass)}</div>
       </div>
       <div class="so-judge-phase-tabs" role="tablist">
-        <button class="${selectedPhase === 'first_round' ? 'active' : ''}" onclick="setShowOfficeJudgePhase('first_round')">First Round</button>
-        ${competitionClass.jump_off ? `<button class="${selectedPhase === 'jump_off' ? 'active' : ''}" onclick="setShowOfficeJudgePhase('jump_off')">Jump-Off</button>` : ''}
+        <button class="${selectedPhase === 'first_round' ? 'active' : ''}" onclick="setShowOfficeJudgePhase('first_round')">${html(phaseName('first_round', competitionClass))}</button>
+        ${competitionClass.jump_off ? `<button class="${selectedPhase === 'jump_off' ? 'active' : ''}" onclick="setShowOfficeJudgePhase('jump_off')">${html(phaseName('jump_off', competitionClass))}</button>` : ''}
       </div>
       ${rows.length ? `<div class="so-judge-workspace">
         <div class="card so-judge-start-list"><div class="card-title">Start List · ${rows.length}</div>${entryButtons(rows)}</div>
@@ -588,7 +616,8 @@
             current.row_version
           );
       const key = selectedPhase === 'jump_off' ? 'jump_off_fences' : 'first_round_fences';
-      const updatedFences = fences.map(fence => fence.fence_number === fenceNumberValue
+      const allFences = Array.isArray(row[key]) ? row[key] : fences;
+      const updatedFences = allFences.map(fence => fence.fence_number === fenceNumberValue
         ? {fence_number: result.fence_number, incident: result.incident, joker_chosen: result.joker_chosen, row_version: result.row_version}
         : fence);
       const rowIndex = panelData.rows.findIndex(item => String(item.entry_id) === String(row.entry_id));
@@ -630,12 +659,21 @@
           expected_version: score?.row_version || 0
         });
       }
+      const split = phaseSplit();
+      const savedPhase = selectedPhase;
+      const savedEntryId = selectedEntryId;
+      if (split) selectedPhase = 'first_round';
       const rows = panelData.rows;
       const currentIndex = rows.findIndex(item => String(item.entry_id) === selectedEntryId);
       const next = rows.slice(currentIndex + 1).find(item => !scoreFor(item))
         || rows.find(item => !scoreFor(item));
       await refreshAfterMutation();
-      if (next) selectedEntryId = String(next.entry_id);
+      const updated = panelData?.rows?.find(item => String(item.entry_id) === savedEntryId);
+      if (split && savedPhase === 'first_round' && updated && !updated.jump_off && clearInPhaseOne(updated)) {
+        // Clear in Phase 1: the same rider continues straight into Phase 2.
+        selectedPhase = 'jump_off';
+        selectedEntryId = savedEntryId;
+      } else if (next) selectedEntryId = String(next.entry_id);
       resetTimerState();
       renderPanel();
       window.setTimeout(() => document.getElementById('showOfficeJudgeTime')?.focus(), 0);

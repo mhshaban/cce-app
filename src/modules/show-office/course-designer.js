@@ -116,7 +116,8 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
   function render() {
     const {classRow, plan, canEdit} = state;
     const disabled = canEdit ? '' : ' disabled';
-    const jumpOff = classRow.jump_off ? `<fieldset class="so-course-box"><legend>Jump-Off · الجولة الفاصلة</legend>
+    const twoPhase = Boolean(window.CCE?.showOffice?.scoringForms?.classRules?.(classRow)?.twoPhase);
+    const jumpOff = classRow.jump_off && !twoPhase ? `<fieldset class="so-course-box"><legend>Jump-Off · الجولة الفاصلة</legend>
 <label>Fences (in order) · الحواجز بالترتيب<input value="${esc(plan.jump_off.fences)}" placeholder="1, 4, 6, 8, 10" oninput="courseDesignerJumpOff('fences',this.value)"${disabled}></label>
 <label>Length · الطول (m)<input type="number" min="0" step="5" value="${plan.jump_off.length ?? ''}" oninput="courseDesignerJumpOff('length',this.value)"${disabled}></label></fieldset>` : '';
     overlay().innerHTML = `<div class="so-course-shell" role="dialog" aria-label="Course designer">

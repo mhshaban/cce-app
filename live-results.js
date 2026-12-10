@@ -142,14 +142,15 @@
       - (right.placing == null ? Number.MAX_SAFE_INTEGER : right.placing)
       || left.start_number - right.start_number
     );
+    const twoPhase = Boolean(service().phaseSplit?.(competitionClass));
     return ranked.map(row => {
       const first = scoreLabel(row.first_round);
       const jump = row.jump_off ? scoreLabel(row.jump_off) : '—';
       return `<div class="so-live-row ${row.placing === 1 ? 'is-leader' : ''}">
         ${placingBadge(row.placing)}
         <span class="so-live-competitor"><b>${html(row.start_number)} · ${html(row.rider_name)}</b><small>${html(row.horse_name)}${row.stable_name ? ` · ${html(row.stable_name)}` : ''}</small></span>
-        <span class="so-live-score ${entryStatusClass(row.first_round)}"><small>First Round</small><b>${html(first)}</b></span>
-        ${competitionClass.jump_off ? `<span class="so-live-score ${entryStatusClass(row.jump_off)}"><small>Jump-Off</small><b>${html(jump)}</b></span>` : ''}
+        <span class="so-live-score ${entryStatusClass(row.first_round)}"><small>${twoPhase ? 'Phase 1' : 'First Round'}</small><b>${html(first)}</b></span>
+        ${competitionClass.jump_off ? `<span class="so-live-score ${entryStatusClass(row.jump_off)}"><small>${twoPhase ? 'Phase 2' : 'Jump-Off'}</small><b>${html(jump)}</b></span>` : ''}
       </div>`;
     }).join('');
   }
