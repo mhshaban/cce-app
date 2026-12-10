@@ -36,14 +36,20 @@
     const source = row && typeof row === 'object' ? row : {};
     const fences = num(source.fence_count, null);
     const accumulator = text(source.scoring_format) === 'accumulator_joker';
+    const phaseOneRaw = num(source.phase_one_fences, null);
+    const fenceTotal = fences && fences > 0 ? Math.min(fences, 50) : null;
+    const phaseOne = !accumulator && fenceTotal && phaseOneRaw > 0 && phaseOneRaw < fenceTotal ? phaseOneRaw : null;
     return Object.freeze({
       number: text(source.class_number),
       name: text(source.class_name),
       height: num(source.height_cm, null),
       allowed: num(source.allowed_time_seconds, null),
       limit: num(source.time_limit_seconds, null),
-      jumpOff: source.jump_off === true || source.jump_off === 'true',
-      fences: fences && fences > 0 ? Math.min(fences, 50) : null,
+      // Two Phase classes score phase 2 in the jump-off round, but print as one round in two parts.
+      jumpOff: !phaseOne && (source.jump_off === true || source.jump_off === 'true'),
+      twoPhase: Boolean(phaseOne),
+      phaseOne,
+      fences: fenceTotal,
       accumulator,
       joker: accumulator ? num(source.joker_fence_number, fences) : null,
       knockdown: num(source.knockdown_fault_value, 4),
@@ -97,6 +103,9 @@ th.f{background:#2c3b60;font-size:3.6mm;font-weight:900}
 th.f small{font-size:2.2mm}
 th.f.blank{background:#fff}
 th.j{background:var(--gold);color:var(--navy)}
+th.f.p2{background:var(--gold);color:var(--navy)}
+th.f.p2 small{color:var(--navy)}
+th.p2s,td.p2s{border-left:.9mm solid var(--gold-dark)}
 th.j small{color:var(--navy)}
 td{border:.3mm solid var(--line);height:6.95mm;font-size:3mm;padding:0 1mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 td.n{text-align:center;font-weight:800;background:var(--cream)}
@@ -139,7 +148,9 @@ background-size:25mm 25mm,25mm 25mm,5mm 5mm,5mm 5mm;background-position:-.25mm -
     const date = dateLabels(competition.competition_date);
     const format = rules.accumulator
       ? 'Accumulator with Joker | تجميعي مع الجوكر'
-      : 'Faults then Time | أخطاء ثم وقت';
+      : rules.twoPhase
+        ? `Two Phase ${rules.phaseOne} + ${rules.fences - rules.phaseOne} | مرحلتين`
+        : 'Faults then Time | أخطاء ثم وقت';
     const chips = [
       `<b>Height</b> ${rules.height ? `${esc(rules.height)} cm` : '____'}`,
       `<b>Allowed time</b> ${rules.allowed ? `${esc(rules.allowed)} s` : '____'}`,
@@ -207,20 +218,65 @@ background-size:25mm 25mm,25mm 25mm,5mm 5mm,5mm 5mm;background-position:-.25mm -
 <div class="ft"><div class="lg">${legend}</div><div class="sig"><div>Judge signature<br>توقيع الحكم</div><div>Time of signing<br>وقت التوقيع</div></div></div></section>`;
   }
 
+  // Two Phase: one sheet, phase 1 fences then phase 2 fences, separate faults/time per phase.
+  function twoPhaseSheet(context, entries, sheetLabel) {
+    const {rules} = context;
+    const total = rules.fences;
+    const phaseOne = rules.phaseOne;
+    const fenceWidth = 7.4;
+    const tail = [['Ref.', 'رفض', 9, ''], ['Ph 1 Faults', 'أخطاء الأولى', 14, 'sum'], ['Ph 1 Time', 'وقت الأولى', 17, 'sum'],
+      ['Ph 2 Faults', 'أخطاء الثانية', 14, 'sum'], ['Ph 2 Time', 'وقت الثانية', 17, 'sum'], ['E / RT / DNS', 'إقصاء/انسحاب', 16, '']];
+    let head = `<th style="width:9mm">No.<small>رقم</small></th><th style="width:34mm">Rider<small>الفارس</small></th><th style="width:28mm">Horse<small>الحصان</small></th>`;
+    for (let fence = 1; fence <= total; fence += 1) {
+      const second = fence > phaseOne;
+      const cls = `f${second ? ' p2' : ''}${fence === phaseOne + 1 ? ' p2s' : ''}`;
+      head += `<th class="${cls}" style="width:${fenceWidth}mm">${fence}<small>${second ? 'Ph 2' : 'Ph 1'}</small></th>`;
+    }
+    tail.forEach(([en, ar, width, kind]) => {
+      head += `<th style="width:${width}mm">${en}<small dir="rtl">${ar}</small></th>`;
+    });
+    head += '<th>Notes<small>ملاحظات</small></th>';
+    let body = '';
+    for (let index = 0; index < ROWS_PER_SHEET; index += 1) {
+      const entry = entries[index];
+      let cells = '';
+      for (let fence = 1; fence <= total; fence += 1) cells += fence === phaseOne + 1 ? '<td class="p2s"></td>' : '<td></td>';
+      body += `<tr><td class="n">${entry ? esc(entry.start_number) : ''}</td><td>${entry ? esc(entry.rider_name) : ''}</td><td>${entry ? esc(entry.horse_name) : ''}</td>`
+        + cells
+        + tail.map(([, , , kind]) => `<td class="${kind}"></td>`).join('')
+        + '<td></td></tr>';
+    }
+    const k = trimNumber(rules.knockdown);
+    const r = trimNumber(rules.refusal);
+    const elim = trimNumber(rules.eliminateAfter);
+    const second = `${phaseOne + 1}–${total}`;
+    const legend = `<b>Two Phase:</b> fences 1–${phaseOne} are phase 1, fences ${second} are phase 2 (gold). Only riders <b>clear in phase 1</b> continue straight to phase 2; the others stop after fence ${phaseOne}. ✓ clear · X knockdown (${k}) · R refusal (${r}). Eliminated after <b>${elim} refusals</b>. Ranking: phase 2 riders first, by phase 2 faults then phase 2 time; then the rest by phase 1 faults, then phase 1 time.`
+      + `<div class="rtl">مرحلتين: الحواجز 1–${phaseOne} المرحلة الأولى، و${second} المرحلة الثانية (ذهبي). اللي ما عنده أخطاء في المرحلة الأولى يكمل مباشرة للمرحلة الثانية، والباقي يوقف بعد الحاجز ${phaseOne}. ✓ سليم · X إسقاط (${k}) · R رفض (${r}). الإقصاء بعد ${elim} رفض. الترتيب: أصحاب المرحلة الثانية أولاً بأخطائها ثم وقتها، ثم البقية بأخطاء ووقت المرحلة الأولى.</div>`;
+    return `<section class="page">${header(context, 'Scoring Sheet', 'ورقة تحكيم مرحلتين', sheetLabel)}
+<table><tr>${head}</tr>${body}</table>
+<div class="ft"><div class="lg">${legend}</div><div class="sig"><div>Judge signature<br>توقيع الحكم</div><div>Time of signing<br>وقت التوقيع</div></div></div></section>`;
+  }
+
   function resultsSheet(context, sheetLabel) {
     const {rules} = context;
     const metric = rules.accumulator ? 'Points<small>النقاط</small>' : 'Faults<small>الأخطاء</small>';
     const columns = [['Place<small>المركز</small>', 14], ['No.<small>رقم</small>', 12], ['Rider<small>الفارس</small>', 52],
-      ['Horse<small>الحصان</small>', 44], [`R1 ${metric}`, 20], ['R1 Time<small>وقت ج1</small>', 24]];
+      ['Horse<small>الحصان</small>', 44]];
+    if (rules.twoPhase) {
+      columns.push(['Ph 1 Faults<small dir="rtl">أخطاء الأولى</small>', 20], ['Ph 1 Time<small dir="rtl">وقت الأولى</small>', 22],
+        ['Ph 2 Faults<small dir="rtl">أخطاء الثانية</small>', 20], ['Ph 2 Time<small dir="rtl">وقت الثانية</small>', 22]);
+    } else columns.push([`R1 ${metric}`, 20], ['R1 Time<small>وقت ج1</small>', 24]);
     if (rules.jumpOff) columns.push([`JO ${metric}`, 20], ['JO Time<small>وقت الفاصل</small>', 24]);
     columns.push(['Status<small>الحالة</small>', 20], ['App ✓<small>مطابق للتطبيق</small>', 20], ['Prize / Notes<small>جائزة / ملاحظات</small>', 0]);
     const head = columns.map(([label, width]) => `<th${width ? ` style="width:${width}mm"` : ''}>${label}</th>`).join('');
     const row = `<tr><td class="n"></td>${'<td></td>'.repeat(columns.length - 1)}</tr>`;
     let rule = rules.jumpOff ? 'Jump-off riders rank first (by jump-off score, then jump-off time), then the rest by first-round score, then time. ' : '';
-    rule += rules.accumulator ? 'Most points, then fastest time.' : 'Fewest faults, then fastest time.';
+    if (rules.twoPhase) rule = 'Phase 2 riders rank first (by phase 2 faults, then phase 2 time), then the rest by phase 1 faults, then phase 1 time.';
+    else rule += rules.accumulator ? 'Most points, then fastest time.' : 'Fewest faults, then fastest time.';
     rule += ' Equal score and time = equal place. E / RT / DNS are not placed. Tick "App ✓" when the paper result matches the app.';
     let ruleAr = rules.jumpOff ? 'المشاركون في الفاصل أولاً ثم البقية. ' : '';
-    ruleAr += rules.accumulator ? 'الأكثر نقاطاً ثم الأسرع.' : 'الأقل أخطاءً ثم الأسرع.';
+    if (rules.twoPhase) ruleAr = 'أصحاب المرحلة الثانية أولاً (بأخطائها ثم وقتها)، ثم البقية بأخطاء ووقت المرحلة الأولى.';
+    else ruleAr += rules.accumulator ? 'الأكثر نقاطاً ثم الأسرع.' : 'الأقل أخطاءً ثم الأسرع.';
     ruleAr += ' المقصى والمنسحب وغير المشارك بدون ترتيب. ضع علامة عند مطابقة النتيجة مع التطبيق.';
     return `<section class="page">${header(context, 'Class Results', 'النتائج النهائية', sheetLabel)}
 <table><tr>${head}</tr>${row.repeat(ROWS_PER_SHEET)}</table>
@@ -422,6 +478,10 @@ ${marker('start', course.start, 'S', '#1E7A46')}${marker('finish', course.finish
     const jumpOff = rules.jumpOff ? `<div class="box"><h3>Jump-Off · الجولة الفاصلة</h3>
 <div class="ln">Fences · الحواجز <i>${course ? esc(course.jump_off.fences) : ''}</i></div>
 <div class="ln">Length · الطول (m) <i>${course?.jump_off.length ? cell(course.jump_off.length) : ''}</i> Allowed · المسموح (s) <i>${course && course.jump_off.length && course.speed ? allowedTimeFor(course.jump_off.length, course.speed) : ''}</i></div></div>` : '';
+    const phaseBox = rules.twoPhase ? `<div class="box"><h3>Two Phase · مرحلتين</h3>
+<div class="ln">Phase 1 · المرحلة الأولى <i>1–${rules.phaseOne}</i></div>
+<div class="ln">Phase 2 · المرحلة الثانية <i>${rules.phaseOne + 1}–${rules.fences}</i></div>
+<small>Clear in phase 1 → straight on to phase 2. No jump-off.</small></div>` : '';
     const symbols = SYMBOLS.map(([label, svg]) => `<div><svg viewBox="0 0 40 24">${svg}</svg>${label}</div>`).join('');
     const arenaW = course ? cell(course.arena.width) : '';
     const arenaL = course ? cell(course.arena.length) : '';
@@ -440,7 +500,7 @@ ${drawing}</div>
 <div class="ln">Speed · السرعة (m/min) <i>${speed}</i></div>
 <div class="ln">Allowed time · الوقت المسموح <i>${allowed}</i> Limit · الحد <i>${limit}</i></div>
 <small>Allowed time = length ÷ speed × 60${calculated ? ` = ${calculated} s` : ''}</small><small dir="rtl" style="text-align:right">الوقت المسموح = الطول ÷ السرعة × 60</small>${notes}</div>
-${jumpOff}
+${jumpOff}${phaseBox}
 <div class="box"><div class="sym">${symbols}</div></div>
 <div class="sig" style="margin-top:auto"><div>Course Designer<br>مصمم الكورس</div></div>
 </div></div></section>`;
@@ -461,6 +521,7 @@ ${jumpOff}
     const pages = [];
     const course = options.kind === 'course';
     if (course) pages.push(coursePlanSheet(context, options.useSavedCourse ? options.classRow?.course_plan : null));
+    else if (rules.twoPhase) groups.forEach((group, index) => pages.push(twoPhaseSheet(context, group, label(index))));
     else groups.forEach((group, index) => pages.push(scoreSheet(context, group, 'first_round', label(index))));
     if (!course && rules.jumpOff) groups.forEach((group, index) => pages.push(scoreSheet(context, [], 'jump_off', label(index))));
     if (!course) groups.forEach((group, index) => pages.push(resultsSheet(context, label(index))));

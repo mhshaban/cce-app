@@ -73,7 +73,8 @@
       refusal_fault_value: source.refusal_fault_value == null ? 4 : Number(source.refusal_fault_value),
       refusals_before_elimination: source.refusals_before_elimination == null ? 3 : Number(source.refusals_before_elimination),
       scoring_format: text(source.scoring_format) || 'table_a',
-      joker_fence_number: source.joker_fence_number == null || source.joker_fence_number === '' ? null : Number(source.joker_fence_number)
+      joker_fence_number: source.joker_fence_number == null || source.joker_fence_number === '' ? null : Number(source.joker_fence_number),
+      phase_one_fences: source.phase_one_fences == null || source.phase_one_fences === '' ? null : Number(source.phase_one_fences)
     };
   }
 
@@ -111,6 +112,15 @@
     if (jokerFenceNumber != null && (fenceCount == null || jokerFenceNumber > fenceCount)) {
       throw new Error('Joker fence number cannot exceed the fence count.');
     }
+    // Two Phase: fences 1..N are phase 1, the rest phase 2. Phase 2 is scored
+    // through the jump-off round, so a two-phase class always has jump_off on.
+    const phaseOneFences = positiveInteger(row.phase_one_fences, 'Phase 1 fences', {optionalValue: true, maximum: 49});
+    if (phaseOneFences != null) {
+      if (scoringFormat !== 'table_a') throw new Error('Two Phase is only available for Table A scoring.');
+      if (fenceCount == null || phaseOneFences >= fenceCount) {
+        throw new Error('Phase 1 fences must be fewer than the total number of fences.');
+      }
+    }
     return {
       competition_id: competitionId,
       class_number: row.class_number,
@@ -120,7 +130,7 @@
       competition_type: row.competition_type,
       allowed_time_seconds: allowedTime,
       time_limit_seconds: timeLimit,
-      jump_off: Boolean(row.jump_off),
+      jump_off: Boolean(row.jump_off) || phaseOneFences != null,
       entry_fee_bd: entryFee(row.entry_fee_bd),
       notes: optional(row.notes),
       fence_count: fenceCount,
@@ -128,8 +138,15 @@
       refusal_fault_value: refusalFaultValue,
       refusals_before_elimination: refusalsBeforeElimination,
       scoring_format: scoringFormat,
-      joker_fence_number: jokerFenceNumber
+      joker_fence_number: jokerFenceNumber,
+      // Only sent when the caller set it (the class dialog always does).
+      ...(phaseOneFences != null || Object.prototype.hasOwnProperty.call(input || {}, 'phase_one_fences')
+        ? {phase_one_fences: phaseOneFences} : {})
     };
+  }
+
+  function isTwoPhase(row) {
+    return Number(row?.phase_one_fences) > 0 && Number(row?.fence_count) > Number(row?.phase_one_fences);
   }
 
   function canView() {
@@ -217,6 +234,7 @@
       try {
         const row = validate({...source, competition_id: 1});
         delete row.competition_id;
+        delete row.phase_one_fences;
         return {competition_name: competitionName, competition_date: competitionDate, ...row};
       } catch (error) {
         throw new Error(`Class ${index + 1}: ${error.message}`);
@@ -234,6 +252,7 @@
       if (!competition) throw new Error(`Class backup row ${index + 1} references an unavailable competition.`);
       const validated = validate(row);
       delete validated.competition_id;
+      delete validated.phase_one_fences;
       return {
         competition_name: text(competition.competition_name),
         competition_date: text(competition.competition_date),
@@ -275,6 +294,7 @@
     SCORING_FORMATS,
     normalize,
     validate,
+    isTwoPhase,
     listForCompetition,
     countAll,
     listAll,

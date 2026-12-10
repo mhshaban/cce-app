@@ -124,6 +124,7 @@
       refusals_before_elimination: source.refusals_before_elimination == null ? 3 : Number(source.refusals_before_elimination),
       scoring_format: text(source.scoring_format) || 'table_a',
       joker_fence_number: source.joker_fence_number == null ? null : Number(source.joker_fence_number),
+      phase_one_fences: Number(source.phase_one_fences) > 0 ? Number(source.phase_one_fences) : null,
       judging_status: text(source.judging_status) || 'Not Started',
       scoring_profile: text(source.scoring_profile) || 'faults_then_time',
       ruleset_version: text(source.ruleset_version) || 'CCE 2026',
@@ -182,20 +183,44 @@
     });
   }
 
+  // Two Phase split for a class: {phaseOne, total} or null for a normal class.
+  function phaseSplit(competitionClass) {
+    const total = Number(competitionClass?.fence_count);
+    const phaseOne = Number(competitionClass?.phase_one_fences);
+    if (!(phaseOne > 0) || !(total > phaseOne) || competitionClass?.scoring_format === 'accumulator_joker') return null;
+    return Object.freeze({phaseOne, total});
+  }
+
   async function context() {
     const value = await sbRpc(CONTEXT_RPC, {});
     if (!Array.isArray(value)) throw new Error('Supabase returned an invalid judging context.');
     return value.map(normalizeContext);
   }
 
+  // The Judge Panel RPC predates Two Phase classes, so the phase split is read
+  // from the class row. A failed lookup falls back to a normal class.
+  async function phaseOneFences(classId) {
+    try {
+      const rows = await sbGet('show_office_classes', `select=phase_one_fences&id=eq.${classId}&limit=1`);
+      const value = Number(Array.isArray(rows) ? rows[0]?.phase_one_fences : null);
+      return value > 0 ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
   async function panel(classId) {
-    const value = await sbRpc(PANEL_RPC, {p_class_id: positiveInteger(classId, 'Class')});
+    const id = positiveInteger(classId, 'Class');
+    const [value, split] = await Promise.all([
+      sbRpc(PANEL_RPC, {p_class_id: id}),
+      phaseOneFences(id)
+    ]);
     if (!value || typeof value !== 'object' || Array.isArray(value)
         || !value.class || !Array.isArray(value.rows)) {
       throw new Error('Supabase returned an invalid Judge Panel.');
     }
     return Object.freeze({
-      class: normalizeContext(value.class),
+      class: normalizeContext({...value.class, phase_one_fences: split}),
       rows: value.rows.map(row => Object.freeze({
         ...row,
         entry_id: Number(row.entry_id),
@@ -492,7 +517,7 @@
     BACKUP_PAGE_SIZE,PHASES,STATUSES,INCIDENTS,
     normalizeRound,normalizeContext,normalizeFences,validateScore,validateFenceScore,
     timeToMilliseconds,millisecondsToTime,
-    context,panel,saveScore,resetScore,finalize,reopen,toggleFence,chooseJokerFence,saveFenceScore,listAll,
+    phaseSplit,context,panel,saveScore,resetScore,finalize,reopen,toggleFence,chooseJokerFence,saveFenceScore,listAll,
     backupPayload,validateBackupPayload,workbookSheets
   });
 })();

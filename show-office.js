@@ -324,11 +324,22 @@
     return `${Number(value || 0).toFixed(3)} BD`;
   }
 
+  function twoPhase(row) {
+    return Boolean(classService().isTwoPhase?.(row));
+  }
+
+  function jumpBadgeText(row, short = false) {
+    if (twoPhase(row)) return 'Two Phase';
+    if (short) return row.jump_off ? 'Yes' : 'No';
+    return row.jump_off ? 'Jump-Off' : 'No Jump-Off';
+  }
+
   function fenceScoringLabel(row) {
     if (!row.fence_count) return 'Manual entry';
     if (row.scoring_format === 'accumulator_joker') {
       return `Accumulator · ${html(row.fence_count)} fences · Joker #${html(row.joker_fence_number || row.fence_count)}`;
     }
+    if (twoPhase(row)) return `${html(row.fence_count)} · Two Phase ${html(row.phase_one_fences)} + ${html(row.fence_count - row.phase_one_fences)}`;
     return `${html(row.fence_count)} (K:${html(row.knockdown_fault_value)} R:${html(row.refusal_fault_value)}, elim @${html(row.refusals_before_elimination)})`;
   }
 
@@ -336,7 +347,7 @@
     return `<article class="so-class-card">
       <div class="so-class-card-head">
         <span><small>Class ${html(row.class_number)} · Order ${html(row.sort_order)}</small><strong>${html(row.class_name)}</strong></span>
-        <span class="so-jump-badge ${row.jump_off ? 'is-active' : ''}">${row.jump_off ? 'Jump-Off' : 'No Jump-Off'}</span>
+        <span class="so-jump-badge ${row.jump_off ? 'is-active' : ''}">${jumpBadgeText(row)}</span>
       </div>
       <dl class="so-class-details">
         <div><dt>Height</dt><dd>${row.height_cm ? `${html(row.height_cm)} cm` : '—'}</dd></div>
@@ -428,7 +439,7 @@
         <td>${row.height_cm ? `${html(row.height_cm)} cm` : '—'}</td>
         <td>${html(row.competition_type)}</td>
         <td><small>Allowed: ${row.allowed_time_seconds ? `${html(row.allowed_time_seconds)} sec` : '—'}</small><small>Limit: ${row.time_limit_seconds ? `${html(row.time_limit_seconds)} sec` : '—'}</small></td>
-        <td><span class="so-jump-badge ${row.jump_off ? 'is-active' : ''}">${row.jump_off ? 'Yes' : 'No'}</span></td>
+        <td><span class="so-jump-badge ${row.jump_off ? 'is-active' : ''}">${jumpBadgeText(row, true)}</span></td>
         <td>${row.fence_count ? (row.scoring_format === 'accumulator_joker' ? `${html(row.fence_count)} · Accumulator` : html(row.fence_count)) : '—'}</td>
         <td>${feeLabel(row.entry_fee_bd)}</td>
         <td><div class="so-actions">${classActions(row)}</div></td>
@@ -859,8 +870,9 @@
               <div class="form-group"><label for="so-class-fence-refusal">Refusal Fault Value</label><input id="so-class-fence-refusal" min="0" max="999.99" step="0.01" type="number" value="${attr(row?.refusal_fault_value ?? 4)}"></div>
               <div class="form-group"><label for="so-class-fence-threshold">Refusals Before Elimination</label><input id="so-class-fence-threshold" min="1" max="9" step="1" type="number" value="${attr(row?.refusals_before_elimination ?? 3)}"></div>
               <div class="form-group"><label for="so-class-joker-fence">Joker Fence Number (Accumulator only)</label><input id="so-class-joker-fence" min="1" max="50" step="1" type="number" value="${attr(row?.joker_fence_number ?? '')}" placeholder="Defaults to the last fence"></div>
+              <div class="form-group"><label for="so-class-phase-one">Phase 1 Fences (Two Phase only)</label><input id="so-class-phase-one" min="1" max="49" step="1" type="number" value="${attr(row?.phase_one_fences ?? '')}" placeholder="Leave empty if not Two Phase"></div>
             </div>
-            <p class="so-fence-hint">Set the number of fences to switch Judge Panel to a tap-to-score fence grid. Table A charges Knockdown/Refusal fault values; Accumulator with Joker awards each clear fence points equal to its number. At the Joker Fence Number, the judge records which obstacle the rider actually jumped — the normal fence (worth its number) or the Joker alternative (worth double) — since only one of the two is jumped per round. Leave the fence count empty to keep the manual Faults/Time form.</p>
+            <p class="so-fence-hint">Set the number of fences to switch Judge Panel to a tap-to-score fence grid. Table A charges Knockdown/Refusal fault values; Accumulator with Joker awards each clear fence points equal to its number. At the Joker Fence Number, the judge records which obstacle the rider actually jumped — the normal fence (worth its number) or the Joker alternative (worth double) — since only one of the two is jumped per round. Leave the fence count empty to keep the manual Faults/Time form. Two Phase: enter how many fences are in phase 1; the remaining fences are phase 2, and only riders clear in phase 1 continue to phase 2 (no jump-off).</p>
           </fieldset>
         </div>
         <div id="so-class-form-error" class="so-form-error" role="alert"></div>
@@ -887,7 +899,8 @@
       refusal_fault_value: formValue('so-class-fence-refusal'),
       refusals_before_elimination: formValue('so-class-fence-threshold'),
       scoring_format: formValue('so-class-scoring-format'),
-      joker_fence_number: formValue('so-class-joker-fence')
+      joker_fence_number: formValue('so-class-joker-fence'),
+      phase_one_fences: formValue('so-class-phase-one')
     };
     try {
       if (error) error.style.display = 'none';
@@ -1088,7 +1101,7 @@
       ? `<button class="btn btn-amber" onclick="printClassScoringForms('${attr(row.id)}', true)">👥 With entries<br><small>مع أسماء المتسابقين</small></button>`
       : '';
     window.openModal('Print Scoring Forms', `
-      <div class="so-modal-intro"><span>🖨️</span><div><strong>Class ${html(row.class_number)} · ${html(row.class_name)}</strong><small>Paper forms for manual scoring alongside the Judge Panel: scoring sheet${row.jump_off ? ', jump-off sheet' : ''} and results sheet, ${html(showOffice.scoringForms?.ROWS_PER_SHEET || 20)} riders per sheet, A4 landscape. Course plan: arena grid, fence list and allowed-time calculation for the course designer.</small></div></div>
+      <div class="so-modal-intro"><span>🖨️</span><div><strong>Class ${html(row.class_number)} · ${html(row.class_name)}</strong><small>Paper forms for manual scoring alongside the Judge Panel: scoring sheet${showOffice.classService?.isTwoPhase?.(row) ? ' (phase 1 and phase 2)' : (row.jump_off ? ', jump-off sheet' : '')} and results sheet, ${html(showOffice.scoringForms?.ROWS_PER_SHEET || 20)} riders per sheet, A4 landscape. Course plan: arena grid, fence list and allowed-time calculation for the course designer.</small></div></div>
       <div class="so-print-choices">
         ${withEntries}
         <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false)">📄 Blank<br><small>فاضية</small></button>

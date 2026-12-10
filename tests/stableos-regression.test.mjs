@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.61.1 cache key',()=>{
+test('all app assets use the v4.62.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.61.1 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261208-4611/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261208-4611/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261208-4611/);
-  assert.equal(read('VERSION.txt').trim(),'4.61.1');
+  assert.ok((html.match(/20261210-4620/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261210-4620/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261210-4620/);
+  assert.equal(read('VERSION.txt').trim(),'4.62.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261208-4611"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261208-4611" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261210-4620"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261210-4620" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -2420,12 +2420,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261208-4611/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261210-4620/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261208-4611/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261210-4620/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2449,9 +2449,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261208-4611');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261208-4611'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261208-4611" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261210-4620');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261210-4620'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261210-4620" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2459,8 +2459,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261208-4611');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261208-4611'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261210-4620');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261210-4620'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2596,7 +2596,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261208-4611/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261210-4620/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);
@@ -2663,4 +2663,33 @@ test('v4.61.1 farrier page for grooms and a separate Movement permission',()=>{
   assert.match(core,/health:\['health','movement','farrier'\]/);
   assert.match(html,/id="page-farrier"[\s\S]*id="farrierBoard"/);
   assert.match(portal,/if \(id === 'farrier'\) openFarrierDashPage\(\)/);
+});
+
+test('v4.62.0 Two Phase classes split the fences into phase 1 and phase 2',()=>{
+  const forms=showOfficeScoringForms();
+  const competition={competition_name:'Friday Show',competition_date:'2026-12-11'};
+  const classRow={class_number:'2',class_name:'Two Phase Adult',height_cm:80,allowed_time_seconds:45,time_limit_seconds:45,jump_off:true,fence_count:12,phase_one_fences:8,scoring_format:'table_a',knockdown_fault_value:4,refusal_fault_value:4,refusals_before_elimination:2};
+  const rules=forms.classRules(classRow);
+  assert.equal(rules.twoPhase,true);
+  assert.equal(rules.phaseOne,8);
+  assert.equal(rules.jumpOff,false,'phase 2 is not printed as a jump-off');
+  assert.equal(forms.classRules({...classRow,scoring_format:'accumulator_joker'}).twoPhase,false);
+  assert.equal(forms.classRules({...classRow,phase_one_fences:12}).twoPhase,false,'phase 1 must leave fences for phase 2');
+  const doc=forms.buildDocument({competition,classRow,entries:[{start_number:1,rider_name:'Alpha',horse_name:'A'}],withEntries:true});
+  assert.equal((doc.match(/<section class="page">/g)||[]).length,2,'one scoring sheet + results, no jump-off sheet');
+  assert.equal((doc.match(/<small>Ph 1<\/small>/g)||[]).length,8);
+  assert.equal((doc.match(/<small>Ph 2<\/small>/g)||[]).length,4);
+  assert.match(doc,/Two Phase 8 \+ 4/);
+  assert.match(doc,/Phase 2 riders rank first/);
+  assert.match(forms.buildDocument({competition,classRow,kind:'course'}),/Phase 2 · المرحلة الثانية <i>9–12<\/i>/);
+  const service=read('src/modules/show-office/class-service.js');
+  assert.match(service,/jump_off: Boolean\(row\.jump_off\) \|\| phaseOneFences != null/);
+  assert.match(service,/Phase 1 fences must be fewer than the total number of fences/);
+  assert.match(read('show-office.js'),/id="so-class-phase-one"/);
+  const judging=read('src/modules/show-office/judging-service.js');
+  assert.match(judging,/select=phase_one_fences&id=eq\./);
+  const panel=read('judge-panel.js');
+  assert.match(panel,/Only riders clear in Phase 1 continue to Phase 2\./);
+  assert.match(panel,/const allFences = Array\.isArray\(row\[key\]\) \? row\[key\] : fences;/,'phase filtering must not drop the other phase fences');
+  assert.match(read('supabase/manual/20261210_show_office_two_phase.sql'),/add column if not exists phase_one_fences smallint/);
 });
