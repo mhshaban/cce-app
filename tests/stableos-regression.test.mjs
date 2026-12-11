@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.62.0 cache key',()=>{
+test('all app assets use the v4.63.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.62.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261210-4620/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261210-4620/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261210-4620/);
-  assert.equal(read('VERSION.txt').trim(),'4.62.0');
+  assert.ok((html.match(/20261211-4630/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261211-4630/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261211-4630/);
+  assert.equal(read('VERSION.txt').trim(),'4.63.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261210-4620"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261210-4620" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261211-4630"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261211-4630" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -2420,12 +2420,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261210-4620/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261211-4630/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261210-4620/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261211-4630/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2449,9 +2449,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261210-4620');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261210-4620'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261210-4620" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261211-4630');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261211-4630'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261211-4630" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2459,8 +2459,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261210-4620');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261210-4620'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261211-4630');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261211-4630'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2596,7 +2596,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261210-4620/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261211-4630/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);
@@ -2692,4 +2692,29 @@ test('v4.62.0 Two Phase classes split the fences into phase 1 and phase 2',()=>{
   assert.match(panel,/Only riders clear in Phase 1 continue to Phase 2\./);
   assert.match(panel,/const allFences = Array\.isArray\(row\[key\]\) \? row\[key\] : fences;/,'phase filtering must not drop the other phase fences');
   assert.match(read('supabase/manual/20261210_show_office_two_phase.sql'),/add column if not exists phase_one_fences smallint/);
+});
+
+test('v4.63.0 portrait start list prints rider, horse and stable per class',()=>{
+  const forms=showOfficeScoringForms();
+  const competition={competition_name:'Friday Show',competition_date:'2026-12-11'};
+  const green={class_number:'1',class_name:'Green Class',height_cm:70,scoring_format:'table_a'};
+  const joker={class_number:'5',class_name:'Joker Class',height_cm:110,scoring_format:'accumulator_joker'};
+  const doc=forms.buildStartListDocument({competition,classes:[
+    {classRow:green,entries:[{start_number:2,rider_name:'Bravo',horse_name:'B',stable_name:''},{start_number:1,rider_name:'Alpha <x>',horse_name:'A',stable_name:'ASF Stable'}]},
+    {classRow:joker,entries:[]}
+  ]});
+  assert.match(doc,/@page\{size:A4 portrait/);
+  assert.match(doc,/<h1>Start List<\/h1><span class="ar">كشف المتسابقين<\/span>/);
+  assert.equal((doc.match(/<section class="cls/g)||[]).length,2);
+  assert.ok(doc.indexOf('Alpha &lt;x&gt;')<doc.indexOf('Bravo'),'sorted by start number and escaped');
+  assert.match(doc,/<td class="s">ASF Stable<\/td>/);
+  assert.match(doc,/<td class="s">–<\/td>/,'missing stable shows a dash');
+  assert.match(doc,/No entries yet/);
+  assert.match(doc,/Accumulator with Joker/);
+  assert.match(doc,/2 classes · 2 starters/);
+  assert.throws(()=>forms.buildStartListDocument({competition,classes:[]}),/no classes to print/);
+  const so=read('show-office.js');
+  assert.match(so,/window\.printClassStartList = /);
+  assert.match(so,/window\.printShowStartList = /);
+  assert.match(read('show-office.css'),/\.so-print-choices-show\.has-start-list/);
 });
