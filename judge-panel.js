@@ -276,6 +276,7 @@
       <button type="button" class="so-judge-timer-btn" ${disabledAttr} onclick="startShowOfficeJudgeTimer()">▶ Start</button>
       <button type="button" class="so-judge-timer-btn" ${disabledAttr} onclick="stopShowOfficeJudgeTimer()">⏸ Stop</button>
       <button type="button" class="so-judge-timer-btn" ${disabledAttr} onclick="resetShowOfficeJudgeTimer()">⟲ Reset</button>
+      ${phaseSplit() && selectedPhase === 'first_round' && !disabledAttr ? '<small class="so-judge-timer-hint">Clear in Phase 1: Stop saves Phase 1 and the Phase 2 clock starts at once.</small>' : ''}
     </div>`;
   }
 
@@ -287,14 +288,29 @@
     renderTimerDisplay();
   };
 
+  // Two Phase: a rider clear in Phase 1 rides straight on, so Stop saves Phase 1
+  // and the Phase 2 clock keeps running from the same moment.
+  function continuesIntoPhaseTwo() {
+    if (!phaseSplit() || selectedPhase !== 'first_round' || !canScore()) return false;
+    const row = selectedEntry();
+    const timeInput = document.getElementById('showOfficeJudgeTime');
+    if (!row || !timeInput || timeInput.disabled || row.jump_off) return false;
+    if (['showOfficeJudgeEliminated', 'showOfficeJudgeRetired', 'showOfficeJudgeDns']
+      .some(id => document.getElementById(id)?.checked)) return false;
+    if (isFenceClass(panelData.class)) return fenceTotals(fencesFor(row, 'first_round'), panelData.class).faults === 0;
+    return Number(document.getElementById('showOfficeJudgeFaults')?.value || 0) === 0;
+  }
+
   window.stopShowOfficeJudgeTimer = function stopShowOfficeJudgeTimer() {
     if (!timerRunning) return;
-    timerElapsedMs += Date.now() - timerStartedAt;
+    const stoppedAt = Date.now();
+    timerElapsedMs += stoppedAt - timerStartedAt;
     timerRunning = false;
     if (timerIntervalId) { window.clearInterval(timerIntervalId); timerIntervalId = null; }
     renderTimerDisplay();
     const input = document.getElementById('showOfficeJudgeTime');
     if (input) input.value = (timerElapsedMs / 1000).toFixed(3);
+    if (continuesIntoPhaseTwo()) window.saveShowOfficeJudgeScore({continueClockFrom: stoppedAt});
   };
 
   window.resetShowOfficeJudgeTimer = function resetShowOfficeJudgeTimer() {
@@ -629,7 +645,7 @@
     }
   };
 
-  window.saveShowOfficeJudgeScore = async function saveShowOfficeJudgeScore() {
+  window.saveShowOfficeJudgeScore = async function saveShowOfficeJudgeScore(options = {}) {
     const row = selectedEntry();
     if (!row || !canScore()) return;
     const formError = document.getElementById('showOfficeJudgeFormError');
@@ -675,6 +691,11 @@
         selectedEntryId = savedEntryId;
       } else if (next) selectedEntryId = String(next.entry_id);
       resetTimerState();
+      if (options?.continueClockFrom && selectedPhase === 'jump_off' && selectedEntryId === savedEntryId) {
+        timerRunning = true;
+        timerStartedAt = Number(options.continueClockFrom);
+        timerIntervalId = window.setInterval(renderTimerDisplay, 47);
+      }
       renderPanel();
       window.setTimeout(() => document.getElementById('showOfficeJudgeTime')?.focus(), 0);
     } catch (error) {
