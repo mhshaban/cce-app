@@ -115,3 +115,7 @@ html.so-course-lock,html.so-course-lock body{overflow:hidden}
 .so-course-table .so-course-no{width:100%}
 .so-course-order button{width:36px;height:38px;font-size:12px}
 }
+/* v4.63.0 start list button: class dialog has 5 choices, so the start list spans the row; show dialog has 4 → 2x2 */
+.so-print-choices .so-print-wide{grid-column:1/-1}
+.so-print-choices-show.has-start-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){.so-print-choices-show.has-start-list{grid-template-columns:1fr}}

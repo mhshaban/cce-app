@@ -1107,6 +1107,7 @@
         <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false)">📄 Blank<br><small>فاضية</small></button>
         <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false, 'course-saved')" ${row.course_plan ? '' : 'disabled title="Design the course first with 🗺️"'}>🗺️ Course from app<br><small>الكورس من التطبيق</small></button>
         <button class="btn" onclick="printClassScoringForms('${attr(row.id)}', false, 'course')">🗺️ Blank course plan<br><small>ورقة رسم كورس فاضية</small></button>
+        ${canViewEntries() ? `<button class="btn so-print-wide" onclick="printClassStartList('${attr(row.id)}')">📋 Start list (portrait)<br><small>كشف المتسابقين بالطول: الفارس والحصان والاسطبل</small></button>` : ''}
       </div>`);
   };
 
@@ -1150,10 +1151,11 @@
       : '';
     window.openModal('Print All Show Forms', `
       <div class="so-modal-intro"><span>🖨️</span><div><strong>${html(competition.competition_name)}</strong><small>Every class in one print job, in class order: scoring sheet, jump-off sheet where the class has one, and results sheet, ${html(showOffice.scoringForms?.ROWS_PER_SHEET || 20)} riders per sheet, A4 landscape.</small></div></div>
-      <div class="so-print-choices so-print-choices-show">
+      <div class="so-print-choices so-print-choices-show${canViewEntries() ? ' has-start-list' : ''}">
         ${withEntries}
         <button class="btn" onclick="printShowScoringForms('${attr(competition.id)}', false)">📄 Blank<br><small>فاضية</small></button>
         <button class="btn" onclick="printShowScoringForms('${attr(competition.id)}', false, 'course')">🗺️ Course plans<br><small>الكورسات</small></button>
+        ${canViewEntries() ? `<button class="btn" onclick="printShowStartList('${attr(competition.id)}')">📋 Start list<br><small>كشف المتسابقين بالطول</small></button>` : ''}
       </div>`);
   };
 
@@ -1189,6 +1191,49 @@
       printWindow.close();
       reportError('Show Office', error);
     }
+  };
+
+  // Portrait start list (rider, horse, stable) for one class or the whole show.
+  // The window opens inside the click (before any await) so pop-up blockers allow it.
+  async function printStartList(competition, loadClassRows, waitingText) {
+    const forms = showOffice.scoringForms;
+    if (!forms?.buildStartListDocument) return reportError('Show Office', new Error('Start list printing is not available. Refresh and try again.'));
+    let printWindow;
+    try {
+      printWindow = forms.openPrintWindow(`<!doctype html><title>Preparing start list…</title><p style="font-family:sans-serif;padding:24px">${html(waitingText)}</p>`);
+    } catch (error) {
+      return reportError('Show Office', error);
+    }
+    try {
+      const classes = [];
+      for (const classRow of await loadClassRows()) classes.push({classRow, entries: await allClassEntries(classRow.id)});
+      const documentHtml = forms.buildStartListDocument({
+        competition: competition || {},
+        classes,
+        logoUrl: new URL('icons/logo-gold.png', window.location.href).href
+      });
+      printWindow.document.open();
+      printWindow.document.write(documentHtml);
+      printWindow.document.close();
+      if (typeof window.closeModal === 'function') window.closeModal();
+    } catch (error) {
+      printWindow.close();
+      reportError('Show Office', error);
+    }
+  }
+
+  window.printClassStartList = function printClassStartList(id) {
+    const row = classById(id);
+    if (!row) return reportError('Show Office', new Error('Class is not available. Refresh Show Office and try again.'));
+    return printStartList(competitionById(row.competition_id), async () => [row], 'Preparing the start list…');
+  };
+
+  window.printShowStartList = function printShowStartList(id) {
+    const competition = competitionById(id);
+    if (!competition) return reportError('Show Office', new Error('Competition is not available. Refresh Show Office and try again.'));
+    return printStartList(competition, async () => (await classService().listForCompetition(competition.id) || [])
+      .sort((left, right) => Number(left.sort_order || 0) - Number(right.sort_order || 0) || Number(left.id || 0) - Number(right.id || 0)),
+    'Preparing the start list for every class…');
   };
 
   function printCoursePlan(row, plan) {

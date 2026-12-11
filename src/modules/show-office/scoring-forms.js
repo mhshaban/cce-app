@@ -577,6 +577,84 @@ ${pages.join('\n')}
     return documentShell(`${name} — all classes, ${kind}`, pages);
   }
 
+
+  // ---------- Start list (portrait): rider, horse and stable per class ----------
+  const START_LIST_CSS = `
+@page{size:A4 portrait;margin:10mm}
+:root{--navy:#1E2B4A;--gold:#C9A24C;--gold-dark:#A8842F;--cream:#FCFAF4;--line:#d9d2c3}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{font-family:'Cairo',sans-serif;color:var(--navy);background:#e9ecf2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.toolbar{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;background:var(--navy);color:#fff;font-size:14px}
+.toolbar button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:8px 18px;background:var(--gold);color:var(--navy);cursor:pointer}
+.sheet{width:210mm;min-height:297mm;margin:8mm auto;padding:10mm;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+@media print{html,body{background:#fff}.toolbar{display:none}.sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}}
+.hd{display:flex;align-items:stretch;height:24mm;border:.5mm solid var(--navy);border-radius:2mm;overflow:hidden;margin-bottom:5mm}
+.logo{width:28mm;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.logo img{max-height:20mm;max-width:24mm}
+.ttl{flex:1;min-width:0;padding:1.5mm 4mm;border-left:1.2mm solid var(--gold);display:flex;flex-direction:column;justify-content:center}
+.t1{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+.t1 h1{font-size:6.4mm;font-weight:900;line-height:1.15}
+.t1 .ar{color:var(--gold-dark);font-size:6mm;font-weight:900;white-space:nowrap}
+.comp{font-size:3.3mm;font-weight:700;color:#4a5570;line-height:1.5}
+.cls{break-inside:avoid;margin-bottom:4mm}
+.cls.long{break-inside:auto}
+.bar{display:flex;align-items:center;gap:3mm;background:var(--navy);color:#fff;border-radius:2mm 2mm 0 0;padding:1.8mm 3mm}
+.bar .no{background:var(--gold);color:var(--navy);border-radius:1.4mm;min-width:8mm;height:8mm;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:4.2mm}
+.bar h2{flex:1;font-size:4.4mm;font-weight:800;line-height:1.2}
+.bar h2 small{display:block;font-size:2.8mm;font-weight:600;color:#d8dcea}
+.bar .count{font-size:3mm;font-weight:800;color:var(--gold);white-space:nowrap}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead{display:table-header-group}
+th{background:var(--cream);color:var(--gold-dark);font-size:2.8mm;font-weight:800;text-align:left;padding:1mm 2.5mm;border-bottom:.5mm solid var(--gold)}
+th small{font-weight:700;color:#8a7a55;margin-left:1mm}
+td{font-size:3.3mm;padding:1mm 2.5mm;border-bottom:.25mm solid var(--line);line-height:1.3;word-wrap:break-word}
+tr{break-inside:avoid}
+tbody tr:nth-child(even) td{background:#faf8f2}
+th.n,td.n{width:13mm;text-align:center}
+td.n{font-weight:900;color:var(--gold-dark);font-size:4mm}
+td.r{font-weight:800}
+td.h{font-style:italic}
+td.s{color:#5a6680;font-size:3.1mm}
+.empty td{color:#8a93a8;text-align:center;font-style:italic}
+.ft{margin-top:3mm;font-size:2.8mm;color:#5a6680;display:flex;justify-content:space-between}
+`;
+
+  // options: {competition, classes: [{classRow, entries}], logoUrl}
+  function buildStartListDocument(options = {}) {
+    const competition = options.competition && typeof options.competition === 'object' ? options.competition : {};
+    const items = (Array.isArray(options.classes) ? options.classes : []).filter(item => item && item.classRow);
+    if (!items.length) throw new Error('There are no classes to print yet.');
+    const date = dateLabels(competition.competition_date);
+    const logo = esc(text(options.logoUrl) || 'icons/logo-gold.png');
+    let total = 0;
+    const sections = items.map(item => {
+      const rules = classRules(item.classRow);
+      const entries = sortEntries(item.entries);
+      total += entries.length;
+      const facts = [rules.height ? `${esc(rules.height)} cm` : '', rules.twoPhase ? 'Two Phase' : rules.jumpOff ? 'Jump-Off' : '',
+        rules.accumulator ? 'Accumulator with Joker' : ''].filter(Boolean).join(' · ');
+      const rows = entries.length
+        ? entries.map(entry => `<tr><td class="n">${esc(entry.start_number)}</td><td class="r">${esc(entry.rider_name)}</td><td class="h">${esc(entry.horse_name)}</td><td class="s">${esc(text(entry.stable_name) || '–')}</td></tr>`).join('')
+        : '<tr class="empty"><td colspan="4">No entries yet · لا يوجد متسابقين</td></tr>';
+      return `<section class="cls${entries.length > 22 ? ' long' : ''}"><div class="bar"><span class="no">${esc(rules.number)}</span><h2>${esc(rules.name)}${facts ? `<small>${facts}</small>` : ''}</h2><span class="count">${entries.length} starter${entries.length === 1 ? '' : 's'}</span></div>
+<table><thead><tr><th class="n">No.</th><th style="width:36%">Rider<small>الفارس</small></th><th style="width:30%">Horse<small>الحصان</small></th><th>Stable<small>الاسطبل</small></th></tr></thead><tbody>${rows}</tbody></table></section>`;
+    }).join('\n');
+    const name = text(competition.competition_name) || 'Show';
+    const scope = items.length === 1 ? `Class ${text(items[0].classRow.class_number)} ${text(items[0].classRow.class_name)}` : 'all classes';
+    const title = `${name} — start list, ${scope}`;
+    const comp = [esc(name), esc(date.en), date.ar ? `<bdi dir="rtl">${esc(date.ar)}</bdi>` : '', competition.venue ? esc(competition.venue) : ''].filter(Boolean).join(' · ');
+    return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=block" rel="stylesheet">
+<style>${START_LIST_CSS}</style></head><body>
+<div class="toolbar"><span>${esc(title)} · A4 portrait</span><button type="button" onclick="window.print()">🖨️ Print</button></div>
+<div class="sheet"><div class="hd"><div class="logo"><img src="${logo}" alt=""></div><div class="ttl"><div class="t1"><h1>Start List</h1><span class="ar">كشف المتسابقين</span></div><div class="comp">${comp}</div></div></div>
+${sections}
+<div class="ft"><span>${items.length} class${items.length === 1 ? '' : 'es'} · ${total} starters</span><span>Country Club Equestrian</span></div></div>
+<script>(document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){document.body.setAttribute('data-ready','1');setTimeout(function(){window.print()},300)});<\/script>
+</body></html>`;
+  }
+
   function openPrintWindow(documentHtml) {
     const printWindow = window.open('', '_blank');
     if (!printWindow) throw new Error('The browser blocked the print window. Allow pop-ups for this site and try again.');
@@ -597,6 +675,7 @@ ${pages.join('\n')}
     courseSvg,
     buildDocument,
     buildShowDocument,
+    buildStartListDocument,
     openPrintWindow
   });
 })();
