@@ -387,7 +387,7 @@
       ? `${phaseName('first_round', competitionClass)} / ${phaseName('jump_off', competitionClass)}`
       : 'First Round';
     return `<div class="card so-judge-standings">
-      <div class="card-title">🏁 Provisional Ranking · ${html(phaseTitle)}</div>
+      <div class="card-title so-judge-standings-title"><span>🏁 ${competitionClass.judging_status === 'Finalized' ? 'Final' : 'Provisional'} Ranking · ${html(phaseTitle)}</span><button type="button" class="btn so-judge-print" onclick="printShowOfficeRanking()">🖨️ Print ranking <small>طباعة الترتيب</small></button></div>
       <div class="so-judge-results">${ranked.map(row => {
         const first = scoreLabel(row.first_round);
         const jump = row.jump_off ? scoreLabel(row.jump_off) : '—';
@@ -704,6 +704,23 @@
       if (/changed on another device|40001/i.test(String(error?.message || error))) await loadPanel(selectedClassId);
       reportError('Score not reset', error);
     }
+  };
+
+  window.printShowOfficeRanking = function printShowOfficeRanking() {
+    try {
+      const forms = window.CCE?.showOffice?.scoringForms;
+      if (!forms?.buildRankingDocument) throw new Error('Results printing is not available. Refresh and try again.');
+      if (!panelData) throw new Error('Select a class before printing its results.');
+      const competitionClass = panelData.class;
+      const documentHtml = forms.buildRankingDocument({
+        competition: {competition_name: competitionClass.competition_name, competition_date: competitionClass.competition_date},
+        classRow: competitionClass,
+        rows: panelData.rows || [],
+        finalized: competitionClass.judging_status === 'Finalized',
+        logoUrl: new URL('icons/logo-gold.png', window.location.href).href
+      });
+      forms.openPrintWindow(documentHtml);
+    } catch (error) { reportError('Results not printed', error); }
   };
 
   window.finalizeShowOfficeClass = async function finalizeShowOfficeClass() {

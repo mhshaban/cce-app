@@ -119,3 +119,7 @@ html.so-course-lock,html.so-course-lock body{overflow:hidden}
 .so-print-choices .so-print-wide{grid-column:1/-1}
 .so-print-choices-show.has-start-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:600px){.so-print-choices-show.has-start-list{grid-template-columns:1fr}}
+.so-judge-standings>.so-judge-standings-title{justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.so-judge-print{flex:none;width:auto;margin-inline-start:auto;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--navy,#1E2B4A);color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.so-judge-print small{font-weight:700;opacity:.8;margin-inline-start:4px}
+@media (max-width:600px){.so-judge-standings>.so-judge-standings-title{flex-direction:column;align-items:stretch}.so-judge-print{width:100%;min-height:44px}}
