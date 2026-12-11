@@ -655,6 +655,72 @@ ${sections}
 </body></html>`;
   }
 
+  // ---------- Results (portrait): placings from the Judge Panel ----------
+  function rankingTime(ms) {
+    const number = Number(ms);
+    if (!Number.isInteger(number) || number <= 0) return '';
+    return (number / 1000).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+  }
+
+  function rankingCells(score, accumulator) {
+    if (!score) return '<td class="f"></td><td class="t"></td>';
+    const special = score.did_not_start ? 'DNS' : score.eliminated ? 'EL' : score.retired ? 'RT' : '';
+    if (special) return `<td class="f sp">${special}</td><td class="t"></td>`;
+    const value = accumulator ? score.points : score.faults;
+    const shown = value == null ? '' : Number(value).toFixed(2).replace(/\.00$/, '');
+    return `<td class="f">${esc(shown)}</td><td class="t">${esc(rankingTime(score.time_ms))}</td>`;
+  }
+
+  // options: {competition, classRow, rows (Judge Panel rows with placing, first_round, jump_off), logoUrl, finalized}
+  function buildRankingDocument(options = {}) {
+    const competition = options.competition && typeof options.competition === 'object' ? options.competition : {};
+    const classRow = options.classRow && typeof options.classRow === 'object' ? options.classRow : null;
+    if (!classRow) throw new Error('Select a class before printing its results.');
+    const rows = (Array.isArray(options.rows) ? options.rows : []).slice().sort((left, right) =>
+      (left.placing == null ? Number.MAX_SAFE_INTEGER : Number(left.placing))
+      - (right.placing == null ? Number.MAX_SAFE_INTEGER : Number(right.placing))
+      || Number(left.start_number) - Number(right.start_number));
+    if (!rows.length) throw new Error('This class has no entries yet.');
+    const rules = classRules(classRow);
+    const second = rules.twoPhase || Boolean(classRow.jump_off);
+    const firstName = rules.twoPhase ? 'Phase 1' : 'Round 1';
+    const secondName = rules.twoPhase ? 'Phase 2' : 'Jump-Off';
+    const unit = rules.accumulator ? 'Points' : 'Faults';
+    const date = dateLabels(competition.competition_date);
+    const logo = esc(text(options.logoUrl) || 'icons/logo-gold.png');
+    const body = rows.map(row => {
+      const place = row.placing == null ? '–' : String(row.placing);
+      const medal = ['1', '2', '3'].includes(place) ? ` class="m${place}"` : '';
+      return `<tr${medal}><td class="p">${esc(place)}</td><td class="n">${esc(row.start_number)}</td><td class="r">${esc(row.rider_name)}</td><td class="h">${esc(row.horse_name)}</td><td class="s">${esc(text(row.stable_name) || '–')}</td>${rankingCells(row.first_round, rules.accumulator)}${second ? rankingCells(row.jump_off, rules.accumulator) : ''}</tr>`;
+    }).join('');
+    const facts = [rules.height ? `${rules.height} cm` : '', rules.twoPhase ? 'Two Phase' : classRow.jump_off ? 'Jump-Off' : '',
+      rules.accumulator ? 'Accumulator with Joker · most points, then time' : 'Faults, then time'].filter(Boolean).join(' · ');
+    const status = options.finalized ? 'Final results' : 'Provisional results';
+    const name = text(competition.competition_name) || 'Show';
+    const title = `${name} — results, Class ${text(classRow.class_number)} ${text(classRow.class_name)}`;
+    const comp = [esc(name), esc(date.en), date.ar ? `<bdi dir="rtl">${esc(date.ar)}</bdi>` : ''].filter(Boolean).join(' · ');
+    const head2 = second ? `<th class="g" colspan="2">${secondName}</th>` : '';
+    const sub2 = second ? `<th class="f">${unit}</th><th class="t">Time</th>` : '';
+    return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=block" rel="stylesheet">
+<style>${START_LIST_CSS}
+th.p,td.p{width:11mm;text-align:center}td.p{font-weight:900;font-size:4.4mm}
+th.f,td.f{width:15mm;text-align:right}th.t,td.t{width:17mm;text-align:right}td.f,td.t{font-weight:800;font-variant-numeric:tabular-nums}
+td.sp{color:#9b2c2c}th.g{text-align:center;border-left:.3mm solid var(--line)}
+tr.m1 td{background:#fbf3dc!important}tr.m1 td.p{color:#b8860b}tr.m2 td.p{color:#7d8597}tr.m3 td.p{color:#a0522d}
+.sig{margin-top:14mm;display:flex;gap:20mm}.sig div{flex:1;border-top:.3mm solid var(--navy);padding-top:1.5mm;font-size:3.2mm;font-weight:700}
+.status{display:inline-block;margin-left:2mm;padding:.3mm 2.5mm;border-radius:10mm;background:var(--gold);color:var(--navy);font-size:2.8mm;font-weight:800;vertical-align:middle}</style></head><body>
+<div class="toolbar"><span>${esc(title)} · A4 portrait</span><button type="button" onclick="window.print()">🖨️ Print</button></div>
+<div class="sheet"><div class="hd"><div class="logo"><img src="${logo}" alt=""></div><div class="ttl"><div class="t1"><h1>Results<span class="status">${status}</span></h1><span class="ar">النتائج والترتيب</span></div><div class="comp">${comp}</div></div></div>
+<section class="cls${rows.length > 22 ? ' long' : ''}"><div class="bar"><span class="no">${esc(rules.number)}</span><h2>${esc(rules.name)}<small>${esc(facts)}</small></h2><span class="count">${rows.length} starter${rows.length === 1 ? '' : 's'}</span></div>
+<table><colgroup><col style="width:11mm"><col style="width:12mm"><col style="width:${second ? 24 : 30}%"><col style="width:${second ? 18 : 23}%"><col><col style="width:15mm"><col style="width:17mm">${second ? '<col style="width:15mm"><col style="width:17mm">' : ''}</colgroup><thead>${second ? `<tr><th colspan="5"></th><th class="g" colspan="2">${firstName}</th>${head2}</tr>` : ''}<tr><th class="p">Pl.</th><th class="n">No.</th><th>Rider<small>الفارس</small></th><th>Horse<small>الحصان</small></th><th>Stable<small>الاسطبل</small></th><th class="f">${unit}</th><th class="t">Time</th>${sub2}</tr></thead><tbody>${body}</tbody></table></section>
+<div class="ft"><span>EL = eliminated · RT = retired · DNS = did not start</span><span>Country Club Equestrian</span></div>
+<div class="sig"><div>Chief Judge${competition.chief_judge ? `: ${esc(competition.chief_judge)}` : ''}</div><div>Signature</div></div></div>
+<script>(document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){document.body.setAttribute('data-ready','1');setTimeout(function(){window.print()},300)});<\/script>
+</body></html>`;
+  }
+
   function openPrintWindow(documentHtml) {
     const printWindow = window.open('', '_blank');
     if (!printWindow) throw new Error('The browser blocked the print window. Allow pop-ups for this site and try again.');
@@ -676,6 +742,7 @@ ${sections}
     buildDocument,
     buildShowDocument,
     buildStartListDocument,
+    buildRankingDocument,
     openPrintWindow
   });
 })();
