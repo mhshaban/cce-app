@@ -347,6 +347,9 @@
   const financeOnlyPages = new Set(['income','expenses','overdue','receipts','reports']);
   function canOpenDashPage(id) {
     if (financeOnlyPages.has(id) && String(memberAccess?.role?.code || '').toLowerCase() === 'accountant') return false;
+    // v4.68.0: the Course Designer role sees only the Classes page (where the
+    // course designer opens), not the Show Office overview.
+    if (id === 'show-office' && String(memberAccess?.role?.code || '').toLowerCase() === 'course_designer') return false;
     return hasAny(permissionForPage(id));
   }
 
@@ -358,6 +361,8 @@
   function firstAllowedDashboardPage() {
     const role = String(memberAccess?.role?.code || '').toLowerCase();
     if (role === 'judge' && canOpenDashPage('show-office-judge')) return 'show-office-judge';
+    // v4.68.0: a Course Designer only works on class courses, so they land on Classes.
+    if (role === 'course_designer' && canOpenDashPage('show-office-classes')) return 'show-office-classes';
     const order = prefersSchedule()
       ? ['schedule','bookings','horses','dashboard','show-office','competitions','show-office-classes','show-office-entries','show-office-judge','show-office-results','income','expenses','health','movement','farrier','breeding','paddocks','bran','instructors','reports','receipts','overdue','users','audit','notifications','tools']
       // Operations (bookings/schedule) is the day-to-day workflow, so it

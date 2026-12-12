@@ -73,8 +73,35 @@ html.so-course-lock,html.so-course-lock body{overflow:hidden}
 .so-course-shell input,.so-course-shell select{direction:ltr;text-align:left;border:1px solid color-mix(in srgb,#D9DEE8 var(--tint),var(--line));border-radius:8px;padding:7px 9px;font:inherit;font-size:13px;background:var(--surface);color:var(--ink);width:100%}
 .so-course-shell input:focus,.so-course-shell select:focus{outline:none;border-color:var(--gold)}
 .so-course-shell input:disabled,.so-course-shell select:disabled{opacity:.75}
+/* v4.68.0 course designer: arena keeps its shape and stays in view while the fence list scrolls;
+   rotate handle; pill buttons and pill fields like the rest of the app. */
+.so-course-body{align-items:start}
+.so-course-left{position:sticky;top:0}
+.so-course-arena{flex:none;min-height:0;padding:8px}
+.so-course-arena svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px)}
+.so-course-rotate{cursor:grab}
+.so-course-rotate.is-turning{cursor:grabbing}
+.so-course-selection{min-height:48px;padding:6px 8px 6px 14px;border-radius:999px}
+.so-course-selection strong{font-size:14px;white-space:nowrap}
+.so-course-angle{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:28px;padding:0 10px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.so-course-tip{color:var(--muted);font-size:12.5px;font-weight:600}
+.so-course-tools{display:inline-flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.so-course-shell .btn{border-radius:999px}
+.so-course-shell .btn.so-course-mini{min-height:34px;padding:6px 14px!important;font-size:12.5px!important;font-weight:700}
+html body .so-course-shell :is(input:not([type=checkbox]),select){height:40px;min-height:40px;border-radius:999px;padding:8px 14px}
+html body .so-course-shell select:not(.badge-select):not([multiple]){padding-inline-end:30px!important;background-position:right 12px center!important}
+html body .so-course-shell .so-course-table th{padding:9px 5px!important;font-size:10.5px!important}
+html body .so-course-shell .so-course-table th:first-child{padding-left:10px!important}
+html body .so-course-shell .so-course-table td{padding:6px 4px!important}
+html body .so-course-shell .so-course-table td:first-child{padding-left:8px!important}
+html body .so-course-shell .so-course-table :is(input,select){height:36px!important;min-height:36px!important;padding:6px 10px!important;font-size:13px!important;line-height:20px!important;border-radius:999px!important}
+html body .so-course-shell .so-course-table select:not(.badge-select):not([multiple]){padding-inline-end:26px!important;background-position:right 10px center!important}
+html body .so-course-shell .so-course-table .so-course-no{width:46px!important;padding:6px 2px!important;text-align:center}
+.so-course-table td.so-course-type{min-width:112px}
+html body .so-course-shell .so-course-table td.so-course-order{padding-right:8px!important}
+.so-course-order button{width:28px;height:28px;border-radius:999px;margin-inline-start:3px;padding:0}
 /* Course designer on tablets and phones: one scrolling column, arena keeps its own shape. */
-@media (max-width:900px){.so-course-body{display:flex;flex-direction:column;gap:12px}.so-course-left,.so-course-right{flex:none;min-height:auto}.so-course-arena{flex:none;min-height:0}.so-course-arena svg{height:auto;max-height:none}
+@media (max-width:900px){.so-course-body{display:flex;flex-direction:column;gap:12px}.so-course-left,.so-course-right{flex:none;min-height:auto}.so-course-arena{flex:none;min-height:0}.so-course-arena svg{height:auto;max-height:none}.so-course-left{position:static}
 .so-course-body{overflow-x:hidden}
 .so-course-body>*,.so-course-right>*,.so-course-left>*{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .so-course-box{min-width:0;min-inline-size:0}
@@ -114,6 +141,20 @@ html.so-course-lock,html.so-course-lock body{overflow:hidden}
 .so-course-table tr.so-course-row td.so-course-order::before{content:none}
 .so-course-table .so-course-no{width:100%}
 .so-course-order button{width:36px;height:38px;font-size:12px}
+.so-course-left{position:static}
+.so-course-arena svg{max-height:none}
+.so-course-selection{border-radius:16px;padding:8px 10px;gap:6px 8px}
+.so-course-tip{flex-basis:100%;order:3;font-size:12px}
+.so-course-tools{order:4;margin-inline-start:0;width:100%}
+.so-course-tools .btn.so-course-mini{flex:1 1 auto;min-height:40px;white-space:nowrap;padding:6px 10px!important}
+html body .so-course-shell .so-course-table :is(input,select){height:40px!important;min-height:40px!important;font-size:16px!important}
+html body .so-course-shell .so-course-table .so-course-no{width:100%!important}
+html body .so-course-shell .so-course-table tr.so-course-row td{padding:0!important}
+/* the signed-in phone layout gives every table min-width:680px for sideways scrolling; fence cards must fit the screen (iOS Safari showed them cut on the right) */
+html body .so-course-shell .so-course-table{min-width:0!important;width:100%!important}
+/* iOS keeps :hover after a tap; the card is tinted as a whole (is-active), never cell by cell */
+html body .so-course-shell .so-course-table tr.so-course-row td,html body .so-course-shell .so-course-table tr.so-course-row:hover td{background:transparent!important}
+.so-course-order button{width:38px;height:38px}
 }
 /* v4.63.0 start list button: class dialog has 5 choices, so the start list spans the row; show dialog has 4 → 2x2 */
 .so-print-choices .so-print-wide{grid-column:1/-1}

@@ -1,6 +1,6 @@
 // Show Office course designer.
 // Full-screen editor to design a class's course: drag fences and the
-// start/finish on the arena, rotate them, and fill each fence's type,
+// start/finish on the arena, turn them with the gold handle (v4.68.0), and fill each fence's type,
 // height, spread and distance. The plan is saved on the class
 // (show_office_classes.course_plan) and printed on the Course Plan sheet.
 (function () {
@@ -52,7 +52,63 @@
     if (!holder) return;
     holder.innerHTML = forms().courseSvg(state.plan, {interactive: state.canEdit, selected: state.selected});
     const svg = holder.querySelector('svg');
-    if (svg && state.canEdit) attachDrag(svg);
+    if (!svg || !state.canEdit) return;
+    svg.insertAdjacentHTML('beforeend', rotateHandleSvg());
+    attachDrag(svg);
+  }
+
+  // v4.68.0: a gold handle on the selected fence (or start/finish). Drag it
+  // around the fence to turn it, no need for the rotate buttons. It sits in
+  // front of the fence (jumping side) and flips behind it near the arena edge.
+  const HANDLE_REACH = {fence: 6.2, marker: 5};
+  const round2 = value => Math.round(value * 100) / 100;
+
+  function handleGeometry(item, sign) {
+    const reach = state.selected.startsWith('f') ? HANDLE_REACH.fence : HANDLE_REACH.marker;
+    const ring = state.selected.startsWith('f') ? 3.3 : 2.2;
+    const radians = Number(item.angle || 0) * Math.PI / 180;
+    const dx = Math.sin(radians) * -sign;
+    const dy = Math.cos(radians) * sign;
+    return {
+      x: item.x + dx * reach, y: item.y + dy * reach,
+      fromX: item.x + dx * ring, fromY: item.y + dy * ring
+    };
+  }
+
+  function handleSign(item) {
+    const {width, length} = state.plan.arena;
+    const inside = point => point.x >= 0.5 && point.x <= width - 0.5 && point.y >= 0.5 && point.y <= length - 0.5;
+    return inside(handleGeometry(item, -1)) || !inside(handleGeometry(item, 1)) ? -1 : 1;
+  }
+
+  function rotateHandleSvg() {
+    const item = selectedItem();
+    if (!item) return '';
+    const sign = state.rotate?.sign || handleSign(item);
+    const {x, y, fromX, fromY} = handleGeometry(item, sign);
+    const hx = round2(x);
+    const hy = round2(y);
+    // Rotate arrow drawn as a path (an emoji glyph renders differently on iPhone).
+    const arc = `M${round2(hx + 0.62)} ${round2(hy - 0.15)} A.64 .64 0 1 1 ${round2(hx + 0.12)} ${round2(hy - 0.62)}`;
+    const head = `M${round2(hx + 0.78)} ${round2(hy - 0.78)} L${round2(hx + 0.7)} ${round2(hy - 0.05)} L${round2(hx + 0.03)} ${round2(hy - 0.3)} Z`;
+    return `<g data-rotate="1" data-sign="${sign}" class="so-course-rotate${state.rotate ? ' is-turning' : ''}">
+<line x1="${round2(fromX)}" y1="${round2(fromY)}" x2="${hx}" y2="${hy}" stroke="#C9A24C" stroke-width=".18" stroke-dasharray=".45 .3"/>
+<circle cx="${hx}" cy="${hy}" r="1.5" fill="#C9A24C" stroke="#fff" stroke-width=".25"/>
+<path d="${arc}" fill="none" stroke="#1E2B4A" stroke-width=".24" stroke-linecap="round"/><path d="${head}" fill="#1E2B4A"/>
+<circle cx="${hx}" cy="${hy}" r="3.6" fill="transparent"/></g>`;
+  }
+
+  // Snap to 5°, and to the nearest 45° when within 3° of it. Shift snaps to 15°.
+  function snapAngle(degrees, coarse = false) {
+    const step = coarse ? 15 : 5;
+    let angle = ((degrees % 360) + 360) % 360;
+    const nearest45 = Math.round(angle / 45) * 45;
+    angle = Math.abs(angle - nearest45) <= 3 ? nearest45 : Math.round(angle / step) * step;
+    return angle % 360;
+  }
+
+  function angleLabel(item) {
+    return `${Math.round(Number(item?.angle || 0))}°`;
   }
 
   function renderSummary() {
@@ -73,15 +129,19 @@
     if (!target) return;
     const item = selectedItem();
     if (!item || !state.canEdit) {
-      target.innerHTML = '<span class="so-course-hint">Drag fences on the arena. Tap one to select it and rotate. · اسحب الحواجز داخل الساحة، واضغط على حاجز عشان تختاره وتدوّره.</span>';
+      target.innerHTML = state.canEdit
+        ? '<span class="so-course-hint">Drag a fence to move it. Tap it, then drag the gold ↻ to turn it. · اسحب الحاجز عشان تحركه، واضغط عليه ثم اسحب الدائرة الذهبية ↻ عشان تدوّره.</span>'
+        : '<span class="so-course-hint">View only · عرض فقط</span>';
       return;
     }
     const label = state.selected === 'start' ? 'Start · البداية' : state.selected === 'finish' ? 'Finish · النهاية' : `Fence ${esc(selectedFence().no)}`;
-    target.innerHTML = `<strong>${label}</strong>
-<button type="button" class="btn so-course-mini" onclick="courseDesignerRotate(-15)">⟲ 15°</button>
-<button type="button" class="btn so-course-mini" onclick="courseDesignerRotate(15)">⟳ 15°</button>
-<button type="button" class="btn so-course-mini" onclick="courseDesignerRotate(90)">↻ 90°</button>
-${selectedFence() ? '<button type="button" class="btn so-course-mini so-delete" onclick="courseDesignerRemoveSelected()">🗑️ Remove · حذف</button>' : ''}`;
+    target.innerHTML = `<strong>${label}</strong><span class="so-course-angle" id="soCourseAngle">${angleLabel(item)}</span>
+<span class="so-course-tip">Drag the gold ↻ to turn · اسحب الدائرة الذهبية للتدوير</span>
+<span class="so-course-tools">
+<button type="button" class="btn so-course-mini" onclick="courseDesignerRotate(-15)" title="Turn left 15°" aria-label="Turn left 15°">⟲ 15°</button>
+<button type="button" class="btn so-course-mini" onclick="courseDesignerRotate(15)" title="Turn right 15°" aria-label="Turn right 15°">⟳ 15°</button>
+${selectedFence() ? '<button type="button" class="btn so-course-mini so-delete" onclick="courseDesignerRemoveSelected()">🗑️ Remove · حذف</button>' : ''}
+</span>`;
   }
 
   function fenceRow(fence, index) {
@@ -165,6 +225,23 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
 
   function attachDrag(svg) {
     svg.addEventListener('pointerdown', event => {
+      state.pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+      // A second finger while a fence is held: twist both fingers to turn it.
+      if (state.pointers.size === 2 && selectedItem()) {
+        const [first, second] = [...state.pointers.values()];
+        state.drag = null;
+        state.rotate = null;
+        state.twist = {start: Math.atan2(second.y - first.y, second.x - first.x), base: Number(selectedItem().angle || 0)};
+        event.preventDefault();
+        return;
+      }
+      const handle = event.target.closest('[data-rotate]');
+      if (handle && selectedItem()) {
+        state.rotate = {pointerId: event.pointerId, sign: Number(handle.getAttribute('data-sign')) || -1};
+        event.preventDefault();
+        renderArena();
+        return;
+      }
       const group = event.target.closest('[data-drag]');
       if (!group) {
         state.selected = '';
@@ -182,8 +259,40 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
     });
   }
 
+  function updateAngleLabel(item) {
+    const label = document.getElementById('soCourseAngle');
+    if (label) label.textContent = angleLabel(item);
+  }
+
   function onPointerMove(event) {
-    if (!state?.drag) return;
+    if (!state) return;
+    if (state.pointers.has(event.pointerId)) state.pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+    if (state.twist && state.pointers.size >= 2) {
+      const item = selectedItem();
+      if (!item) return;
+      const [first, second] = [...state.pointers.values()];
+      const now = Math.atan2(second.y - first.y, second.x - first.x);
+      item.angle = snapAngle(state.twist.base + (now - state.twist.start) * 180 / Math.PI);
+      state.dirty = true;
+      renderArena();
+      updateAngleLabel(item);
+      return;
+    }
+    if (state.rotate && event.pointerId === state.rotate.pointerId) {
+      const svg = document.querySelector('#soCourseArena svg');
+      const item = selectedItem();
+      if (!svg || !item) return;
+      const point = svgPoint(svg, event);
+      if (Math.hypot(point.x - item.x, point.y - item.y) < 0.6) return;
+      // The handle sits on the fence's local -y (sign -1) or +y (sign 1) axis.
+      const pointer = Math.atan2(point.y - item.y, point.x - item.x) * 180 / Math.PI;
+      item.angle = snapAngle(pointer + (state.rotate.sign === 1 ? -90 : 90), event.shiftKey);
+      state.dirty = true;
+      renderArena();
+      updateAngleLabel(item);
+      return;
+    }
+    if (!state.drag) return;
     const svg = document.querySelector('#soCourseArena svg');
     const item = selectedItem();
     if (!svg || !item) return;
@@ -195,8 +304,15 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
     renderSummary();
   }
 
-  function onPointerUp() {
-    if (state?.drag) state.drag = null;
+  function onPointerUp(event) {
+    if (!state) return;
+    state.pointers.delete(event?.pointerId);
+    if (state.twist && state.pointers.size < 2) state.twist = null;
+    if (state.drag && state.drag.pointerId === event?.pointerId) state.drag = null;
+    if (state.rotate && state.rotate.pointerId === event?.pointerId) {
+      state.rotate = null;
+      renderArena();
+    }
   }
 
   function onKey(event) {
@@ -220,12 +336,16 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
       plan: saved || forms().defaultCoursePlan(classRow),
       selected: '',
       drag: null,
+      rotate: null,
+      twist: null,
+      pointers: new Map(),
       dirty: !saved
     };
     overlay().classList.add('is-open');
     document.documentElement.classList.add('so-course-lock');
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
     window.addEventListener('keydown', onKey);
     render();
   }
@@ -237,6 +357,7 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
     state = null;
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('pointerup', onPointerUp);
+    window.removeEventListener('pointercancel', onPointerUp);
     window.removeEventListener('keydown', onKey);
     document.documentElement.classList.remove('so-course-lock');
     const element = document.getElementById(OVERLAY_ID);
@@ -265,6 +386,7 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
     item.angle = ((Number(item.angle || 0) + Number(step)) % 360 + 360) % 360;
     state.dirty = true;
     renderArena();
+    updateAngleLabel(item);
   };
 
   window.courseDesignerAddFence = function courseDesignerAddFence() {

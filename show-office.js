@@ -1263,7 +1263,7 @@
       designer.open({
         classRow: row,
         competition: competitionById(row.competition_id) || {},
-        canEdit: can('show_office.classes.update'),
+        canEdit: can('show_office.course.design') || can('show_office.classes.update'),
         onSave: async plan => {
           try {
             const saved = await classService().saveCoursePlan(row.id, plan, row);
