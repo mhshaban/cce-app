@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.67.0 cache key',()=>{
+test('all app assets use the v4.68.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.67.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261212-4670/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261212-4670/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261212-4670/);
-  assert.equal(read('VERSION.txt').trim(),'4.67.0');
+  assert.ok((html.match(/20261212-4680/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261212-4680/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261212-4680/);
+  assert.equal(read('VERSION.txt').trim(),'4.68.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261212-4670"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261212-4670" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261212-4680"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261212-4680" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -2408,24 +2408,79 @@ test('Show Office course designer plan prints the drawn course and fence details
 });
 
 test('Show Office class service saves only the course plan',async()=>{
-  const calls=[];
-  const service=showOfficeClassService({sbPatch:async(table,id,data)=>{calls.push({table,id,data});return [{id,course_plan:data.course_plan}];}});
+  // v4.68.0: through cce_save_course_plan, so a Course Designer can save without editing the class.
+  const rpcCalls=[];
+  const audits=[];
+  const service=showOfficeClassService({
+    sbRpc:async(fn,payload)=>{rpcCalls.push({fn,payload});return {id:payload.p_class_id,course_plan:payload.p_plan};},
+    sbPatch:async()=>{throw new Error('direct update must not run');},
+    queueAudit:(...args)=>audits.push(args)
+  });
   const saved=await service.saveCoursePlan(7,{arena:{width:60,length:40}});
+  assert.equal(rpcCalls[0].fn,'cce_save_course_plan');
+  assert.deepEqual(Object.keys(rpcCalls[0].payload),['p_class_id','p_plan']);
+  assert.equal(rpcCalls[0].payload.p_class_id,7);
+  assert.equal(saved.course_plan.arena.width,60);
+  assert.equal(audits[0][1],'show_office_classes');
+  await assert.rejects(service.saveCoursePlan(7,[1]),/must be an object/);
+
+  // Before the database update is applied, a class editor falls back to the direct course_plan update.
+  const calls=[];
+  const fallback=showOfficeClassService({
+    sbRpc:async()=>{throw new Error('Could not find the function public.cce_save_course_plan(p_class_id, p_plan) in the schema cache');},
+    sbPatch:async(table,id,data)=>{calls.push({table,id,data});return [{id,course_plan:data.course_plan}];},
+    canUser:code=>code==='show_office.classes.update'
+  });
+  const viaPatch=await fallback.saveCoursePlan(7,{arena:{width:50,length:40}});
   assert.deepEqual(Object.keys(calls[0].data),['course_plan']);
   assert.equal(calls[0].table,'show_office_classes');
-  assert.equal(saved.course_plan.arena.width,60);
-  await assert.rejects(service.saveCoursePlan(7,[1]),/must be an object/);
+  assert.equal(viaPatch.course_plan.arena.width,50);
+  // A Course Designer without class edit rights never falls back to the table update.
+  const designer=showOfficeClassService({
+    sbRpc:async()=>{throw new Error('Could not find the function public.cce_save_course_plan');},
+    sbPatch:async()=>{throw new Error('direct update must not run');},
+    canUser:code=>code==='show_office.course.design'
+  });
+  await assert.rejects(designer.saveCoursePlan(7,{arena:{width:60,length:40}}),/cce_save_course_plan/);
+});
+
+test('v4.68.0 Course Designer role: courses only, and fences turn by dragging the gold handle',()=>{
+  const sql=read('supabase/migrations/20261212_course_designer_role_v4680.sql');
+  assert.match(sql,/'show_office\.course\.design'/);
+  assert.match(sql,/'course_designer','Course Designer','مصمم المسار'/);
+  assert.match(sql,/values \('show_office\.classes\.view'\),\('show_office\.course\.design'\)/,'the role gets only class view + course design');
+  assert.match(sql,/set course_plan=p_plan/);
+  assert.doesNotMatch(sql,/set course_plan=p_plan,/,'the RPC changes nothing but the course plan');
+  assert.match(sql,/security definer/);
+  assert.match(sql,/grant execute on function public\.cce_save_course_plan\(bigint,jsonb\) to authenticated/);
+  assert.match(read('supabase/rollback/rollback_v4680_course_designer.sql'),/drop function if exists public\.cce_save_course_plan/);
+  const so=read('show-office.js');
+  assert.match(so,/canEdit: can\('show_office\.course\.design'\) \|\| can\('show_office\.classes\.update'\)/);
+  const portal=read('member-portal.js');
+  assert.match(portal,/role === 'course_designer' && canOpenDashPage\('show-office-classes'\)\) return 'show-office-classes'/);
+  assert.match(portal,/id === 'show-office' && String\(memberAccess\?\.role\?\.code \|\| ''\)\.toLowerCase\(\) === 'course_designer'/);
+  const designer=read('src/modules/show-office/course-designer.js');
+  assert.match(designer,/function rotateHandleSvg\(\)/);
+  assert.match(designer,/data-rotate="1"/);
+  assert.match(designer,/state\.twist = \{/,'two-finger twist turns the selected fence');
+  assert.match(designer,/function snapAngle\(/);
+  assert.match(designer,/window\.addEventListener\('pointercancel', onPointerUp\)/);
+  assert.doesNotMatch(designer,/courseDesignerRotate\(90\)/);
+  const css=read('show-office.css');
+  assert.match(css,/\.so-course-left\{position:sticky;top:0\}/,'arena stays in view while the fence list scrolls');
+  assert.match(css,/html body \.so-course-shell \.so-course-table\{min-width:0!important;width:100%!important\}/,'fence cards fit the iPhone screen');
+  assert.match(css,/\.so-course-angle\{/);
 });
 
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261212-4670/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261212-4680/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261212-4670/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261212-4680/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2449,9 +2504,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261212-4670');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261212-4670'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261212-4670" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261212-4680');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261212-4680'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261212-4680" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2459,8 +2514,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261212-4670');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261212-4670'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261212-4680');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261212-4680'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2596,7 +2651,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261212-4670/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261212-4680/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);

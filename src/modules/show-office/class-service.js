@@ -6,6 +6,7 @@
   window.CCE = window.CCE || {};
   const showOffice = window.CCE.showOffice = window.CCE.showOffice || {};
   const TABLE = 'show_office_classes';
+  const COURSE_PLAN_RPC = 'cce_save_course_plan';
   const BACKUP_PAGE_SIZE = 1000;
   const CLASS_NUMBER_MAX = 30;
   const CLASS_NAME_MAX = 180;
@@ -210,9 +211,25 @@
       throw new Error('Course plan must be an object.');
     }
     if (plan != null && JSON.stringify(plan).length > 150000) throw new Error('Course plan is too large.');
-    const rows = await sbPatch(TABLE, id, {course_plan: plan == null ? null : plan}, {before});
-    if (!rows?.[0]) throw new Error('The class was not found or could not be updated.');
-    return normalize(rows[0]);
+    const value = plan == null ? null : plan;
+    // v4.68.0: the save goes through cce_save_course_plan, which changes only
+    // course_plan. A Course Designer account may call it without having the
+    // right to edit the class itself. Before that database update is applied,
+    // an account that can edit classes falls back to the direct update.
+    let saved;
+    try {
+      saved = await sbRpc(COURSE_PLAN_RPC, {p_class_id: Number(id), p_plan: value});
+    } catch (error) {
+      const missing = /cce_save_course_plan|PGRST202|schema cache|could not find the function/i.test(String(error?.message || error));
+      if (!missing || (typeof window.canUser === 'function' && !window.canUser('show_office.classes.update'))) throw error;
+      const rows = await sbPatch(TABLE, id, {course_plan: value}, {before});
+      if (!rows?.[0]) throw new Error('The class was not found or could not be updated.');
+      return normalize(rows[0]);
+    }
+    const row = Array.isArray(saved) ? saved[0] : saved;
+    if (!row || typeof row !== 'object') throw new Error('The class was not found or could not be updated.');
+    if (typeof queueAudit === 'function') queueAudit('update', TABLE, id, before, row);
+    return normalize(row);
   }
 
   async function remove(id, before = null) {
