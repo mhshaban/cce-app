@@ -1041,3 +1041,11 @@ body.member-authenticated textarea{min-height:116px!important;padding:14px!impor
 .farrier-page #farrierBoard{display:grid;gap:10px}
 .farrier-page .staff-care-btn{border-radius:999px}
 .farrier-page .staff-care-row{margin-bottom:0}
+
+/* Coach cards on phones: the four round actions move to their own row under
+   the details (same divider as the user cards) so the chips keep full width. */
+@media (max-width:600px){
+  #instructorsGrid .instr-card{flex-wrap:wrap!important}
+  #instructorsGrid .instr-card>div:nth-child(2){flex:1 1 0!important}
+  #instructorsGrid .instr-actions{flex:1 0 100%!important;justify-content:flex-start;border-top:1px solid var(--line,#E3D9C6);padding-top:12px;margin-top:2px}
+}

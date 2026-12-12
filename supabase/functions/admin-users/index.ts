@@ -156,7 +156,7 @@ Deno.serve(async (req) => {
       return json({users, roles, permissions, role_permissions: rolePermissions, user_permissions: userPermissions, instructors, owners})
     }
 
-    if (['create_user','update_user','reset_password','set_active'].includes(action)) await requirePermission('users.manage')
+    if (['create_user','update_user','reset_password','set_active','delete_user'].includes(action)) await requirePermission('users.manage')
     if (['create_role','update_role'].includes(action)) await requirePermission('roles.manage')
 
     if (action === 'create_user') {
@@ -254,6 +254,30 @@ Deno.serve(async (req) => {
       const {error} = await admin.from('profiles').update({is_active:isActive}).eq('id', userId)
       if (error) return fail(error.message)
       await audit(isActive ? 'activate_user':'deactivate_user', userId, oldProfile, {...oldProfile,is_active:isActive})
+      return json({ok:true})
+    }
+
+    if (action === 'delete_user') {
+      const userId = String(input.user_id ?? '')
+      if (!userId) return fail('User id is required')
+      if (userId === caller.id) return fail('You cannot delete your own account', 409)
+      await ensureManageableTarget(userId)
+      const {data: oldProfile, error: readError} = await admin.from('profiles').select('*').eq('id', userId).maybeSingle()
+      if (readError) return fail(readError.message)
+      if (oldProfile?.role_id) {
+        const {data: targetRole} = await admin.from('app_roles').select('code').eq('id', oldProfile.role_id).maybeSingle()
+        if (targetRole?.code === 'super_admin') {
+          const {count} = await admin.from('profiles').select('id', {count: 'exact', head: true}).eq('role_id', oldProfile.role_id).eq('is_active', true).neq('id', userId)
+          if (!count) return fail('You cannot delete the last active super admin', 409)
+        }
+      }
+      // instructors.auth_user_id has no ON DELETE rule: unlink the coach first, keep the coach row.
+      const {error: unlinkError} = await admin.from('instructors').update({auth_user_id: null}).eq('auth_user_id', userId)
+      if (unlinkError) return fail(unlinkError.message)
+      const {data: authUser} = await admin.auth.admin.getUserById(userId)
+      const {error: deleteError} = await admin.auth.admin.deleteUser(userId)
+      if (deleteError) return fail(deleteError.message)
+      await audit('delete_user', userId, oldProfile ?? {email: authUser?.user?.email ?? null}, null)
       return json({ok:true})
     }
 

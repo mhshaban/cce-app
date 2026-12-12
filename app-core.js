@@ -5007,8 +5007,9 @@ function renderInstructors(){
     const active=!!instr.active;
     const trainerShare=income.filter(r=>String(r.instructor_id||'')===String(instr.id)&&trainingSplitEnabled(r)).reduce((sum,r)=>sum+incomeInstructorShare(r),0);
     const canSeeFinance=typeof window.canUser!=='function'||window.canUser('income.view');
+    const canDeleteInstr=typeof window.canUser!=='function'||window.canUser('instructors.delete');
 
-    return `<div style="background:var(--surface,#fff);border:1px solid var(--line,#E3D9C6);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px">
+    return `<div class="instr-card" style="background:var(--surface,#fff);border:1px solid var(--line,#E3D9C6);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px">
       <div style="width:46px;height:46px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;flex-shrink:0">&#127919;</div>
       <div style="flex:1;min-width:0">
         <div style="font-weight:700;font-size:15px;color:var(--ink,#1E2B4A)">${esc(instr.name)}</div>
@@ -5021,10 +5022,11 @@ function renderInstructors(){
           <span style="font-size:11px;background:color-mix(in srgb,#F0F1F4 var(--tint,100%),var(--surface,#fff));color:var(--muted);border-radius:6px;padding:2px 8px;font-weight:600">Password protected</span>
         </div>
       </div>
-      <div style="display:flex;gap:6px;flex-shrink:0">
+      <div class="instr-actions" style="display:flex;gap:6px;flex-shrink:0">
         <button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 10px;font-size:15px" title="Edit" onclick="editInstructor(${instr.id})">&#9999;&#65039;</button>
         <button class="action-btn" style="background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--amber);padding:8px 10px;font-size:15px" title="Reset Password" onclick="resetInstrPIN(${instr.id},${jsStr(instr.name)})">&#128273;</button>
         <button class="action-btn" style="background:${active?'#FDECEA':'#E8F5EE'};color:${active?'var(--red)':'var(--green)'};padding:8px 10px;font-size:15px" title="${active?'Deactivate':'Activate'}" onclick="toggleInstructor(${instr.id},${active})">${active?'&#128683;':'&#9989;'}</button>
+        ${canDeleteInstr?`<button class="action-btn instr-delete-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:8px 10px;font-size:15px" title="Delete" aria-label="Delete" onclick="deleteInstructor(${instr.id})">&#128465;&#65039;</button>`:''}
       </div>
     </div>`;
   }).join('');
@@ -5119,6 +5121,55 @@ async function saveInstrPIN(id){
     alert('✅ Password updated successfully!');
     await loadAll();
   }catch(e){showError('Error',e);}
+}
+
+// Delete a coach only when nothing in the books points at them. Lessons
+// (schedule) and income rows keep instructor_id with ON DELETE RESTRICT, so a
+// coach with history is deactivated instead to keep reports and shares intact.
+async function deleteInstructor(id){
+  const instr=instructorById(id); if(!instr) return;
+  const ar=(typeof currentLang!=='undefined'?currentLang:document.documentElement.lang)==='ar';
+  const name=instr.name||'';
+  let lessons=0,incomeRows=0;
+  try{
+    [lessons,incomeRows]=await Promise.all([
+      sbCount('schedule',`instructor_id=eq.${id}`),
+      sbCount('income',`instructor_id=eq.${id}`)
+    ]);
+  }catch(e){showError('Delete instructor',e);return;}
+  if(lessons||incomeRows){
+    const parts=[];
+    if(lessons)parts.push(ar?`${lessons} حصة في الجدول`:`${lessons} lesson${lessons===1?'':'s'} in the schedule`);
+    if(incomeRows)parts.push(ar?`${incomeRows} قيد دخل`:`${incomeRows} income record${incomeRows===1?'':'s'}`);
+    const msg=ar
+      ?`لا يمكن حذف المدرب ${name} لأنه مرتبط بـ ${parts.join(' و ')}. الحذف يكسر السجلات والتقارير.\n\nتقدر توقفه بدل الحذف، فيختفي من قوائم الحجز وتبقى سجلاته.`
+      :`${name} can't be deleted because they are linked to ${parts.join(' and ')}. Deleting would break history and reports.\n\nYou can deactivate them instead: they leave the booking lists and their records stay.`;
+    if(instr.active){
+      if(await cceConfirm(msg,{danger:false,okLabel:ar?'إيقاف المدرب':'Deactivate'})){
+        try{await sbPatch('instructors',id,{active:false});await loadAll();}catch(e){showError('Error',e);}
+      }
+    }else{
+      await cceConfirm(msg,{danger:false,okLabel:ar?'حسناً':'OK'});
+    }
+    return;
+  }
+  const msg=ar
+    ?`حذف المدرب ${name} نهائياً؟\n\nإذا كان مربوطاً بحساب مستخدم، يبقى الحساب لكن يُفك ربطه بالمدرب. لا يمكن التراجع.`
+    :`Delete coach ${name} permanently?\n\nIf a user account is linked to this coach, the account stays but is unlinked. This cannot be undone.`;
+  if(!await cceConfirm(msg,{danger:true,okLabel:ar?'نعم، احذف':'Yes, delete'})) return;
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/instructors?id=eq.${id}`,{method:'DELETE',headers:buildHeaders('return=representation')});
+    if(!r.ok){
+      const body=await r.text();
+      if(/foreign key|23503/i.test(body))throw new Error(ar?'المدرب مرتبط بسجلات أخرى ولا يمكن حذفه. أوقفه بدلاً من ذلك.':'This coach is linked to other records and cannot be deleted. Deactivate instead.');
+      throw new Error(body);
+    }
+    const rows=await r.json().catch(()=>[]);
+    if(!Array.isArray(rows)||!rows.length)throw new Error(ar?'ليس لديك صلاحية حذف المدربين.':'You do not have permission to delete coaches.');
+    if(typeof queueAudit==='function')queueAudit('delete','instructors',id,instr,null);
+    await loadAll();
+    if(typeof cceToast==='function')cceToast(ar?`تم حذف ${name}`:`${name} deleted`);
+  }catch(e){showError('Delete instructor',e);}
 }
 
 async function toggleInstructor(id,isActive){
@@ -5262,7 +5313,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261211-4650', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261212-4670', {scope:'./'})
       .then(reg => {
 
         reg.update();
