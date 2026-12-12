@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.65.0 cache key',()=>{
+test('all app assets use the v4.67.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.65.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261211-4650/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261211-4650/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261211-4650/);
-  assert.equal(read('VERSION.txt').trim(),'4.65.0');
+  assert.ok((html.match(/20261212-4670/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261212-4670/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261212-4670/);
+  assert.equal(read('VERSION.txt').trim(),'4.67.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261211-4650"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261211-4650" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261212-4670"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261212-4670" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -2420,12 +2420,12 @@ test('Show Office class service saves only the course plan',async()=>{
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261211-4650/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261212-4670/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261211-4650/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261212-4670/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2449,9 +2449,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261211-4650');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261211-4650'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261211-4650" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261212-4670');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261212-4670'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261212-4670" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2459,8 +2459,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261211-4650');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261211-4650'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261212-4670');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261212-4670'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2596,7 +2596,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261211-4650/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261212-4670/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);
@@ -2754,4 +2754,24 @@ test('v4.65.0 Two Phase: Stop on a clear Phase 1 saves it and keeps the Phase 2 
   assert.match(panel,/selectedPhase === 'jump_off' && selectedEntryId === savedEntryId/);
   assert.match(panel,/Clear in Phase 1: Stop saves Phase 1 and the Phase 2 clock starts at once\./);
   assert.match(read('show-office.css'),/\.so-judge-timer-hint\{/);
+});
+
+test('v4.67.0 delete users and coaches safely',()=>{
+  const portal=read('member-portal.js');
+  assert.match(portal,/window\.deleteMember = async function deleteMember\(userId\)/);
+  assert.match(portal,/user\.id !== memberAccess\?\.profile\?\.id \? `<button class="danger member-delete-btn"/,'no delete button on your own account');
+  assert.match(portal,/callAdminUsers\('delete_user', \{user_id:userId\}\)/);
+  const fn=read('supabase/functions/admin-users/index.ts');
+  assert.match(fn,/'set_active','delete_user'\]\.includes\(action\)\) await requirePermission\('users\.manage'\)/);
+  assert.match(fn,/if \(userId === caller\.id\) return fail\('You cannot delete your own account', 409\)/);
+  assert.match(fn,/You cannot delete the last active super admin/);
+  assert.match(fn,/from\('instructors'\)\.update\(\{auth_user_id: null\}\)\.eq\('auth_user_id', userId\)/,'coach row is unlinked, not deleted');
+  assert.ok(fn.indexOf("admin.auth.admin.deleteUser(userId)\n      if (deleteError)")<fn.indexOf("await audit('delete_user'"),'audit only after a successful delete');
+  const core=read('app-core.js');
+  assert.match(core,/async function deleteInstructor\(id\)/);
+  assert.match(core,/sbCount\('schedule',`instructor_id=eq\.\$\{id\}`\)/);
+  assert.match(core,/sbCount\('income',`instructor_id=eq\.\$\{id\}`\)/);
+  assert.match(core,/window\.canUser\('instructors\.delete'\)/);
+  assert.match(core,/onclick="deleteInstructor\(\$\{instr\.id\}\)"/);
+  assert.match(read('member-portal.css'),/#instructorsGrid \.instr-actions\{flex:1 0 100%!important/);
 });

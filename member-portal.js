@@ -844,7 +844,7 @@
         <div class="member-user-head"><div class="member-avatar">${html(initials(profile.full_name || profile.username || loginEmail))}</div><div><div class="member-user-name">${html(profile.full_name || 'Unnamed user')}</div><div class="member-user-email">${profile.username ? '@'+html(profile.username)+' · ' : ''}${html(emailLabel)}</div></div></div>
         <div class="member-user-meta"><span class="member-chip">${html(role.name_en || role.code || 'No role')}</span><span class="member-chip ${profile.is_active === false ? 'inactive':'active'}">${profile.is_active === false ? 'Inactive':'Active'}</span>${mapping ? `<span class="member-chip">${mapping}</span>`:''}</div>
         <div class="member-user-actions">
-          ${hasPermission('users.manage') ? `<button onclick="openEditMember('${attr(user.id)}')">✏️ Edit</button><button class="warn" onclick="openResetMemberPassword('${attr(user.id)}','${attr(profile.full_name || user.email)}')">🔑 Password</button><button class="${profile.is_active === false ? '' : 'danger'}" onclick="toggleMemberActive('${attr(user.id)}',${profile.is_active === false})">${profile.is_active === false ? '✓ Activate':'⛔ Deactivate'}</button>` : ''}
+          ${hasPermission('users.manage') ? `<button onclick="openEditMember('${attr(user.id)}')">✏️ Edit</button><button class="warn" onclick="openResetMemberPassword('${attr(user.id)}','${attr(profile.full_name || user.email)}')">🔑 Password</button><button class="${profile.is_active === false ? '' : 'danger'}" onclick="toggleMemberActive('${attr(user.id)}',${profile.is_active === false})">${profile.is_active === false ? '✓ Activate':'⛔ Deactivate'}</button>${user.id !== memberAccess?.profile?.id ? `<button class="danger member-delete-btn" onclick="deleteMember('${attr(user.id)}')">🗑️ Delete</button>` : ''}` : ''}
         </div>
       </article>`;
     }).join('')}</div>`;
@@ -1039,6 +1039,26 @@
     if (!await cceConfirm(`Are you sure you want to ${action} this user?`)) return;
     try { await callAdminUsers('set_active', {user_id:userId,is_active:activate}); accessAdminData = null; await loadAccessAdmin(true); }
     catch (error) { showError('Update user', error); }
+  };
+
+  // Removes the login and profile for good. History tables keep their rows:
+  // created_by/updated_by columns are ON DELETE SET NULL, horses.owner_profile_id
+  // is SET NULL, and the coach record itself is not deleted (only unlinked).
+  window.deleteMember = async function deleteMember(userId) {
+    if (!hasPermission('users.manage')) return;
+    const user = (accessAdminData?.users || []).find(item => item.id === userId); if (!user) return;
+    const ar = (typeof currentLang !== 'undefined' ? currentLang : document.documentElement.lang) === 'ar';
+    const profile = userProfile(user);
+    const name = profile.full_name || profile.username || user.email || '';
+    const msg = ar
+      ? `حذف المستخدم ${name} نهائياً؟\n\nسيُحذف حسابه ولن يستطيع الدخول. السجلات التي أدخلها (الدخل، الجدول، البطولات…) تبقى كما هي، وسجل المدرب أو الخيل المرتبطة به لا يُحذف. لا يمكن التراجع.\n\nإذا تبغى توقفه مؤقتاً استخدم «إيقاف» بدلاً من الحذف.`
+      : `Delete user ${name} permanently?\n\nTheir login is removed and they can no longer sign in. Records they entered (income, schedule, shows…) stay as they are, and any linked coach or horse is not deleted. This cannot be undone.\n\nTo block them only for a while, use Deactivate instead.`;
+    if (!await cceConfirm(msg, {danger:true, okLabel: ar ? 'نعم، احذف' : 'Yes, delete'})) return;
+    try {
+      await callAdminUsers('delete_user', {user_id:userId});
+      accessAdminData = null; await loadAccessAdmin(true);
+      alert(ar ? `✅ تم حذف ${name}` : `✅ ${name} deleted.`);
+    } catch (error) { showError('Delete user', error); }
   };
 
   function rolePermissionsHtml(roleId) {
