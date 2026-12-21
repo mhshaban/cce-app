@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <!-- PWA -->
 <link href="manifest.json" id="cceManifestLink" rel="manifest"/>
-<script src="app-bootstrap.js?v=20261221-4700"></script>
+<script src="app-bootstrap.js?v=20261221-4710"></script>
 <meta content="light" name="color-scheme"/>
 <meta content="#1E2B4A" name="theme-color"/>
 <meta content="Country Club Equestrian — horse ride bookings, training packages, and livery services in Bahrain. يدعم الموقع اللغة العربية بشكل كامل." name="description"/>
@@ -23,27 +23,27 @@
 <link href="icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&amp;display=swap" rel="stylesheet"/>
 <title>Country Club Equestrian | نادي الريف للفروسية</title>
-<link href="app-core.css?v=20261221-4700" rel="stylesheet"/>
-<link href="member-portal.css?v=20261221-4700" rel="stylesheet"/>
-<link href="show-office.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/styles/design-system.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/modules/paddocks/paddock-board.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/modules/feed/bran-stock.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/modules/health/movement-log.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/components/header/header-system.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/components/table-cards/table-cards.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/components/dialogs/dialogs.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/styles/theme.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/styles/phone-layout.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/styles/unify.css?v=20261221-4700" rel="stylesheet"/>
-<link href="src/styles/forms.css?v=20261221-4700" rel="stylesheet"/>
+<link href="app-core.css?v=20261221-4710" rel="stylesheet"/>
+<link href="member-portal.css?v=20261221-4710" rel="stylesheet"/>
+<link href="show-office.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/styles/design-system.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/modules/paddocks/paddock-board.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/modules/feed/bran-stock.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/modules/health/movement-log.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/components/header/header-system.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/components/table-cards/table-cards.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/components/dialogs/dialogs.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/styles/theme.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/styles/phone-layout.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/styles/unify.css?v=20261221-4710" rel="stylesheet"/>
+<link href="src/styles/forms.css?v=20261221-4710" rel="stylesheet"/>
 </head>
 <body class="page-home">
 <div aria-hidden="true" class="cce-top-tint"></div>
 <!-- Loading Overlay -->
 <div class="loading-overlay hidden" id="loadingOverlay">
 <div class="spinner" id="spinner"></div>
-<div class="loading-text">🏇 Country Club Equestrian</div>
+<div class="loading-text">🐴 Country Club Equestrian</div>
 <div class="loading-sub" id="loadingMsg">Loading...</div>
 <div id="debugInfo" style="color:var(--muted,#7A8399);font-size:11px;margin-top:8px;text-align:center;max-width:300px"></div>
 <button id="retryBtn" onclick="forceLoad()" style="display:none;margin-top:16px;background:var(--amber);color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:15px;font-weight:700;cursor:pointer">🔄 Retry</button>
@@ -106,7 +106,7 @@
 <div class="public-service-grid">
 <article class="public-service-card featured">
 <div class="public-service-top">
-<div class="public-service-icon">🏇</div>
+<div class="public-service-icon">🎓</div>
 <div class="public-service-price"><span data-i18n="publicStartsFrom">يبدأ من</span><strong>10 BD</strong></div>
 </div>
 <h3 data-i18n="publicTrainingTitle">تدريب ركوب الخيل</h3>
@@ -288,7 +288,7 @@
 </select></div>
 </div>
 <div class="card">
-<div class="card-title">🏇 Select Ride Type</div>
+<div class="card-title">🐎 Select Ride Type</div>
 <div class="ride-options" id="rideOptions">
 <div class="ride-card" onclick="selectRideService(this,'Half Hour Ride',5)"><div class="ride-name">نصف ساعة</div><div class="ride-desc">Half Hour Ride</div><div class="ride-price">5 BD</div></div>
 <div class="ride-card" onclick="selectRideService(this,'1 Hour Hack Ride',7)"><div class="ride-name">ساعة كاملة</div><div class="ride-desc">1 Hour Hack Ride</div><div class="ride-price">7 BD</div></div>
@@ -1418,42 +1418,42 @@
 <div class="modal-overlay hidden" id="modalOverlay" onclick="if(event.target===this)closeModal()">
 <div class="modal"><div class="modal-title"><span id="modalTitle">Edit</span><button class="modal-close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div>
 </div>
-<script src="src/components/icons/icons.js?v=20261221-4700"></script>
-<script src="src/components/dialogs/dialogs.js?v=20261221-4700"></script>
-<script src="src/components/i18n-dom/i18n-dom.js?v=20261221-4700"></script>
-<script src="src/core/events.js?v=20261221-4700"></script>
-<script src="src/core/config.js?v=20261221-4700"></script>
-<script src="src/core/store.js?v=20261221-4700"></script>
-<script src="src/services/supabase-runtime.js?v=20261221-4700"></script>
-<script src="src/services/backup-runtime.js?v=20261221-4700"></script>
-<script src="src/modules/show-office/competition-service.js?v=20261221-4700"></script>
-<script src="src/modules/show-office/class-service.js?v=20261221-4700"></script>
-<script src="src/modules/show-office/entry-service.js?v=20261221-4700"></script>
-<script src="src/modules/show-office/judging-service.js?v=20261221-4700"></script>
-<script src="src/modules/show-office/scoring-forms.js?v=20261221-4700"></script>
-<script src="src/modules/show-office/course-designer.js?v=20261221-4700"></script>
-<script src="src/modules/show-office/show-office-module-service.js?v=20261221-4700"></script>
-<script src="src/modules/horses/horse-service.js?v=20261221-4700"></script>
-<script src="src/modules/health/health-service.js?v=20261221-4700"></script>
-<script src="src/modules/timeline/timeline-service.js?v=20261221-4700"></script>
-<script src="src/modules/horses/profile/overview-panel.js?v=20261221-4700"></script>
-<script src="src/modules/horses/profile/medical-panel.js?v=20261221-4700"></script>
-<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261221-4700"></script>
-<script src="src/modules/horses/profile/care-panel.js?v=20261221-4700"></script>
-<script src="src/modules/horses/profile/timeline-panel.js?v=20261221-4700"></script>
-<script src="src/modules/horses/profile/profile-shell.js?v=20261221-4700"></script>
-<script src="src/modules/health/movement-log.js?v=20261221-4700"></script>
-<script src="src/modules/paddocks/paddock-board.js?v=20261221-4700"></script>
-<script src="src/modules/feed/bran-stock.js?v=20261221-4700"></script>
-<script src="app-core.js?v=20261221-4700"></script>
-<script src="src/modules/finance/reports-tools.js?v=20261221-4700"></script>
-<script src="app-branding.js?v=20261221-4700"></script>
-<script src="show-office.js?v=20261221-4700"></script>
-<script src="judge-panel.js?v=20261221-4700"></script>
-<script src="live-results.js?v=20261221-4700"></script>
-<script src="horse-health.js?v=20261221-4700"></script>
-<script src="member-portal.js?v=20261221-4700"></script>
-<script src="src/components/header/header-system.js?v=20261221-4700"></script>
-<script src="src/components/table-cards/table-cards.js?v=20261221-4700"></script>
+<script src="src/components/icons/icons.js?v=20261221-4710"></script>
+<script src="src/components/dialogs/dialogs.js?v=20261221-4710"></script>
+<script src="src/components/i18n-dom/i18n-dom.js?v=20261221-4710"></script>
+<script src="src/core/events.js?v=20261221-4710"></script>
+<script src="src/core/config.js?v=20261221-4710"></script>
+<script src="src/core/store.js?v=20261221-4710"></script>
+<script src="src/services/supabase-runtime.js?v=20261221-4710"></script>
+<script src="src/services/backup-runtime.js?v=20261221-4710"></script>
+<script src="src/modules/show-office/competition-service.js?v=20261221-4710"></script>
+<script src="src/modules/show-office/class-service.js?v=20261221-4710"></script>
+<script src="src/modules/show-office/entry-service.js?v=20261221-4710"></script>
+<script src="src/modules/show-office/judging-service.js?v=20261221-4710"></script>
+<script src="src/modules/show-office/scoring-forms.js?v=20261221-4710"></script>
+<script src="src/modules/show-office/course-designer.js?v=20261221-4710"></script>
+<script src="src/modules/show-office/show-office-module-service.js?v=20261221-4710"></script>
+<script src="src/modules/horses/horse-service.js?v=20261221-4710"></script>
+<script src="src/modules/health/health-service.js?v=20261221-4710"></script>
+<script src="src/modules/timeline/timeline-service.js?v=20261221-4710"></script>
+<script src="src/modules/horses/profile/overview-panel.js?v=20261221-4710"></script>
+<script src="src/modules/horses/profile/medical-panel.js?v=20261221-4710"></script>
+<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261221-4710"></script>
+<script src="src/modules/horses/profile/care-panel.js?v=20261221-4710"></script>
+<script src="src/modules/horses/profile/timeline-panel.js?v=20261221-4710"></script>
+<script src="src/modules/horses/profile/profile-shell.js?v=20261221-4710"></script>
+<script src="src/modules/health/movement-log.js?v=20261221-4710"></script>
+<script src="src/modules/paddocks/paddock-board.js?v=20261221-4710"></script>
+<script src="src/modules/feed/bran-stock.js?v=20261221-4710"></script>
+<script src="app-core.js?v=20261221-4710"></script>
+<script src="src/modules/finance/reports-tools.js?v=20261221-4710"></script>
+<script src="app-branding.js?v=20261221-4710"></script>
+<script src="show-office.js?v=20261221-4710"></script>
+<script src="judge-panel.js?v=20261221-4710"></script>
+<script src="live-results.js?v=20261221-4710"></script>
+<script src="horse-health.js?v=20261221-4710"></script>
+<script src="member-portal.js?v=20261221-4710"></script>
+<script src="src/components/header/header-system.js?v=20261221-4710"></script>
+<script src="src/components/table-cards/table-cards.js?v=20261221-4710"></script>
 </body>
 </html>

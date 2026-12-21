@@ -338,10 +338,10 @@
   }
   async function withSaving(fn){
     const t=T(),btn=document.getElementById('mv-save');
-    const label=btn?btn.textContent:'';
+    const label=btn?btn.innerHTML:'';
     if(btn){btn.disabled=true;btn.textContent=t.saving;}
     try{return await fn(text=>{if(btn)btn.textContent=text;});}
-    finally{if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=label;}}
+    finally{if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=label;}}
   }
   async function saveLog(){
     const t=T();
