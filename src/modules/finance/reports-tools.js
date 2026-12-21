@@ -48,14 +48,14 @@ function renderAdvancedReports(){
   const metric=(tone,label,value,sub,icon)=>`<article class="report-metric ${tone}"><div class="report-metric-icon">${icon}</div><div class="report-metric-copy"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div></article>`;
   el.innerHTML=`
     <div class="report-metrics">
-      ${metric('positive','Stable cash profit',BD(cur.netCash),`vs ${prevLabel}: ${pctDelta(cur.netCash,prev.netCash)}`,'↗')}
-      ${metric('navy','Gross collected',BD(cur.grossCollected),'Full customer payments before training split','◎')}
-      ${metric('gold','Instructor shares',BD(cur.instructorShares),'Immediate 50% of paid training cash','½')}
-      ${metric('navy','Expected profit',BD(cur.expected),'Includes pending and unpaid totals','◎')}
-      ${metric('gold','Collection rate',cur.collectionRate.toFixed(1)+'%','Cash received from invoiced value','✓')}
-      ${metric('danger','Expense ratio',cur.expenseRatio.toFixed(1)+'%','Paid expenses against cash revenue','%')}
-      ${metric('soft','Pending income',BD(cur.pendingIncome),'Remaining to collect','◷')}
-      ${metric('soft','Unpaid expenses',BD(cur.unpaidExp),'Remaining to pay','!')}
+      ${metric('positive','Stable cash profit',BD(cur.netCash),`vs ${prevLabel}: ${pctDelta(cur.netCash,prev.netCash)}`,cceIcon('trend'))}
+      ${metric('navy','Gross collected',BD(cur.grossCollected),'Full customer payments before training split',cceIcon('banknote'))}
+      ${metric('gold','Instructor shares',BD(cur.instructorShares),'Immediate 50% of paid training cash',cceIcon('users'))}
+      ${metric('navy','Expected profit',BD(cur.expected),'Includes pending and unpaid totals',cceIcon('target'))}
+      ${metric('gold','Collection rate',cur.collectionRate.toFixed(1)+'%','Cash received from invoiced value',cceIcon('check'))}
+      ${metric('danger','Expense ratio',cur.expenseRatio.toFixed(1)+'%','Paid expenses against cash revenue',cceIcon('chart'))}
+      ${metric('soft','Pending income',BD(cur.pendingIncome),'Remaining to collect',cceIcon('clock'))}
+      ${metric('soft','Unpaid expenses',BD(cur.unpaidExp),'Remaining to pay',cceIcon('alert'))}
     </div>
     <div class="report-insight-strip">
       <div><span>Current month</span><strong>${curK}</strong></div>
@@ -127,7 +127,7 @@ function downloadTextFile(name,text,type='application/json'){
 }
 async function backupObject(){
   if(!window.CCE?.backupRuntime)throw new Error('Backup runtime is unavailable.');
-  return window.CCE.backupRuntime.createJsonBackup({app:'Country Club Equestrian',version:'4.70.0',created_at:new Date().toISOString(),income,expenses,horses,breeding,schedule:schedule_data,instructors:instructors_data,booking_requests,audit_logs:readAuditLog()});
+  return window.CCE.backupRuntime.createJsonBackup({app:'Country Club Equestrian',version:'4.71.0',created_at:new Date().toISOString(),income,expenses,horses,breeding,schedule:schedule_data,instructors:instructors_data,booking_requests,audit_logs:readAuditLog()});
 }
 async function downloadJsonBackup(){
   try{
