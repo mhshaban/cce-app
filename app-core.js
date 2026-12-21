@@ -1946,8 +1946,8 @@ function renderOverdue(){
 function horseMicrochipStatus(h){return CCE.horses.microchipStatus(h&&h.microchip);}
 function horseMicrochipChipHTML(h){
   const status=horseMicrochipStatus(h);
-  if(status==='missing')return '<span class="horse-chip-flag horse-chip-missing" title="No microchip number on file">&#9888; No microchip</span>';
-  if(status==='invalid')return '<span class="horse-chip-flag horse-chip-invalid" title="Microchip '+escAttr(h.microchip)+' is not '+CCE.horses.MICROCHIP_DIGITS+' digits">&#9888; Check microchip</span>';
+  if(status==='missing')return '<span class="horse-chip-flag horse-chip-missing" title="No microchip number on file">'+cceIcon('alert')+'No microchip</span>';
+  if(status==='invalid')return '<span class="horse-chip-flag horse-chip-invalid" title="Microchip '+escAttr(h.microchip)+' is not '+CCE.horses.MICROCHIP_DIGITS+' digits">'+cceIcon('alert')+'Check microchip</span>';
   return '';
 }
 function updateHorseChipFilterCounts(rows){
@@ -1989,15 +1989,17 @@ function renderHorses(){
     function daysSince(d){if(!d)return null;const dt=new Date(d);dt.setHours(0,0,0,0);return Math.floor((today-dt)/(86400000));}
     const fDays=daysSince(h.farrier_date); const wDays=daysSince(h.deworm_date); const vDays=daysSince(h.vaccine_date);
     const fOver=fDays!==null&&fDays>30; const wOver=wDays!==null&&wDays>90; const vOver=vDays!==null&&vDays>150;
+    const warn=over=>over?cceIcon('alert','hchip-warn'):'';
+    const chip=(cls,icon,text,title)=>'<span class="hchip '+cls+'"'+(title?' title="'+escAttr(title)+'"':'')+'>'+cceIcon(icon)+'<span>'+text+'</span></span>';
     const chips=[
-      parseFloat(h.livery_bd)>0?'<span style="font-size:11px;background:color-mix(in srgb,#EEF2FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:6px;padding:2px 7px;font-weight:600">&#127968; '+BD(h.livery_bd)+'</span>':'',
-      parseFloat(h.ac_livery_bd)>0?'<span style="font-size:11px;background:color-mix(in srgb,#EEF2FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);border-radius:6px;padding:2px 7px;font-weight:600">&#10052; '+BD(h.ac_livery_bd)+'</span>':'',
-      h.end_date?'<span style="font-size:11px;background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:color-mix(in srgb,#C0392B var(--fgk,100%),#fff);border-radius:6px;padding:2px 7px;font-weight:600">&#128682; End: '+fmt(h.end_date)+'</span>':'',
-      h.farrier_date?'<span style="font-size:11px;background:'+(fOver?'color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff))':'color-mix(in srgb,#F0F4F0 var(--tint,100%),var(--surface,#fff))')+';color:'+(fOver?'color-mix(in srgb,#C0392B var(--fgk,100%),#fff)':'color-mix(in srgb,#2E7D52 var(--fgk,100%),#fff)')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128295; '+fmt(h.farrier_date)+(fOver?' &#9888;':'')+'</span>':'',
-      h.deworm_date?'<span style="font-size:11px;background:'+(wOver?'color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff))':'color-mix(in srgb,#F0F4F0 var(--tint,100%),var(--surface,#fff))')+';color:'+(wOver?'color-mix(in srgb,#C0392B var(--fgk,100%),#fff)':'color-mix(in srgb,#2E7D52 var(--fgk,100%),#fff)')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128027; '+fmt(h.deworm_date)+(wOver?' &#9888;':'')+'</span>':'',
-      h.vaccine_date?'<span style="font-size:11px;background:'+(vOver?'color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff))':'color-mix(in srgb,#F0F4F0 var(--tint,100%),var(--surface,#fff))')+';color:'+(vOver?'color-mix(in srgb,#C0392B var(--fgk,100%),#fff)':'color-mix(in srgb,#2E7D52 var(--fgk,100%),#fff)')+';border-radius:6px;padding:2px 7px;font-weight:600">&#128137; '+fmt(h.vaccine_date)+(vOver?' &#9888;':'')+'</span>':'',
+      parseFloat(h.livery_bd)>0?chip('hchip-info','home',BD(h.livery_bd),'Livery'):'',
+      parseFloat(h.ac_livery_bd)>0?chip('hchip-info','snowflake',BD(h.ac_livery_bd),'AC livery'):'',
+      h.end_date?chip('hchip-over','exit','End: '+fmt(h.end_date),'End date'):'',
+      h.farrier_date?chip(fOver?'hchip-over':'hchip-ok','horseshoe',fmt(h.farrier_date)+warn(fOver),'Farrier'+(h.farrier_name?' · '+h.farrier_name:'')):'',
+      h.deworm_date?chip(wOver?'hchip-over':'hchip-ok','bug',fmt(h.deworm_date)+warn(wOver),'Deworming'):'',
+      h.vaccine_date?chip(vOver?'hchip-over':'hchip-ok','syringe',fmt(h.vaccine_date)+warn(vOver),'Vaccine'):'',
     ].filter(Boolean).join('');
-    return `<div class="horse-card" style="display:flex;align-items:center;gap:12px;padding:12px 14px"><div style="font-size:26px;flex-shrink:0">&#128052;</div><div style="flex:1;min-width:0"><div class="horse-name" style="font-size:14px">${esc(h.horse_name)}</div><div class="horse-meta">${esc(h.owner||'—')} &middot; #${esc(h.stable_no||'—')}</div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px"><span class="badge ${stBadge}" style="cursor:pointer" title="Operational status — click to change" onclick="toggleHorse(${hid},${jsStr(st)})">${esc(st||'—')}</span>${horseMicrochipChipHTML(h)}${healthChip}${chips}</div></div><div style="display:flex;gap:6px;flex-shrink:0;align-items:center"><button class="action-btn horse-profile-btn" title="Health Profile" onclick="openHorseHealthProfile(${hid})">&#129658;</button><button class="action-btn" style="background:color-mix(in srgb,#F6F2E8 var(--tint,100%),var(--surface,#fff));color:var(--gold,#C9A24C);padding:8px 10px;font-size:15px" title="Print Livery Contract" onclick="printLiveryContract(${hid})">&#128196;</button>${h.lease_active?'<button class="action-btn" style="background:color-mix(in srgb,#EEF3FF var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 10px;font-size:15px" title="Print Lease Contract" onclick="printLeaseContract('+hid+')">&#128220;</button>':''}<button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 10px;font-size:15px" title="Edit" onclick="editHorse(${hid})">&#9999;&#65039;</button><button class="action-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:8px 10px;font-size:15px" title="Delete" onclick="delRec('horses',${hid})">&#128465;&#65039;</button></div></div></div>`;
+    return `<div class="horse-card hcard" style="display:flex;align-items:center;gap:12px;padding:12px 14px"><div class="hcard-avatar" style="font-size:26px;flex-shrink:0">&#128052;</div><div class="hcard-body" style="flex:1;min-width:0"><div class="horse-name" style="font-size:14px">${esc(h.horse_name)}</div><div class="horse-meta">${esc(h.owner||'—')} &middot; #${esc(h.stable_no||'—')}</div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px"><span class="badge ${stBadge}" style="cursor:pointer" title="Operational status — click to change" onclick="toggleHorse(${hid},${jsStr(st)})">${esc(st||'—')}</span>${horseMicrochipChipHTML(h)}${healthChip}${chips}</div></div><div class="hcard-actions"><button class="action-btn hcard-btn horse-profile-btn" aria-label="Health Profile" title="Health Profile" onclick="openHorseHealthProfile(${hid})">${cceIcon('stethoscope')}</button><button class="action-btn hcard-btn hcard-btn-gold" aria-label="Print Livery Contract" title="Print Livery Contract" onclick="printLiveryContract(${hid})">${cceIcon('file')}</button>${h.lease_active?'<button class="action-btn hcard-btn hcard-btn-navy" aria-label="Print Lease Contract" title="Print Lease Contract" onclick="printLeaseContract('+hid+')">'+cceIcon('scroll')+'</button>':''}<button class="action-btn hcard-btn hcard-btn-navy" aria-label="Edit" title="Edit" onclick="editHorse(${hid})">${cceIcon('pencil')}</button><button class="action-btn hcard-btn hcard-btn-red" aria-label="Delete" title="Delete" onclick="delRec('horses',${hid})">${cceIcon('trash')}</button></div></div></div>`;
   }).join('')||'<p style="color:var(--muted);padding:12px">No horses found</p>';
 }
 async function addHorse(){
@@ -2541,7 +2543,7 @@ function buildAlerts(){
     const pendingBooks=pendingBookingRequests();
     if(pendingBooks.length){
       alerts.push({
-        type:'blue',icon:'📋',
+        type:'blue',icon:'clipboard',
         title:`${pendingBooks.length} pending booking request${pendingBooks.length>1?'s':''}`,
         desc:summaryLines(pendingBooks,r=>(r.customer_name||'Unknown')+' — '+(r.service_name||r.activity||r.horse_name||'Booking')+' ('+(r.start_time||fmt(r.requested_date||r.date))+')'),
         count:pendingBooks.length,
@@ -2560,7 +2562,7 @@ function buildAlerts(){
     });
     if(mySessions.length){
       alerts.push({
-        type:'blue',icon:'📅',
+        type:'blue',icon:'calendar',
         title:`${mySessions.length} upcoming session${mySessions.length>1?'s':''}`,
         desc:summaryLines(mySessions,r=>`${fmt(r.date)} ${r.start_time||''} — ${r.activity||'Session'}${r.horse_name?' · '+r.horse_name:''}`,8),
         count:mySessions.length,
@@ -2574,7 +2576,7 @@ function buildAlerts(){
     }):[];
     if(pendingRides.length){
       alerts.push({
-        type:'amber',icon:'🏇',
+        type:'amber',icon:'clipboard',
         title:`${pendingRides.length} ride/training request${pendingRides.length>1?'s':''} awaiting scheduling`,
         desc:'Open Operations to review the latest requests.',
         count:pendingRides.length,
@@ -2598,7 +2600,7 @@ function buildAlerts(){
       const horse=myHorses.find(item=>String(item.id)===String(profile.horse_id));
       if(!horse)return;
       alerts.push({
-        type:profile.health_status==='Critical'?'red':'amber',icon:'✚',
+        type:profile.health_status==='Critical'?'red':'amber',icon:'stethoscope',
         title:`${profile.health_status} — ${horse.horse_name||'Unknown'}`,
         desc:profile.diagnosis||profile.medical_notes||'Health follow-up required',
         action:healthDestination(horse)
@@ -2615,7 +2617,7 @@ function buildAlerts(){
       const days=Math.ceil((due-today)/86400000);
       const overdue=days<0||event.status==='Overdue';
       alerts.push({
-        type:overdue||event.priority==='Urgent'?'red':'amber',icon:event.event_type==='Farrier'?'🔧':'✚',
+        type:overdue||event.priority==='Urgent'?'red':'amber',icon:({Farrier:'horseshoe',Vaccination:'syringe',Deworming:'bug',Dental:'tooth'})[event.event_type]||'stethoscope',
         title:`${overdue?'Overdue':'Due soon'}: ${event.title||event.event_type} — ${horse.horse_name||'Unknown'}`,
         desc:`${event.event_type} · ${fmt(event.due_date)}${event.assigned_to?' · '+event.assigned_to:''}`,
         group:`${overdue?'Overdue':'Due soon'}: ${event.event_type}`,horse:horse.horse_name||'Unknown',
@@ -2637,17 +2639,17 @@ function buildAlerts(){
         const days=Math.floor((today-d)/(1000*60*60*24));
         if(days>daysLimit)alerts.push({type,icon,title:`${title} — ${name}`,desc:`Last: ${fmt(h[field])} (${days} days ago)${extra}`,group:title,horse:name,days,action:destination});
       };
-      dateAlert('farrier_date',30,'red','🔧','Farrier overdue',h.farrier_name?' · '+h.farrier_name:'');
-      dateAlert('deworm_date',90,'amber','◉','Deworming overdue');
-      dateAlert('vaccine_date',150,'red','✚','Vaccine overdue',h.vaccine_dr?' · Dr. '+h.vaccine_dr:'');
-      dateAlert('teeth_date',180,'amber','◇','Teeth check overdue');
+      dateAlert('farrier_date',30,'red','horseshoe','Farrier overdue',h.farrier_name?' · '+h.farrier_name:'');
+      dateAlert('deworm_date',90,'amber','bug','Deworming overdue');
+      dateAlert('vaccine_date',150,'red','syringe','Vaccine overdue',h.vaccine_dr?' · Dr. '+h.vaccine_dr:'');
+      dateAlert('teeth_date',180,'amber','tooth','Teeth check overdue');
 
       const missing=[];
       if(!h.farrier_date)missing.push('Farrier');
       if(!h.deworm_date)missing.push('Deworming');
       if(!h.vaccine_date)missing.push('Vaccine');
       if(!h.teeth_date)missing.push('Teeth');
-      if(missing.length)alerts.push({type:'amber',icon:'!',title:`Missing health dates — ${name}`,desc:missing.join(' · '),group:'Missing health dates',horse:name+' ('+missing.join(', ')+')',action:destination});
+      if(missing.length)alerts.push({type:'amber',icon:'alert',title:`Missing health dates — ${name}`,desc:missing.join(' · '),group:'Missing health dates',horse:name+' ('+missing.join(', ')+')',action:destination});
     });
   }
 
@@ -2656,7 +2658,7 @@ function buildAlerts(){
     const unpaid=income.filter(r=>normalize(r.customer_name)===normalize(ownerName)&&r.status!=='Paid');
     if(unpaid.length){
       const total=unpaid.reduce((sum,r)=>sum+(parseFloat(r.amount_bd)||0),0);
-      alerts.push({type:'amber',icon:'BD',title:`${unpaid.length} pending payment${unpaid.length>1?'s':''}`,desc:`Pending total: ${BD(total)}`,action:openOwner});
+      alerts.push({type:'amber',icon:'wallet',title:`${unpaid.length} pending payment${unpaid.length>1?'s':''}`,desc:`Pending total: ${BD(total)}`,action:openOwner});
     }
   }
 
@@ -2676,7 +2678,7 @@ function buildAlerts(){
 
   list.innerHTML=alerts.map((a,i)=>`
     <div class="alert-item alert-${a.type}" style="cursor:pointer" onclick="handleAlertClick(${i})">
-      <div class="alert-icon">${esc(a.icon)}</div>
+      <div class="alert-icon">${cceIcon(a.icon)||esc(a.icon)}</div>
       <div class="alert-text">
         <div class="alert-title">${esc(a.title)}</div>
         <div class="alert-desc" style="white-space:pre-line">${esc(a.desc)}</div>
@@ -4945,7 +4947,7 @@ function instrHorseInfo(horseName){
     ${h.sex?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.sex)}</span>`:''}
     ${h.color?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.color)}</span>`:''}
     ${h.breed?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.breed)}</span>`:''}
-    ${h.farrier_date?`<span style="font-size:11px;background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--amber);border-radius:5px;padding:2px 7px">🔧 ${fmt(h.farrier_date)}</span>`:''}
+    ${h.farrier_date?`<span style="font-size:11px;background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--amber);border-radius:5px;padding:2px 7px;display:inline-flex;align-items:center;gap:4px">${cceIcon('horseshoe')}${fmt(h.farrier_date)}</span>`:''}
   </div>`;
 }
 
@@ -5026,7 +5028,7 @@ function renderInstructors(){
         <button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 10px;font-size:15px" title="Edit" onclick="editInstructor(${instr.id})">&#9999;&#65039;</button>
         <button class="action-btn" style="background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--amber);padding:8px 10px;font-size:15px" title="Reset Password" onclick="resetInstrPIN(${instr.id},${jsStr(instr.name)})">&#128273;</button>
         <button class="action-btn" style="background:${active?'#FDECEA':'#E8F5EE'};color:${active?'var(--red)':'var(--green)'};padding:8px 10px;font-size:15px" title="${active?'Deactivate':'Activate'}" onclick="toggleInstructor(${instr.id},${active})">${active?'&#128683;':'&#9989;'}</button>
-        ${canDeleteInstr?`<button class="action-btn instr-delete-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:8px 10px;font-size:15px" title="Delete" aria-label="Delete" onclick="deleteInstructor(${instr.id})">&#128465;&#65039;</button>`:''}
+        ${canDeleteInstr?`<button class="action-btn instr-delete-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:8px 10px;font-size:15px" aria-label="Delete" title="Delete" onclick="deleteInstructor(${instr.id})">&#128465;&#65039;</button>`:''}
       </div>
     </div>`;
   }).join('');
@@ -5313,7 +5315,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261221-4690', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261221-4700', {scope:'./'})
       .then(reg => {
 
         reg.update();
