@@ -416,6 +416,7 @@
         phase: phase(row.phase),
         time_ms: row.time_ms == null ? null : Number(row.time_ms),
         faults: row.faults == null ? null : Number(row.faults),
+        points: row.points == null ? null : Number(row.points),
         refusals: Number(row.refusals || 0),
         eliminated: row.eliminated === true,
         retired: row.retired === true,
@@ -477,17 +478,26 @@
           phase: phase(row.phase),
           time_ms: row.time_ms == null ? null : Number(row.time_ms),
           faults: row.faults == null ? null : Number(row.faults),
+          points: row.points == null ? null : Number(row.points),
           refusals: refusals(row.refusals),
           ...flags
         };
+        const validAmount = value => Number.isFinite(value) && value >= 0 && value <= 999999.99
+          && Math.abs(Math.round(value * 100) - value * 100) <= 1e-8;
         if (special) {
           result.time_ms = null;
           result.faults = null;
+          result.points = null;
           if (result.did_not_start) result.refusals = 0;
-        } else if (!Number.isInteger(result.time_ms) || result.time_ms <= 0 || result.time_ms > 86400000
-            || !Number.isFinite(result.faults) || result.faults < 0 || result.faults > 999999.99
-            || Math.abs(Math.round(result.faults * 100) - result.faults * 100) > 1e-8) {
-          throw new Error('time_ms or faults is invalid.');
+        } else if (!Number.isInteger(result.time_ms) || result.time_ms <= 0 || result.time_ms > 86400000) {
+          throw new Error('time_ms is invalid.');
+        } else if (result.faults != null && result.points != null) {
+          throw new Error('faults and points cannot both be set.');
+        } else if (result.points != null) {
+          // Accumulator with Joker rounds are scored by points; faults stay empty.
+          if (!validAmount(result.points)) throw new Error('points is invalid.');
+        } else if (!validAmount(result.faults)) {
+          throw new Error('faults is invalid.');
         }
         return result;
       } catch (error) { throw new Error(`Score ${index + 1}: ${error.message}`); }
@@ -504,7 +514,7 @@
       }))},
       {sheet:'Judge Scores', rows:payload.scores.map(row => ({
         Reference:row.result_ref, 'Entry Reference':row.entry_ref,
-        Phase:row.phase, 'Time MS':row.time_ms, Faults:row.faults,
+        Phase:row.phase, 'Time MS':row.time_ms, Faults:row.faults, Points:row.points,
         Refusals:row.refusals, Eliminated:row.eliminated ? 'Yes' : 'No',
         Retired:row.retired ? 'Yes' : 'No', DNS:row.did_not_start ? 'Yes' : 'No'
       }))}

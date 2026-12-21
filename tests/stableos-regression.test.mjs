@@ -1153,7 +1153,7 @@ test('Show Office aggregate provider exports all Sprint 4 entities as one portab
   }]);
   assert.deepEqual(JSON.parse(JSON.stringify(payload.scores)),[{
     result_ref:scores[0].result_ref,entry_ref:entries[0].entry_ref,phase:'first_round',
-    time_ms:72450,faults:4,refusals:0,eliminated:false,retired:false,did_not_start:false
+    time_ms:72450,faults:4,points:null,refusals:0,eliminated:false,retired:false,did_not_start:false
   }]);
   const sheets=await context.CCE.backupProviders.showOffice();
   assert.deepEqual([...sheets.map(sheet=>sheet.sheet)],[
@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.68.0 cache key',()=>{
+test('all app assets use the v4.69.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.68.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261212-4680/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261212-4680/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261212-4680/);
-  assert.equal(read('VERSION.txt').trim(),'4.68.0');
+  assert.ok((html.match(/20261221-4690/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261221-4690/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261221-4690/);
+  assert.equal(read('VERSION.txt').trim(),'4.69.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261212-4680"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261212-4680" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261221-4690"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261221-4690" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -2475,12 +2475,12 @@ test('v4.68.0 Course Designer role: courses only, and fences turn by dragging th
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261212-4680/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261221-4690/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261212-4680/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261221-4690/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2504,9 +2504,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261212-4680');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261212-4680'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261212-4680" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261221-4690');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261221-4690'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261221-4690" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2514,8 +2514,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261212-4680');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261212-4680'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261221-4690');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261221-4690'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2651,7 +2651,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261212-4680/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261221-4690/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);
@@ -2829,4 +2829,30 @@ test('v4.67.0 delete users and coaches safely',()=>{
   assert.match(core,/window\.canUser\('instructors\.delete'\)/);
   assert.match(core,/onclick="deleteInstructor\(\$\{instr\.id\}\)"/);
   assert.match(read('member-portal.css'),/#instructorsGrid \.instr-actions\{flex:1 0 100%!important/);
+});
+
+test('v4.69.0 backup keeps Accumulator with Joker scores (points, no faults)',()=>{
+  const service=showOfficeJudgingService();
+  const ref=n=>`00000000-0000-4000-8003-${String(n).padStart(12,'0')}`;
+  const base={entry_ref:ref(100),phase:'first_round',refusals:0,eliminated:false,retired:false,did_not_start:false};
+  const payload=service.validateBackupPayload({judging:[],scores:[
+    {...base,result_ref:ref(1),time_ms:32130,faults:null,points:27},
+    {...base,result_ref:ref(2),time_ms:50023,faults:4,points:null},
+    {...base,result_ref:ref(3),time_ms:41000,faults:0}
+  ]});
+  assert.equal(payload.scores[0].points,27);
+  assert.equal(payload.scores[0].faults,null);
+  assert.equal(payload.scores[1].faults,4);
+  assert.equal(payload.scores[2].points,null);
+  assert.throws(()=>service.validateBackupPayload({judging:[],scores:[{...base,result_ref:ref(4),time_ms:30000,faults:null,points:null}]}),/Score 1: faults is invalid/);
+  assert.throws(()=>service.validateBackupPayload({judging:[],scores:[{...base,result_ref:ref(5),time_ms:30000,faults:4,points:8}]}),/both/);
+  const built=service.backupPayload(
+    {judging:[],scores:[{result_ref:ref(6),entry_id:7,phase:'first_round',time_ms:28869,faults:null,points:'42.00',refusals:0}]},
+    new Map(),new Map(),new Map([['7',{id:7,entry_ref:ref(7)}]])
+  );
+  assert.equal(built.scores[0].points,42);
+  const sql=read('supabase/migrations/20261221_show_office_backup_points_v4690.sql');
+  assert.match(sql,/time_ms,faults,points,refusals/);
+  assert.match(sql,/v_has_points=v_has_faults/);
+  assert.match(read('supabase/rollback/rollback_v4690_compatibility.sql'),/cce_restore_show_office_judging_data/);
 });
