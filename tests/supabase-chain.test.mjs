@@ -3524,3 +3524,69 @@ test('v4.46.0 monthly salaries become Pending expenses once a month, skip months
     await db.close();
   }
 });
+
+test('v4.69.0 restores Accumulator with Joker scores with points and keeps faults-only backups working',async()=>{
+  const db=await buildDatabase();
+  const manager='00000000-0000-4000-8000-000000000091';
+  const judge='00000000-0000-4000-8000-000000000092';
+  try{
+    await db.exec(`
+      insert into auth.users(id,email) values
+        ('${manager}','backup-points-manager@example.com'),
+        ('${judge}','backup-points-judge@example.com');
+      update public.profiles p set is_active=true,role_id=r.id
+      from public.app_roles r
+      where (p.id='${manager}' and r.code='manager') or (p.id='${judge}' and r.code='judge');
+      set "request.jwt.claim.sub"='${manager}';
+      set role authenticated;
+      insert into public.show_office_competitions(competition_name,competition_date,status)
+      values('Backup Points Cup','2027-09-01','Running');
+      insert into public.show_office_classes(
+        competition_id,class_number,sort_order,class_name,competition_type,
+        fence_count,scoring_format,joker_fence_number,refusals_before_elimination
+      ) select id,'1',1,'Backup Joker','Accumulator with Joker',6,'accumulator_joker',6,2
+        from public.show_office_competitions where competition_name='Backup Points Cup';
+      select public.cce_save_show_office_entry(
+        p_class_id=>(select id from public.show_office_classes where class_name='Backup Joker'),
+        p_start_number=>1,p_rider_name=>'Points Rider',p_horse_name=>'Points Horse'
+      );
+    `);
+    const entryId=(await db.query(`select id from public.show_office_entries where start_number=1`)).rows[0].id;
+    await db.exec('reset role');
+    await db.exec(`set "request.jwt.claim.sub"='${judge}'; set role authenticated`);
+    const saved=await db.query(
+      `select public.cce_save_show_office_fence_score($1,'first_round',32130,false,false,false,0) as result`,[entryId]);
+    assert.ok(Number(saved.rows[0].result.points)>0);
+    await db.exec('reset role');
+
+    const row=(await db.query(`
+      select r.result_ref,e.entry_ref,r.time_ms,r.faults,r.points
+      from public.show_office_entry_rounds r join public.show_office_entries e on e.id=r.entry_id
+      where r.entry_id=$1`,[entryId])).rows[0];
+    assert.equal(row.faults,null);
+    const points=Number(row.points);
+    await db.query(`delete from public.show_office_entry_rounds where entry_id=$1`,[entryId]);
+
+    const score={result_ref:row.result_ref,entry_ref:row.entry_ref,phase:'first_round',time_ms:row.time_ms,
+      faults:null,points,refusals:0,eliminated:false,retired:false,did_not_start:false};
+    // Internal helper (called by cce_restore_show_office_module): run as owner with the manager's claim.
+    await db.exec(`set "request.jwt.claim.sub"='${manager}'`);
+    await assert.rejects(
+      db.query(`select public.cce_restore_show_office_judging_data($1::jsonb)`,
+        [JSON.stringify({judging:[],scores:[{...score,points:null}]})]),
+      /faults or points/);
+    await assert.rejects(
+      db.query(`select public.cce_restore_show_office_judging_data($1::jsonb)`,
+        [JSON.stringify({judging:[],scores:[{...score,faults:4}]})]),
+      /faults or points/);
+    const restored=await db.query(`select public.cce_restore_show_office_judging_data($1::jsonb) as result`,
+      [JSON.stringify({judging:[],scores:[score]})]);
+    assert.equal(restored.rows[0].result.entities.scores.imported,1);
+    await db.exec('reset role');
+    const back=(await db.query(`select faults,points from public.show_office_entry_rounds where entry_id=$1`,[entryId])).rows[0];
+    assert.equal(back.faults,null);
+    assert.equal(Number(back.points),points);
+  }finally{
+    await db.close();
+  }
+});
