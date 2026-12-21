@@ -1996,7 +1996,7 @@ function renderHorses(){
       parseFloat(h.ac_livery_bd)>0?chip('hchip-info','snowflake',BD(h.ac_livery_bd),'AC livery'):'',
       h.end_date?chip('hchip-over','exit','End: '+fmt(h.end_date),'End date'):'',
       h.farrier_date?chip(fOver?'hchip-over':'hchip-ok','horseshoe',fmt(h.farrier_date)+warn(fOver),'Farrier'+(h.farrier_name?' · '+h.farrier_name:'')):'',
-      h.deworm_date?chip(wOver?'hchip-over':'hchip-ok','bug',fmt(h.deworm_date)+warn(wOver),'Deworming'):'',
+      h.deworm_date?chip(wOver?'hchip-over':'hchip-ok','worm',fmt(h.deworm_date)+warn(wOver),'Deworming'):'',
       h.vaccine_date?chip(vOver?'hchip-over':'hchip-ok','syringe',fmt(h.vaccine_date)+warn(vOver),'Vaccine'):'',
     ].filter(Boolean).join('');
     return `<div class="horse-card hcard" style="display:flex;align-items:center;gap:12px;padding:12px 14px"><div class="hcard-avatar" style="font-size:26px;flex-shrink:0">&#128052;</div><div class="hcard-body" style="flex:1;min-width:0"><div class="horse-name" style="font-size:14px">${esc(h.horse_name)}</div><div class="horse-meta">${esc(h.owner||'—')} &middot; #${esc(h.stable_no||'—')}</div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px"><span class="badge ${stBadge}" style="cursor:pointer" title="Operational status — click to change" onclick="toggleHorse(${hid},${jsStr(st)})">${esc(st||'—')}</span>${horseMicrochipChipHTML(h)}${healthChip}${chips}</div></div><div class="hcard-actions"><button class="action-btn hcard-btn horse-profile-btn" aria-label="Health Profile" title="Health Profile" onclick="openHorseHealthProfile(${hid})">${cceIcon('stethoscope')}</button><button class="action-btn hcard-btn hcard-btn-gold" aria-label="Print Livery Contract" title="Print Livery Contract" onclick="printLiveryContract(${hid})">${cceIcon('file')}</button>${h.lease_active?'<button class="action-btn hcard-btn hcard-btn-navy" aria-label="Print Lease Contract" title="Print Lease Contract" onclick="printLeaseContract('+hid+')">'+cceIcon('scroll')+'</button>':''}<button class="action-btn hcard-btn hcard-btn-navy" aria-label="Edit" title="Edit" onclick="editHorse(${hid})">${cceIcon('pencil')}</button><button class="action-btn hcard-btn hcard-btn-red" aria-label="Delete" title="Delete" onclick="delRec('horses',${hid})">${cceIcon('trash')}</button></div></div></div>`;
@@ -2617,7 +2617,7 @@ function buildAlerts(){
       const days=Math.ceil((due-today)/86400000);
       const overdue=days<0||event.status==='Overdue';
       alerts.push({
-        type:overdue||event.priority==='Urgent'?'red':'amber',icon:({Farrier:'horseshoe',Vaccination:'syringe',Deworming:'bug',Dental:'tooth'})[event.event_type]||'stethoscope',
+        type:overdue||event.priority==='Urgent'?'red':'amber',icon:({Farrier:'horseshoe',Vaccination:'syringe',Deworming:'worm',Dental:'tooth'})[event.event_type]||'stethoscope',
         title:`${overdue?'Overdue':'Due soon'}: ${event.title||event.event_type} — ${horse.horse_name||'Unknown'}`,
         desc:`${event.event_type} · ${fmt(event.due_date)}${event.assigned_to?' · '+event.assigned_to:''}`,
         group:`${overdue?'Overdue':'Due soon'}: ${event.event_type}`,horse:horse.horse_name||'Unknown',
@@ -2640,7 +2640,7 @@ function buildAlerts(){
         if(days>daysLimit)alerts.push({type,icon,title:`${title} — ${name}`,desc:`Last: ${fmt(h[field])} (${days} days ago)${extra}`,group:title,horse:name,days,action:destination});
       };
       dateAlert('farrier_date',30,'red','horseshoe','Farrier overdue',h.farrier_name?' · '+h.farrier_name:'');
-      dateAlert('deworm_date',90,'amber','bug','Deworming overdue');
+      dateAlert('deworm_date',90,'amber','worm','Deworming overdue');
       dateAlert('vaccine_date',150,'red','syringe','Vaccine overdue',h.vaccine_dr?' · Dr. '+h.vaccine_dr:'');
       dateAlert('teeth_date',180,'amber','tooth','Teeth check overdue');
 
@@ -5315,7 +5315,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261221-4720', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261221-4730', {scope:'./'})
       .then(reg => {
 
         reg.update();

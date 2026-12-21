@@ -3,5 +3,5 @@
     window.CCE_PORTAL_MODE='full';
     try{ localStorage.removeItem('cce_last_portal'); }catch(_e){}
     var link=document.getElementById('cceManifestLink');
-    if(link) link.setAttribute('href','manifest.json?v=stableos-20261221-4720');
+    if(link) link.setAttribute('href','manifest.json?v=stableos-20261221-4730');
   })();

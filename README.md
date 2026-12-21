@@ -2,7 +2,7 @@
 
 Enterprise Stable Management Platform for Country Club Equestrian.
 
-الإصدار الحالي: **4.72.0**
+الإصدار الحالي: **4.73.0**
 
 ## وثائق المشروع
 
