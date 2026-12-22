@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <!-- PWA -->
 <link href="manifest.json" id="cceManifestLink" rel="manifest"/>
-<script src="app-bootstrap.js?v=20261221-4730"></script>
+<script src="app-bootstrap.js?v=20261222-4740"></script>
 <meta content="light" name="color-scheme"/>
 <meta content="#1E2B4A" name="theme-color"/>
 <meta content="Country Club Equestrian — horse ride bookings, training packages, and livery services in Bahrain. يدعم الموقع اللغة العربية بشكل كامل." name="description"/>
@@ -22,21 +22,23 @@
 <meta content="#1A2744" name="msapplication-TileColor"/>
 <link href="icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <title>Country Club Equestrian | نادي الريف للفروسية</title>
-<link href="app-core.css?v=20261221-4730" rel="stylesheet"/>
-<link href="member-portal.css?v=20261221-4730" rel="stylesheet"/>
-<link href="show-office.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/styles/design-system.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/modules/paddocks/paddock-board.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/modules/feed/bran-stock.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/modules/health/movement-log.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/components/header/header-system.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/components/table-cards/table-cards.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/components/dialogs/dialogs.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/styles/theme.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/styles/phone-layout.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/styles/unify.css?v=20261221-4730" rel="stylesheet"/>
-<link href="src/styles/forms.css?v=20261221-4730" rel="stylesheet"/>
+<link href="app-core.css?v=20261222-4740" rel="stylesheet"/>
+<link href="member-portal.css?v=20261222-4740" rel="stylesheet"/>
+<link href="show-office.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/styles/design-system.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/modules/paddocks/paddock-board.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/modules/feed/bran-stock.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/modules/health/movement-log.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/components/header/header-system.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/components/table-cards/table-cards.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/components/dialogs/dialogs.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/styles/theme.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/styles/phone-layout.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/styles/unify.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/styles/forms.css?v=20261222-4740" rel="stylesheet"/>
+<link href="src/components/public-home/public-home.css?v=20261222-4740" rel="stylesheet"/>
 </head>
 <body class="page-home">
 <div aria-hidden="true" class="cce-top-tint"></div>
@@ -76,164 +78,112 @@
 </div>
 <!-- ════════════════════════════════ HOME PAGE ════════════════════════════ -->
 <div class="app-page active" id="page-home">
-<div class="public-home">
-<header aria-label="Public navigation" class="public-nav">
-<a class="public-brand" href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">
-<img alt="Country Club Equestrian logo" src="icons/icon-192.png"/>
-<span><strong>Country Club Equestrian</strong><small data-i18n="publicBrandSub">نادي الريف للفروسية</small></span>
+<div class="public-home ph">
+<section class="ph-hero" id="phTop">
+<span aria-hidden="true" class="ph-arc ph-arc-1"></span><span aria-hidden="true" class="ph-arc ph-arc-2"></span>
+<header aria-label="Public navigation" class="ph-nav">
+<a class="ph-brand" href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">
+<img alt="Country Club Equestrian logo" src="icons/logo-gold.png"/>
+<span><strong data-i18n="publicBrandName">نادي الريف للفروسية</strong><small data-i18n="publicBrandAlt">Country Club Equestrian</small></span>
 </a>
-<div class="public-nav-actions">
-<button class="public-nav-button lang" id="publicLangBtn" onclick="togglePublicLanguage()" type="button">English</button>
-<button class="public-nav-button primary" data-i18n="publicMemberLogin" id="publicMemberButton" onclick="navigate('admin')" type="button">🔐 دخول الأعضاء</button>
+<div class="ph-nav-actions">
+<button class="ph-btn ph-btn-ghost ph-btn-sm" id="publicLangBtn" onclick="togglePublicLanguage()" type="button">EN</button>
+<button class="ph-btn ph-btn-gold ph-btn-sm" id="publicMemberButton" onclick="navigate('admin')" type="button"><i aria-hidden="true" data-ph-ic="lock"></i><span data-i18n="publicLogin">دخول</span></button>
 </div>
 </header>
-<section class="public-hero">
-<div class="public-hero-content">
-<div aria-label="Country Club Equestrian" class="public-hero-logo">
-<img alt="Country Club Equestrian logo" src="icons/logo-transparent.png"/>
+<div class="ph-hero-inner">
+<img alt="Country Club Equestrian" class="ph-hero-logo" src="icons/logo-gold.png"/>
+<div class="ph-eyebrow ph-latin">JANUSAN · BAHRAIN</div>
+<h1 data-i18n="publicHeroTitle"><span class="ph-thin">حيث تبدأ</span>علاقتك <em>بالخيل</em></h1>
+<p class="ph-lead" data-i18n="publicHeroDescription">دروس ركوب، جولات عائلية، وإيواء متكامل لخيلك. احجز في دقيقة وبدون إنشاء حساب.</p>
+<div class="ph-ctas">
+<a class="ph-btn ph-btn-gold ph-btn-lg" data-i18n="publicBookNow" href="#guest-services" onclick="event.preventDefault();phScrollTo('guest-services')">احجز الآن</a>
+<a class="ph-btn ph-btn-ghost ph-btn-lg" href="https://wa.me/97332266061" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="message"></i><span data-i18n="publicContactUs">تواصل معنا</span></a>
 </div>
-<h1 data-i18n="publicHeroTitle">احجز تجربتك مع نادي الريف للفروسية<span>تدريب، جولات، وإيواء خيل في البحرين</span></h1>
-<p data-i18n="publicHeroDescription">تدريب ركوب الخيل، جولات ترفيهية، وخدمات إيواء متكاملة — اختر الخدمة المناسبة وأرسل طلبك مباشرة دون الحاجة إلى إنشاء حساب.</p>
+<div class="ph-facts">
+<div class="ph-fact"><b>5<i data-i18n="publicCurrency">د.ب</i></b><span data-i18n="publicFactTours">تبدأ الجولات</span></div>
+<div class="ph-fact"><b>10<i data-i18n="publicCurrency">د.ب</i></b><span data-i18n="publicFactLesson">الحصة التدريبية</span></div>
+<div class="ph-fact"><b>90<i data-i18n="publicCurrency">د.ب</i></b><span data-i18n="publicFactLivery">الإيواء الشهري</span></div>
+</div>
 </div>
 </section>
-<main class="public-main">
+<main class="ph-main">
 <section aria-labelledby="guest-services-title" id="guest-services">
-<div class="public-section-heading">
-<span class="public-section-kicker" data-i18n="publicGuestServicesKicker">خدمات الزوار</span>
-<h2 data-i18n="publicChooseBooking" id="guest-services-title">اختر نوع الحجز</h2>
-<p data-i18n="publicChooseBookingDescription">كل خدمة لها نموذج مخصص ليسهل اختيار الباقة والموعد وإرسال الطلب إلى النادي.</p>
-</div>
-<div class="public-service-grid">
-<article class="public-service-card featured">
-<div class="public-service-top">
-<div class="public-service-icon">🎓</div>
-<div class="public-service-price"><span data-i18n="publicStartsFrom">يبدأ من</span><strong>10 BD</strong></div>
-</div>
+<div class="ph-head"><h2 data-i18n="publicChooseExperience" id="guest-services-title">اختر تجربتك</h2><span class="ph-latin">SERVICES</span></div>
+<div class="ph-tiles">
+<a class="ph-tile ph-tile-big ph-t-navy" href="#" onclick="event.preventDefault();navigate('training')">
+<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="cap"></i>
+<span class="ph-tag" data-i18n="publicMostPopular">الأكثر طلبًا</span>
 <h3 data-i18n="publicTrainingTitle">تدريب ركوب الخيل</h3>
-<div class="public-service-en" data-i18n="publicTrainingTag">حصص فردية وباقات شهرية</div>
-<p class="public-service-description" data-i18n="publicTrainingDescription">حصص تدريب فردية وباقات شهرية للمبتدئين والمتقدمين، مع اختيار المستوى والوقت المناسب.</p>
-<ul class="public-service-points">
-<li data-i18n="publicTrainingPoint1">حصص للمبتدئين والمتقدمين</li>
-<li data-i18n="publicTrainingPoint2">باقات من حصة واحدة حتى 12 حصة</li>
-<li data-i18n="publicTrainingPoint3">مواعيد صباحية ومسائية</li>
-</ul>
-<div class="public-service-actions">
-<button class="public-service-cta" data-i18n="publicBookTraining" onclick="navigate('training')" type="button">احجز تدريبًا</button>
-<details class="public-service-details">
-<summary data-i18n="publicDetailsPrices">التفاصيل والأسعار</summary>
-<div class="public-service-detail-list">
-<div class="public-service-detail-row"><span data-i18n="publicTrainingPrice1">حصة واحدة</span><strong>10 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicTrainingPrice2">باقة البداية · 4 حصص</span><strong>35 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicTrainingPrice3">الباقة المتقدمة · 8 حصص</span><strong>70 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicTrainingPrice4">الباقة الاحترافية · 12 حصة</span><strong>100 BD</strong></div>
-</div>
-</details>
-</div>
-</article>
-<article class="public-service-card">
-<div class="public-service-top">
-<div class="public-service-icon">🐎</div>
-<div class="public-service-price"><span data-i18n="publicStartsFrom">يبدأ من</span><strong>5 BD</strong></div>
-</div>
-<h3 data-i18n="publicToursTitle">جولات ركوب الخيل</h3>
-<div class="public-service-en" data-i18n="publicToursTag">جولات ترفيهية وتجارب عائلية</div>
-<p class="public-service-description" data-i18n="publicToursDescription">جولات وتجارب ركوب ترفيهية للأفراد والعائلات، مع خيارات للتصوير ومدد مختلفة.</p>
-<ul class="public-service-points">
-<li data-i18n="publicToursPoint1">جولات نصف ساعة أو ساعة</li>
-<li data-i18n="publicToursPoint2">جلسة تصوير مع الركوب</li>
-<li data-i18n="publicToursPoint3">باقة عائلية لأربع جولات</li>
-</ul>
-<div class="public-service-actions">
-<button class="public-service-cta" data-i18n="publicBookTour" onclick="navigate('booking')" type="button">احجز جولة</button>
-<details class="public-service-details">
-<summary data-i18n="publicDetailsPrices">التفاصيل والأسعار</summary>
-<div class="public-service-detail-list">
-<div class="public-service-detail-row"><span data-i18n="publicTourPrice1">جولة نصف ساعة</span><strong>5 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicTourPrice2">جولة لمدة ساعة</span><strong>7 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicTourPrice3">جلسة تصوير مع ركوب</span><strong>10 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicTourPrice4">باقة عائلية · 4 جولات</span><strong>22 BD</strong></div>
-</div>
-</details>
-</div>
-</article>
-<article class="public-service-card">
-<div class="public-service-top">
-<div class="public-service-icon">🏠</div>
-<div class="public-service-price"><span data-i18n="publicStartsFrom">يبدأ من</span><strong>90 BD</strong></div>
-</div>
-<h3 data-i18n="publicLiveryTitle">خدمات إيواء الخيل</h3>
-<div class="public-service-en" data-i18n="publicLiveryTag">إيواء شهري ورعاية يومية</div>
-<p class="public-service-description" data-i18n="publicLiveryDescription">إيواء شهري ورعاية يومية للخيل مع خيارات الإسطبل الكامل أو المكيف وخدمات عناية إضافية.</p>
-<ul class="public-service-points">
-<li data-i18n="publicLiveryPoint1">إيواء كامل أو إيواء مكيف</li>
-<li data-i18n="publicLiveryPoint2">تغذية وتنظيف وعناية يومية</li>
-<li data-i18n="publicLiveryPoint3">خدمات استحمام وتدريب إضافية</li>
-</ul>
-<div class="public-service-actions">
-<button class="public-service-cta" data-i18n="publicRequestLivery" onclick="navigate('livery')" type="button">اطلب خدمة إيواء</button>
-<details class="public-service-details">
-<summary data-i18n="publicDetailsPrices">التفاصيل والأسعار</summary>
-<div class="public-service-detail-list">
-<div class="public-service-detail-row"><span data-i18n="publicLiveryPrice1">إيواء كامل · شهريًا</span><strong>90 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicLiveryPrice2">إيواء مكيف · شهريًا</span><strong>150 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicLiveryPrice3">استحمام أو تنظيف</span><strong>3 BD</strong></div>
-<div class="public-service-detail-row"><span data-i18n="publicLiveryPrice4">استحمام VIP</span><strong>10 BD</strong></div>
-</div>
-</details>
-</div>
-</article>
-<article class="public-service-card">
-<div class="public-service-top">
-<div class="public-service-icon">📋</div>
-<div class="public-service-price"><strong data-i18n="publicLeasePricingBadge">Custom pricing</strong></div>
-</div>
-<h3 data-i18n="publicLeaseTitle">إيجار طويل الأمد</h3>
-<div class="public-service-en" data-i18n="publicLeaseTag">إيجار حصري طويل الأمد لخيل</div>
-<p class="public-service-description" data-i18n="publicLeaseDescription">استأجر أحد خيول النادي لفترة طويلة باتفاقية شهرية مخصصة تغطي الإيواء وترتيب الحدادة والتدريب.</p>
-<ul class="public-service-points">
-<li data-i18n="publicLeasePoint1">حصان مخصص لاستخدامك الحصري</li>
-<li data-i18n="publicLeasePoint2">سعر شهري مخصص يُتفق عليه مع فريقنا</li>
-<li data-i18n="publicLeasePoint3">ترتيب الحدادة والتدريب بشكل منفصل</li>
-</ul>
-<div class="public-service-actions">
-<button class="public-service-cta" data-i18n="publicBookLease" onclick="navigate('lease')" type="button">اطلب إيجار</button>
-<div style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center" data-i18n="publicLeasePricingNote">يُتفق على السعر بشكل فردي لكل عقد إيجار — تواصل معنا للمناقشة.</div>
-</div>
-</article>
+<p data-i18n="publicTrainingDescription">حصص للمبتدئين والمتقدمين، صباحًا ومساءً.</p>
+<span class="ph-go"><span data-i18n="publicBookTraining">احجز تدريبًا</span><span class="ph-go-price">· <span data-i18n="publicFrom">من</span> 10 <span data-i18n="publicCurrency">د.ب</span></span><i aria-hidden="true" class="ph-go-arrow" data-ph-ic="back"></i></span>
+</a>
+<a class="ph-tile ph-t-gold" href="#" onclick="event.preventDefault();navigate('booking')">
+<span class="ph-price">5 <span data-i18n="publicCurrency">د.ب</span></span>
+<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="horse"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="horse"></i>
+<h3 data-i18n="publicToursTitle">جولات ركوب الخيل</h3><p data-i18n="publicToursTag">جولات ترفيهية وتجارب عائلية</p>
+</a>
+<a class="ph-tile ph-t-green" href="#" onclick="event.preventDefault();navigate('livery')">
+<span class="ph-price">90 <span data-i18n="publicCurrency">د.ب</span></span>
+<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="home"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="home"></i>
+<h3 data-i18n="publicLiveryTitle">خدمات إيواء الخيل</h3><p data-i18n="publicLiveryTag">إيواء شهري ورعاية يومية</p>
+</a>
+<a class="ph-tile ph-tile-wide ph-t-clay" href="#" onclick="event.preventDefault();navigate('lease')">
+<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="key"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="key"></i>
+<span class="ph-tile-text"><h3 data-i18n="publicLeaseTitle">إيجار طويل الأمد</h3><p data-i18n="publicLeaseTagShort">حصان مخصص لك، السعر حسب الاتفاق</p></span>
+<i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
+</a>
 </div>
 </section>
-<section aria-labelledby="public-benefits-title" class="public-benefits">
-<h2 data-i18n="publicWhyChoose" id="public-benefits-title">لماذا تختار نادي الريف؟</h2>
-<div class="public-benefit-grid">
-<div class="public-benefit"><span>🛡️</span><strong data-i18n="publicBenefit1Title">السلامة أولًا</strong><small data-i18n="publicBenefit1Text">تجربة منظمة تناسب مستوى الراكب</small></div>
-<div class="public-benefit"><span>🎓</span><strong data-i18n="publicBenefit2Title">تدريب متخصص</strong><small data-i18n="publicBenefit2Text">خيارات تدريب للمبتدئ والمتقدم</small></div>
-<div class="public-benefit"><span>🐴</span><strong data-i18n="publicBenefit3Title">خيول مختارة</strong><small data-i18n="publicBenefit3Text">اختيار الخيل المناسب حسب الخدمة</small></div>
-<div class="public-benefit"><span>📅</span><strong data-i18n="publicBenefit4Title">حجز مباشر</strong><small data-i18n="publicBenefit4Text">أرسل طلبك كزائر دون تسجيل دخول</small></div>
-</div>
+<section aria-label="How to book" class="ph-steps">
+<div class="ph-step"><span class="ph-num ph-latin">01</span><div><b data-i18n="publicStep1Title">اختر الخدمة</b><p data-i18n="publicStep1Text">تدريب، جولة، إيواء، أو إيجار</p></div></div>
+<div class="ph-step"><span class="ph-num ph-latin">02</span><div><b data-i18n="publicStep2Title">حدد الموعد والباقة</b><p data-i18n="publicStep2Text">صباحي أو مسائي</p></div></div>
+<div class="ph-step"><span class="ph-num ph-latin">03</span><div><b data-i18n="publicStep3Title">أرسل الطلب</b><p data-i18n="publicStep3Text">بدون إنشاء حساب، ونؤكد لك الحجز</p></div></div>
 </section>
-<section aria-labelledby="public-contact-title" class="public-contact public-contact-compact">
-<div class="public-contact-copy">
-<span class="public-section-kicker" data-i18n="publicContactKicker">تواصل معنا</span>
-<h2 data-i18n="publicContactTitle" id="public-contact-title">نادي الريف للفروسية</h2>
-<p class="public-contact-location" data-i18n="publicLocationValue">جنوسان · مملكة البحرين</p>
+<section aria-labelledby="ph-prices-title" class="ph-prices" id="prices">
+<div class="ph-head"><h2 data-i18n="publicPricesTitle" id="ph-prices-title">الأسعار</h2><span class="ph-latin">PRICES</span></div>
+<div class="ph-price-grid">
+<div class="ph-price-card"><h3><i aria-hidden="true" data-ph-ic="cap"></i><span data-i18n="publicTrainingTitle">تدريب ركوب الخيل</span></h3>
+<div class="ph-row"><span data-i18n="publicTrainingPrice1">حصة واحدة</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTrainingPrice2">باقة البداية · 4 حصص</span><b>35 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTrainingPrice3">الباقة المتقدمة · 8 حصص</span><b>70 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTrainingPrice4">الباقة الاحترافية · 12 حصة</span><b>100 <span data-i18n="publicCurrency">د.ب</span></b></div>
 </div>
-<div class="public-contact-actions public-contact-actions-rich">
-<a aria-label="WhatsApp +973 3226 6061" class="public-contact-btn primary public-contact-action" href="https://wa.me/97332266061" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="public-contact-action-icon">💬</span>
-<span><small data-i18n="publicWhatsApp">واتساب</small><strong dir="ltr">+973 3226 6061</strong></span>
-</a>
-<a aria-label="Instagram countryclub__equestrian" class="public-contact-btn public-contact-action" href="https://www.instagram.com/countryclub__equestrian/" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="public-contact-action-icon">◎</span>
-<span><small data-i18n="publicInstagram">إنستغرام</small><strong dir="ltr">@countryclub__equestrian</strong></span>
-</a>
-<a aria-label="Open Country Club Equestrian location on Google Maps" class="public-contact-btn public-contact-action" href="https://maps.google.com/?q=26.230785,50.497482" rel="noopener noreferrer" target="_blank">
-<span aria-hidden="true" class="public-contact-action-icon">📍</span>
-<span><small data-i18n="publicOpenMap">فتح الموقع</small><strong data-i18n="publicLocationShort">خرائط Google</strong></span>
-</a>
+<div class="ph-price-card"><h3><i aria-hidden="true" data-ph-ic="horse"></i><span data-i18n="publicToursTitle">جولات ركوب الخيل</span></h3>
+<div class="ph-row"><span data-i18n="publicTourPrice1">جولة نصف ساعة</span><b>5 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTourPrice2">جولة لمدة ساعة</span><b>7 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTourPrice3">جلسة تصوير مع ركوب</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTourPrice4">باقة عائلية · 4 جولات</span><b>22 <span data-i18n="publicCurrency">د.ب</span></b></div>
+</div>
+<div class="ph-price-card"><h3><i aria-hidden="true" data-ph-ic="home"></i><span data-i18n="publicLiveryTitle">خدمات إيواء الخيل</span></h3>
+<div class="ph-row"><span data-i18n="publicLiveryPrice1">إيواء كامل · شهريًا</span><b>90 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicLiveryPrice2">إيواء مكيف · شهريًا</span><b>150 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicLiveryPrice3">استحمام أو تنظيف</span><b>3 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicLiveryPrice4">استحمام VIP</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
+</div>
+<div class="ph-price-card"><h3><i aria-hidden="true" data-ph-ic="key"></i><span data-i18n="publicLeaseTitle">إيجار طويل الأمد</span></h3>
+<p class="ph-note" data-i18n="publicLeasePricingNote">يُتفق على السعر بشكل فردي لكل عقد إيجار — تواصل معنا للمناقشة.</p>
+<a class="ph-btn ph-btn-navy ph-btn-md" data-i18n="publicBookLease" href="#" onclick="event.preventDefault();navigate('lease')">اطلب إيجار</a>
+</div>
 </div>
 </section>
 </main>
-<footer class="public-footer" data-i18n="publicFooter">نادي الريف للفروسية · البحرين</footer>
+<section aria-labelledby="public-contact-title" class="ph-contact" id="contact">
+<h2 data-i18n="publicContactTitle" id="public-contact-title">نادي الريف للفروسية</h2>
+<p data-i18n="publicLocationValue">جنوسان · مملكة البحرين</p>
+<div class="ph-contact-links">
+<a class="ph-btn ph-btn-gold ph-btn-md" href="https://wa.me/97332266061" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="message"></i><span data-i18n="publicWhatsApp">واتساب</span><span dir="ltr">+973 3226 6061</span></a>
+<a class="ph-btn ph-btn-ghost ph-btn-md" href="https://www.instagram.com/countryclub__equestrian/" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="instagram"></i><span dir="ltr">@countryclub__equestrian</span></a>
+<a class="ph-btn ph-btn-ghost ph-btn-md" href="https://maps.google.com/?q=26.230785,50.497482" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="pin"></i><span data-i18n="publicOpenMap">فتح الموقع</span></a>
+</div>
+<footer class="ph-footer" data-i18n="publicFooter">نادي الريف للفروسية · البحرين</footer>
+</section>
+<nav aria-label="Quick links" class="ph-tabbar">
+<a class="on" href="#phTop" onclick="event.preventDefault();phScrollTo('phTop')"><i aria-hidden="true" data-ph-ic="home"></i><span data-i18n="publicTabHome">الرئيسية</span></a>
+<a href="#guest-services" onclick="event.preventDefault();phScrollTo('guest-services')"><i aria-hidden="true" data-ph-ic="calendar"></i><span data-i18n="publicTabBook">احجز</span></a>
+<a href="#contact" onclick="event.preventDefault();phScrollTo('contact')"><i aria-hidden="true" data-ph-ic="phone"></i><span data-i18n="publicTabContact">تواصل</span></a>
+</nav>
+</div>
 </div>
 </div>
 <!-- ════════════════════════════ BOOKING PAGE ════════════════════════════ -->
@@ -1418,42 +1368,43 @@
 <div class="modal-overlay hidden" id="modalOverlay" onclick="if(event.target===this)closeModal()">
 <div class="modal"><div class="modal-title"><span id="modalTitle">Edit</span><button class="modal-close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div>
 </div>
-<script src="src/components/icons/icons.js?v=20261221-4730"></script>
-<script src="src/components/dialogs/dialogs.js?v=20261221-4730"></script>
-<script src="src/components/i18n-dom/i18n-dom.js?v=20261221-4730"></script>
-<script src="src/core/events.js?v=20261221-4730"></script>
-<script src="src/core/config.js?v=20261221-4730"></script>
-<script src="src/core/store.js?v=20261221-4730"></script>
-<script src="src/services/supabase-runtime.js?v=20261221-4730"></script>
-<script src="src/services/backup-runtime.js?v=20261221-4730"></script>
-<script src="src/modules/show-office/competition-service.js?v=20261221-4730"></script>
-<script src="src/modules/show-office/class-service.js?v=20261221-4730"></script>
-<script src="src/modules/show-office/entry-service.js?v=20261221-4730"></script>
-<script src="src/modules/show-office/judging-service.js?v=20261221-4730"></script>
-<script src="src/modules/show-office/scoring-forms.js?v=20261221-4730"></script>
-<script src="src/modules/show-office/course-designer.js?v=20261221-4730"></script>
-<script src="src/modules/show-office/show-office-module-service.js?v=20261221-4730"></script>
-<script src="src/modules/horses/horse-service.js?v=20261221-4730"></script>
-<script src="src/modules/health/health-service.js?v=20261221-4730"></script>
-<script src="src/modules/timeline/timeline-service.js?v=20261221-4730"></script>
-<script src="src/modules/horses/profile/overview-panel.js?v=20261221-4730"></script>
-<script src="src/modules/horses/profile/medical-panel.js?v=20261221-4730"></script>
-<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261221-4730"></script>
-<script src="src/modules/horses/profile/care-panel.js?v=20261221-4730"></script>
-<script src="src/modules/horses/profile/timeline-panel.js?v=20261221-4730"></script>
-<script src="src/modules/horses/profile/profile-shell.js?v=20261221-4730"></script>
-<script src="src/modules/health/movement-log.js?v=20261221-4730"></script>
-<script src="src/modules/paddocks/paddock-board.js?v=20261221-4730"></script>
-<script src="src/modules/feed/bran-stock.js?v=20261221-4730"></script>
-<script src="app-core.js?v=20261221-4730"></script>
-<script src="src/modules/finance/reports-tools.js?v=20261221-4730"></script>
-<script src="app-branding.js?v=20261221-4730"></script>
-<script src="show-office.js?v=20261221-4730"></script>
-<script src="judge-panel.js?v=20261221-4730"></script>
-<script src="live-results.js?v=20261221-4730"></script>
-<script src="horse-health.js?v=20261221-4730"></script>
-<script src="member-portal.js?v=20261221-4730"></script>
-<script src="src/components/header/header-system.js?v=20261221-4730"></script>
-<script src="src/components/table-cards/table-cards.js?v=20261221-4730"></script>
+<script src="src/components/icons/icons.js?v=20261222-4740"></script>
+<script src="src/components/public-home/public-home.js?v=20261222-4740"></script>
+<script src="src/components/dialogs/dialogs.js?v=20261222-4740"></script>
+<script src="src/components/i18n-dom/i18n-dom.js?v=20261222-4740"></script>
+<script src="src/core/events.js?v=20261222-4740"></script>
+<script src="src/core/config.js?v=20261222-4740"></script>
+<script src="src/core/store.js?v=20261222-4740"></script>
+<script src="src/services/supabase-runtime.js?v=20261222-4740"></script>
+<script src="src/services/backup-runtime.js?v=20261222-4740"></script>
+<script src="src/modules/show-office/competition-service.js?v=20261222-4740"></script>
+<script src="src/modules/show-office/class-service.js?v=20261222-4740"></script>
+<script src="src/modules/show-office/entry-service.js?v=20261222-4740"></script>
+<script src="src/modules/show-office/judging-service.js?v=20261222-4740"></script>
+<script src="src/modules/show-office/scoring-forms.js?v=20261222-4740"></script>
+<script src="src/modules/show-office/course-designer.js?v=20261222-4740"></script>
+<script src="src/modules/show-office/show-office-module-service.js?v=20261222-4740"></script>
+<script src="src/modules/horses/horse-service.js?v=20261222-4740"></script>
+<script src="src/modules/health/health-service.js?v=20261222-4740"></script>
+<script src="src/modules/timeline/timeline-service.js?v=20261222-4740"></script>
+<script src="src/modules/horses/profile/overview-panel.js?v=20261222-4740"></script>
+<script src="src/modules/horses/profile/medical-panel.js?v=20261222-4740"></script>
+<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261222-4740"></script>
+<script src="src/modules/horses/profile/care-panel.js?v=20261222-4740"></script>
+<script src="src/modules/horses/profile/timeline-panel.js?v=20261222-4740"></script>
+<script src="src/modules/horses/profile/profile-shell.js?v=20261222-4740"></script>
+<script src="src/modules/health/movement-log.js?v=20261222-4740"></script>
+<script src="src/modules/paddocks/paddock-board.js?v=20261222-4740"></script>
+<script src="src/modules/feed/bran-stock.js?v=20261222-4740"></script>
+<script src="app-core.js?v=20261222-4740"></script>
+<script src="src/modules/finance/reports-tools.js?v=20261222-4740"></script>
+<script src="app-branding.js?v=20261222-4740"></script>
+<script src="show-office.js?v=20261222-4740"></script>
+<script src="judge-panel.js?v=20261222-4740"></script>
+<script src="live-results.js?v=20261222-4740"></script>
+<script src="horse-health.js?v=20261222-4740"></script>
+<script src="member-portal.js?v=20261222-4740"></script>
+<script src="src/components/header/header-system.js?v=20261222-4740"></script>
+<script src="src/components/table-cards/table-cards.js?v=20261222-4740"></script>
 </body>
 </html>
