@@ -252,3 +252,5 @@ html body .instructor-schedule-toolbar>.instructor-scope-switch:has(>[style*="di
 html[dir="rtl"] .so-judge-print small{display:none}
 html[dir="rtl"] #modalBody .so-print-choices .btn :is(br,small){display:none}
 html body .mv-limb{border-radius:var(--pill)!important}
+/* A last button on its own row takes the whole row */
+html body #modalBody .btn-row>.btn:last-child:nth-child(odd){grid-column:1/-1}
