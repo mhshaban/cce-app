@@ -12,7 +12,6 @@
 :root body .ph .ph-latin{font-family:'Cinzel',Georgia,serif!important}
 
 /* Status bar: navy in Safari (tint) and in the installed app (fixed strip) */
-body.page-home .cce-top-tint{background-color:#1A2744!important}
 .ph::before{content:"";position:fixed;z-index:60;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1A2744;pointer-events:none;opacity:0;transition:opacity .2s ease}
 .ph.ph-scrolled::before{opacity:1}
 

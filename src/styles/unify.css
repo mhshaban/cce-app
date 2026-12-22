@@ -155,7 +155,7 @@ html body.member-authenticated #globalHeader .cce-header-user{
   html body.member-authenticated #globalHeader .alert-bell-badge{top:-4px!important;right:-4px!important}
 
 /* ───────────────────────── 4. Public pages: light theme ───────────────────────── */
-.cce-top-tint{background-color:var(--page)!important}
+.cce-top-tint{background-color:#1A2744!important}
 
 /* Home navbar */
 :root body .public-home{background:var(--page)}

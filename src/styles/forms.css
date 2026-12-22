@@ -254,3 +254,58 @@ html[dir="rtl"] #modalBody .so-print-choices .btn :is(br,small){display:none}
 html body .mv-limb{border-radius:var(--pill)!important}
 /* A last button on its own row takes the whole row */
 html body #modalBody .btn-row>.btn:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ───────────────────────── Navy header on every page (v4.75.0) ─────────────────────────
+   The public home header, everywhere: solid navy, gold logo, white title over a gold line,
+   round outlined buttons. background-color stays solid and there is no backdrop-filter:
+   iOS colours the status bar from it and leaves out its own blur. */
+html:root body #globalHeader#globalHeader,html:root body .header.service-header.service-header,html:root body #page-instructor>.header.header{
+  background:#1A2744 linear-gradient(180deg,#1A2744,#16213B)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  color:#fff!important;border:0!important;border-bottom:1px solid rgba(226,194,122,.25)!important;box-shadow:none!important
+}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header,#page-instructor>.header.header) :is(.header-brand,.cce-header-brand) img{
+  width:40px!important;height:40px!important;object-fit:contain!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important
+}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) .header-title{color:#fff!important}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) .header-sub{color:#E2C27A!important}
+html:root body.member-authenticated #globalHeader#globalHeader .cce-header-brand .header-sub{color:#fff!important}
+html:root body.member-authenticated #globalHeader#globalHeader .cce-header-brand .header-sub .hs-grp{color:#E2C27A!important}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) :is(.cce-header-action,.cce-header-bell,.cce-header-more,.home-btn){
+  background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.24)!important;color:#fff!important;box-shadow:none!important
+}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) :is(.cce-header-action,.cce-header-bell,.cce-header-more):is(:hover,[aria-expanded="true"]){background:rgba(255,255,255,.14)!important}
+html:root body #globalHeader#globalHeader .cce-header-user{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:none!important}
+html:root body #globalHeader#globalHeader .cce-header-user :is(strong,b,span){color:#fff!important}
+html:root body #globalHeader#globalHeader .cce-header-user small{color:#E2C27A!important}
+html:root body #globalHeader#globalHeader .alert-bell-badge{border-color:#1A2744!important}
+/* Apps added to the Home Screen before v4.75 keep the old status bar until they are added again:
+   there iOS blurs a little below the status bar, so the logo and buttons start lower. */
+@media (display-mode:standalone) and (max-width:700px){
+  html:root body #globalHeader#globalHeader,html:root body .header.service-header.service-header{padding-top:calc(env(safe-area-inset-top,0px) + 10px + min(12px,env(safe-area-inset-top,0px)))!important}
+  html:root body .ph .ph-nav{height:calc(68px + env(safe-area-inset-top,0px) + min(12px,env(safe-area-inset-top,0px)));padding-top:calc(env(safe-area-inset-top,0px) + min(12px,env(safe-area-inset-top,0px)))}
+}
+/* Logo first, then the name, buttons at the far end — mirrored in Arabic like the public home */
+html[dir="rtl"]:root body :is(#globalHeader#globalHeader,.header.service-header.service-header){direction:rtl!important}
+html[dir="rtl"]:root body.member-authenticated #globalHeader#globalHeader .cce-header-brand{direction:rtl!important}
+html[dir="rtl"]:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) :is(.header-brand,.cce-header-brand)>div{text-align:right!important}
+html:root body .header.service-header.service-header,html:root body.page-admin #globalHeader#globalHeader{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  min-height:0!important;padding-left:clamp(16px,3vw,30px)!important;padding-right:clamp(16px,3vw,30px)!important;padding-bottom:10px!important
+}
+html:root body .header.service-header.service-header :is(.header-brand,.cce-header-brand),html:root body.page-admin #globalHeader#globalHeader .cce-header-brand{
+  order:0!important;flex:0 1 auto!important;display:flex!important;flex-direction:row-reverse!important;justify-content:flex-end!important;align-items:center!important;gap:10px!important;
+  margin:0!important;padding:0!important;min-width:0!important;max-width:none!important;width:auto!important
+}
+html:root body .header.service-header.service-header>:not(.header-brand):not(.cce-header-brand),html:root body.page-admin #globalHeader#globalHeader .cce-header-actions{order:1!important;flex:0 0 auto!important;margin:0!important;width:auto}
+html:root body .header.service-header.service-header .cce-header-action-label{display:none!important}
+html:root body .header.service-header.service-header .header-title{font-size:15px!important}
+html:root body #globalHeader#globalHeader .cce-header-user{display:flex;flex-direction:column;justify-content:center;gap:1px;height:40px!important;padding:0 18px!important}
+html:root body #globalHeader#globalHeader .cce-header-user :is(strong,small){line-height:1.25!important;margin:0!important}
+@media (max-width:700px){
+  html:root body #globalHeader#globalHeader .cce-header-user{display:none!important}
+  html[dir="ltr"]:root body :is(.header.service-header.service-header,#globalHeader#globalHeader) .header-title{font-size:14px!important}
+}
+/* The section row starts right under the header (it used to be pushed down by a fixed 74px) */
+@media (min-width:701px){html:root body.member-authenticated .dash-nav-wrap{top:var(--cce-header-h,0px)!important}}
+/* Login: in Arabic the logo stays at the outer edge, like the other pages */
+html[dir="rtl"]:root body.page-admin:not(.member-authenticated) #globalHeader#globalHeader .cce-header-brand{direction:rtl!important}

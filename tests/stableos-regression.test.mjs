@@ -1841,7 +1841,8 @@ test('in the installed Home Screen app on phones, headers stick to the top with 
   const start=css.indexOf('@media (display-mode: standalone) and (max-width:700px){');
   assert.ok(start>css.lastIndexOf('@media (max-width:700px){'),'standalone rules must come after the phone rules they override');
   const block=css.slice(start);
-  assert.match(block,/\.cce-top-tint\{display:none!important\}/);
+  assert.doesNotMatch(block,/\.cce-top-tint/,'the solid strip stays on in the installed app too: the public home has no sticky header');
+  assert.doesNotMatch(read('index.html'),/content="black-translucent"/,'the page must start below the status bar, or iOS 26+ blurs its top');
   assert.match(block,/html,body\{overflow-x:clip!important\}/,'overflow-x:hidden on html/body would stop sticky from sticking');
   for(const sel of ['.public-nav','.service-header','#globalHeader','#globalHeader.cce-workspace-header','body.member-authenticated #globalHeader.cce-workspace-header'])assert.ok(block.includes(sel),`standalone rule should cover ${sel}`);
   for(const decl of ['position:sticky!important','top:0!important','backdrop-filter:none!important'])assert.ok(block.includes(decl),`standalone rule should set ${decl}`);
