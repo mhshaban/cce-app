@@ -106,7 +106,7 @@
     const date = new Date(`${value}T00:00:00`);
     return Number.isNaN(date.getTime())
       ? html(value)
-      : date.toLocaleDateString(document.documentElement.lang === 'ar' ? 'ar-BH' : 'en-GB', {
+      : date.toLocaleDateString(document.documentElement.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
         year: 'numeric', month: 'short', day: 'numeric'
       });
   }
@@ -859,7 +859,7 @@
           <div class="form-group so-checkbox-group"><label for="so-class-jump"><input id="so-class-jump" type="checkbox" ${row?.jump_off ? 'checked' : ''}> Jump-Off</label></div>
           <div class="form-group" style="grid-column:1/-1"><label for="so-class-notes">Notes</label><textarea id="so-class-notes" rows="4" maxlength="4000">${html(row?.notes || '')}</textarea></div>
           <fieldset class="so-fence-fieldset" style="grid-column:1/-1">
-            <legend>⚑ Fence-by-Fence Scoring (optional)</legend>
+            <legend>🏁 Fence-by-Fence Scoring (optional)</legend>
             <div class="form-grid">
               <div class="form-group"><label for="so-class-scoring-format">Scoring Format</label><select id="so-class-scoring-format">
                 <option value="table_a" ${(row?.scoring_format || 'table_a') === 'table_a' ? 'selected' : ''}>Table A (faults then time)</option>

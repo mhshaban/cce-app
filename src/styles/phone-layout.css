@@ -22,7 +22,7 @@ body.member-authenticated #globalHeader #langBtn{display:inline-flex!important}
 .dash-hero-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dash-kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
 .dash-kpi strong{display:block;font-size:19px;font-weight:800;direction:ltr;text-align:end}
-.dash-kpi.warn strong{color:var(--gold)}.dash-kpi.neg strong{color:var(--red)}
+.dash-kpi.warn strong{color:var(--gold-ink)}.dash-kpi.neg strong{color:var(--red)}
 .dash-moves h3{font-size:14px;font-weight:800;margin:4px 0 8px;color:var(--ink)}
 .dash-move{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
 .dash-move-ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:color-mix(in srgb,var(--gold) 18%,var(--surface));display:grid;place-items:center;font-size:16px}
@@ -97,7 +97,7 @@ body.member-authenticated #globalHeader #langBtn{display:inline-flex!important}
     color:var(--muted)!important;font-size:10.5px!important;font-weight:700!important;white-space:nowrap
   }
   html body.member-authenticated #dashGroupNav .nav-group-btn .nv-ic{font-size:20px;line-height:1.2;filter:grayscale(1) opacity(.65)}
-  html body.member-authenticated #dashGroupNav .nav-group-btn.active{color:var(--gold)!important;background:transparent!important}
+  html body.member-authenticated #dashGroupNav .nav-group-btn.active{color:var(--gold-ink)!important;background:transparent!important}
   html body.member-authenticated #dashGroupNav .nav-group-btn.active .nv-ic{filter:none}
   html body.member-authenticated #page-dashboard{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 

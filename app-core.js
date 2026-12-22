@@ -1033,7 +1033,7 @@ function buildDash(){
   const stats=[
     ...(canSeeFinancialSummary?[
       {l:'Gross Collected',v:BD(gross),c:'var(--ink,#1E2B4A)'},
-      {l:'Instructor Shares',v:BD(trainerShares),c:'var(--amber)'},
+      {l:'Instructor Shares',v:BD(trainerShares),c:'var(--gold-ink,#7A5A17)'},
     ]:[]),
     {l:'Horses (Active)',v:actH,c:'var(--ink,#1E2B4A)'},
     ...(canSeeFinancialSummary?[
@@ -1053,9 +1053,9 @@ function buildDash(){
   const mx=Math.max(...months.flatMap(([,v])=>[v.rev,v.exp]),1);
   document.getElementById('barChart').innerHTML=months.length?months.map(([m,v])=>`<div class="bar-group"><div class="bar-pair"><div class="bar" style="width:18px;height:${Math.max(4,(v.rev/mx)*110)}px;background:var(--green)" title="${BD(v.rev)}"></div><div class="bar" style="width:18px;height:${Math.max(4,(v.exp/mx)*110)}px;background:var(--red)" title="${BD(v.exp)}"></div></div><div class="bar-label">${MN[+m.split('-')[1]]}</div></div>`).join(''):'<p style="color:var(--muted);padding:12px">No monthly data</p>';
   const aM={};incRows.forEach(r=>{const a=normalizeActivityCategory(r.activity);aM[a]=(aM[a]||0)+incomeStableShare(r);});
-  document.getElementById('actPie').innerHTML='<div class="pie-legend">'+Object.entries(aM).sort(([,a],[,b])=>b-a).map(([k,v],i)=>`<div class="pie-legend-item"><div class="pie-dot" style="background:${PC[i%8]}"></div><span>${esc(k)}</span><span style="margin-left:auto;font-weight:700;color:${PC[i%8]}">${BD(v)}</span></div>`).join('')+'</div>';
+  document.getElementById('actPie').innerHTML='<div class="pie-legend">'+Object.entries(aM).sort(([,a],[,b])=>b-a).map(([k,v],i)=>`<div class="pie-legend-item"><div class="pie-dot" style="background:${PC[i%8]}"></div><span>${esc(k)}</span><span style="margin-inline-start:auto;font-weight:700;color:var(--ink,#1E2B4A)">${BD(v)}</span></div>`).join('')+'</div>';
   const eM={};expRows.forEach(r=>{const c=normalizeActivityCategory(r.category);eM[c]=(eM[c]||0)+calcPaidExpenseAmount(r);});
-  document.getElementById('expPie').innerHTML='<div class="pie-legend">'+Object.entries(eM).sort(([,a],[,b])=>b-a).slice(0,7).map(([k,v],i)=>`<div class="pie-legend-item"><div class="pie-dot" style="background:${PC[i%8]}"></div><span>${esc(k)}</span><span style="margin-left:auto;font-weight:700;color:${PC[i%8]}">${BD(v)}</span></div>`).join('')+'</div>';
+  document.getElementById('expPie').innerHTML='<div class="pie-legend">'+Object.entries(eM).sort(([,a],[,b])=>b-a).slice(0,7).map(([k,v],i)=>`<div class="pie-legend-item"><div class="pie-dot" style="background:${PC[i%8]}"></div><span>${esc(k)}</span><span style="margin-inline-start:auto;font-weight:700;color:var(--ink,#1E2B4A)">${BD(v)}</span></div>`).join('')+'</div>';
   document.getElementById('recentInc').innerHTML=recentFinancialActivityHTML(incRows,expRows,10);
 }
 
@@ -1168,7 +1168,7 @@ function incTblHTML(data){
     data.map(function(r){
       return '<tr>'+ 
         '<td>'+fmt(r.date)+'</td>'+ 
-        '<td>'+(r.due_date?'<span style="color:var(--red);font-weight:700">'+fmt(r.due_date)+'</span>':'&mdash;')+'</td>'+ 
+        '<td>'+(r.due_date?'<span style="'+(calcRemaining(r)>0&&r.due_date<=bahrainDateISO()?'color:var(--red);font-weight:700':'')+'">'+fmt(r.due_date)+'</span>':'&mdash;')+'</td>'+ 
         '<td>'+esc(r.customer_name||'&mdash;')+'</td>'+ 
         '<td>'+esc(r.horse_name||'&mdash;')+'</td>'+ 
         '<td><span class="badge badge-amber">'+esc(r.activity||'')+'</span></td>'+ 
@@ -1470,7 +1470,7 @@ function expenseInstallmentsCell(r){
   const color=t.overdueCount?'var(--red)':'var(--green)';
   const label=t.count?('Plan ('+t.count+')'):'Add Plan';
   const next=t.next?('<div style="font-size:11px;color:var(--muted);margin-top:4px">Next: '+fmt(t.next.due_date)+' / '+BD(installmentRemaining(t.next))+'</div>'):'';
-  const warn=t.unplannedRemaining>0.0004?('<div style="font-size:11px;color:var(--amber);margin-top:4px">Unplanned: '+BD(t.unplannedRemaining)+'</div>'):(t.overPlanned>0.0004?('<div style="font-size:11px;color:var(--red);margin-top:4px">Over planned: '+BD(t.overPlanned)+'</div>'):'');
+  const warn=t.unplannedRemaining>0.0004?('<div style="font-size:11px;color:var(--gold-ink,#7A5A17);margin-top:4px">Unplanned: '+BD(t.unplannedRemaining)+'</div>'):(t.overPlanned>0.0004?('<div style="font-size:11px;color:var(--red);margin-top:4px">Over planned: '+BD(t.overPlanned)+'</div>'):'');
   return '<div style="min-width:155px"><button class="action-btn" style="background:'+bg+';color:'+color+';padding:6px 12px" onclick="viewExpenseInstallments('+r.id+')">&#128467;&#65039; '+label+'</button>'+next+warn+'</div>';
 }
 function bahrainDateISO(value=new Date()){
@@ -1728,7 +1728,7 @@ function expTblHTML(data){
     data.map(function(r){
       return '<tr>'+ 
         '<td>'+fmt(r.date)+'</td>'+ 
-        '<td>'+(r.due_date?'<span style="color:var(--red);font-weight:700">'+fmt(r.due_date)+'</span>':'&mdash;')+'</td>'+ 
+        '<td>'+(r.due_date?'<span style="'+(calcRemaining(r)>0&&r.due_date<=bahrainDateISO()?'color:var(--red);font-weight:700':'')+'">'+fmt(r.due_date)+'</span>':'&mdash;')+'</td>'+ 
         '<td><span class="badge badge-amber">'+esc(r.category||'')+'</span></td>'+ 
         '<td>'+esc(r.supplier||'&mdash;')+'</td>'+ 
         '<td>'+esc(r.qty||1)+'</td>'+ 
@@ -1897,7 +1897,7 @@ function startWaBroadcast(){
         <div style="font-weight:700;font-size:13px;color:var(--ink,#1E2B4A)">${esc(g.name)} ${phoneBadge}</div>
         <div style="font-size:11px;color:var(--muted)">${g.items.length} payment(s) — remaining <b style="color:var(--red)">${BD(remaining)}</b></div>
       </div>
-      <button class="action-btn" style="background:#25D366;color:#fff;padding:8px 14px;flex-shrink:0" onclick="waSendGroup(${i})">&#128172; Send</button>
+      <button class="action-btn" style="background:#0F7B48;color:#fff;padding:8px 14px;flex-shrink:0" onclick="waSendGroup(${i})">&#128172; Send</button>
     </div>`;
   }).join('');
   window._waGroups=groups;
@@ -1936,10 +1936,10 @@ function renderOverdue(){
     html='<p style="color:var(--green);font-weight:700;padding:12px">&#10003; No overdue payments!</p>';
   } else {
     if(incData.length){
-      html+='<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px"><div style="font-weight:700;color:var(--ink,#1E2B4A);font-size:14px">&#128176; Overdue Income</div><button class="action-btn" style="background:#25D366;color:#fff;padding:7px 16px;font-weight:700" onclick="startWaBroadcast()">&#128172; Send to All</button></div>';
+      html+='<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px"><div style="font-weight:700;color:var(--ink,#1E2B4A);font-size:14px">&#128176; Overdue Income</div><button class="action-btn" style="background:#0F7B48;color:#fff;padding:7px 16px;font-weight:700" onclick="startWaBroadcast()">&#128172; Send to All</button></div>';
       html+='<div style="margin-bottom:10px"><span class="badge badge-amber" style="font-size:13px;padding:5px 14px">Remaining Total: '+BD(totalInc)+'</span></div>';
       html+='<div class="tbl-wrap" style="margin-bottom:20px"><table><thead><tr><th>Date</th><th>Due Date</th><th>Customer</th><th>Horse</th><th>Category</th><th>Amount</th><th>Paid</th><th>Remaining</th><th>Action</th></tr></thead><tbody>'+
-        incData.map(r=>`<tr><td>${fmt(r.date)}</td><td style="color:var(--red);font-weight:700">${expenseOverdueDueHTML(r)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td><span class="badge badge-amber">${esc(r.activity||'')}</span></td><td class="money-green">${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td class="money-red">${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);padding:6px 12px" onclick="markPaid('income',${r.id},${r.amount_bd})">&#9989; Mark Paid</button> <button class="action-btn" style="background:#25D366;color:#fff;padding:6px 12px" title="Send WhatsApp reminder" onclick="sendWhatsAppReminder('${r.id}')">&#128172; Remind</button></td></tr>`).join('')+
+        incData.map(r=>`<tr><td>${fmt(r.date)}</td><td style="color:var(--red);font-weight:700">${expenseOverdueDueHTML(r)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td><span class="badge badge-amber">${esc(r.activity||'')}</span></td><td class="money-green">${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td class="money-red">${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green);padding:6px 12px" onclick="markPaid('income',${r.id},${r.amount_bd})">&#9989; Mark Paid</button> <button class="action-btn" style="background:#0F7B48;color:#fff;padding:6px 12px" title="Send WhatsApp reminder" onclick="sendWhatsAppReminder('${r.id}')">&#128172; Remind</button></td></tr>`).join('')+
         '</tbody></table></div>';
     }
     if(expData.length){
@@ -4917,7 +4917,7 @@ function renderInstrSchedule(){
 }
 
 function instrSessionCard(s){
-  const statusColor=s.status==='Done'?'var(--green)':s.status==='Cancelled'?'var(--red)':'var(--amber)';
+  const statusColor=s.status==='Done'?'var(--green)':s.status==='Cancelled'?'var(--red)':'var(--gold-ink,#7A5A17)';
   const statusBg=s.status==='Done'?'#E8F5EE':s.status==='Cancelled'?'#FDECEA':'#FEF3E2';
   const startTime=fmtTimeShort(s.start_time||'');
   const endTime=s.end_time?fmtTimeShort(s.end_time):'';
@@ -4942,8 +4942,8 @@ function instrSessionCard(s){
         ${window.CCE&&CCE.movement&&s.status!=='Cancelled'?CCE.movement.sessionButtons(s):''}
       </div>
       <div class="instructor-session-actions">
-        ${ownsSession&&s.status!=='Done'&&s.status!=='Cancelled'?`<button class="session-icon-btn done" onclick="instrMarkDone(${s.id})" aria-label="Mark done">✓</button>`:''}
-        ${ownsSession?`<button class="session-icon-btn note" onclick="instrAddNote(${s.id},${jsStr(s.notes||'')})" aria-label="Add note">✎</button>`:''}
+        ${ownsSession&&s.status!=='Done'&&s.status!=='Cancelled'?`<button class="session-icon-btn done" onclick="instrMarkDone(${s.id})" aria-label="Mark done">✅</button>`:''}
+        ${ownsSession?`<button class="session-icon-btn note" onclick="instrAddNote(${s.id},${jsStr(s.notes||'')})" aria-label="Add note">✏️</button>`:''}
       </div>
     </div>
   </article>`;
@@ -4957,7 +4957,7 @@ function instrHorseInfo(horseName){
     ${h.sex?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.sex)}</span>`:''}
     ${h.color?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.color)}</span>`:''}
     ${h.breed?`<span style="font-size:11px;background:color-mix(in srgb,#F0F0F0 var(--tint,100%),var(--surface,#fff));border-radius:5px;padding:2px 7px">${esc(h.breed)}</span>`:''}
-    ${h.farrier_date?`<span style="font-size:11px;background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--amber);border-radius:5px;padding:2px 7px;display:inline-flex;align-items:center;gap:4px">${cceIcon('horseshoe')}${fmt(h.farrier_date)}</span>`:''}
+    ${h.farrier_date?`<span style="font-size:11px;background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--gold-ink,#7A5A17);border-radius:5px;padding:2px 7px;display:inline-flex;align-items:center;gap:4px">${cceIcon('horseshoe')}${fmt(h.farrier_date)}</span>`:''}
   </div>`;
 }
 
@@ -5036,7 +5036,7 @@ function renderInstructors(){
       </div>
       <div class="instr-actions" style="display:flex;gap:6px;flex-shrink:0">
         <button class="action-btn" style="background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff));color:var(--ink,#1E2B4A);padding:8px 10px;font-size:15px" title="Edit" onclick="editInstructor(${instr.id})">&#9999;&#65039;</button>
-        <button class="action-btn" style="background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--amber);padding:8px 10px;font-size:15px" title="Reset Password" onclick="resetInstrPIN(${instr.id},${jsStr(instr.name)})">&#128273;</button>
+        <button class="action-btn" style="background:color-mix(in srgb,#FEF3E2 var(--tint,100%),var(--surface,#fff));color:var(--gold-ink,#7A5A17);padding:8px 10px;font-size:15px" title="Reset Password" onclick="resetInstrPIN(${instr.id},${jsStr(instr.name)})">&#128273;</button>
         <button class="action-btn" style="background:${active?'#FDECEA':'#E8F5EE'};color:${active?'var(--red)':'var(--green)'};padding:8px 10px;font-size:15px" title="${active?'Deactivate':'Activate'}" onclick="toggleInstructor(${instr.id},${active})">${active?'&#128683;':'&#9989;'}</button>
         ${canDeleteInstr?`<button class="action-btn instr-delete-btn" style="background:color-mix(in srgb,#FDECEA var(--tint,100%),var(--surface,#fff));color:var(--red);padding:8px 10px;font-size:15px" aria-label="Delete" title="Delete" onclick="deleteInstructor(${instr.id})">&#128465;&#65039;</button>`:''}
       </div>
@@ -5325,7 +5325,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261222-4740', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261222-4750', {scope:'./'})
       .then(reg => {
 
         reg.update();

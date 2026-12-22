@@ -617,12 +617,14 @@
     return sbRpc('cce_member_owner_update_horse', payload);
   };
 
+  const careDate = value => typeof fmtDisplayDate === 'function' ? fmtDisplayDate(value) : value;
+
   function staffCareRow(entry) {
     const canManage = hasPermission('horse_care.manage');
     const ar = typeof currentLang !== 'undefined' && currentLang === 'ar';
     const label = html(entry.horse_name) + (entry.stable_no ? ` <span class="staff-care-stable">#${html(entry.stable_no)}</span>` : '')
       + `<div class="staff-care-meta">${entry.farrier_date
-        ? (ar ? `آخر تحذية: ${html(entry.farrier_date)} (قبل ${entry.days_overdue} يوم)` : `Last: ${html(entry.farrier_date)} (${entry.days_overdue} days ago)`)
+        ? (ar ? `آخر تحذية: ${html(careDate(entry.farrier_date))} (قبل ${entry.days_overdue} يوم)` : `Last: ${html(careDate(entry.farrier_date))} (${entry.days_overdue} days ago)`)
         : (ar ? 'ما في تحذية مسجلة' : 'No farrier record yet')}</div>`;
     const action = canManage ? `<button class="btn btn-green staff-care-btn" onclick="staffMarkFarrierDone(${entry.horse_id},this)">✅ ${ar ? 'تم' : 'Done'}</button>` : '';
     return `<div class="staff-care-row" id="staff-farrier-${entry.horse_id}"><div class="staff-care-name">${label}</div>${action}</div>`;
@@ -849,7 +851,7 @@
         <div class="member-user-head"><div class="member-avatar">${html(initials(profile.full_name || profile.username || loginEmail))}</div><div><div class="member-user-name">${html(profile.full_name || 'Unnamed user')}</div><div class="member-user-email">${profile.username ? '@'+html(profile.username)+' · ' : ''}${html(emailLabel)}</div></div></div>
         <div class="member-user-meta"><span class="member-chip">${html(role.name_en || role.code || 'No role')}</span><span class="member-chip ${profile.is_active === false ? 'inactive':'active'}">${profile.is_active === false ? 'Inactive':'Active'}</span>${mapping ? `<span class="member-chip">${mapping}</span>`:''}</div>
         <div class="member-user-actions">
-          ${hasPermission('users.manage') ? `<button onclick="openEditMember('${attr(user.id)}')">✏️ Edit</button><button class="warn" onclick="openResetMemberPassword('${attr(user.id)}','${attr(profile.full_name || user.email)}')">🔑 Password</button><button class="${profile.is_active === false ? '' : 'danger'}" onclick="toggleMemberActive('${attr(user.id)}',${profile.is_active === false})">${profile.is_active === false ? '✓ Activate':'⛔ Deactivate'}</button>${user.id !== memberAccess?.profile?.id ? `<button class="danger member-delete-btn" onclick="deleteMember('${attr(user.id)}')">🗑️ Delete</button>` : ''}` : ''}
+          ${hasPermission('users.manage') ? `<button onclick="openEditMember('${attr(user.id)}')">✏️ Edit</button><button class="warn" onclick="openResetMemberPassword('${attr(user.id)}','${attr(profile.full_name || user.email)}')">🔑 Password</button><button class="${profile.is_active === false ? '' : 'danger'}" onclick="toggleMemberActive('${attr(user.id)}',${profile.is_active === false})">${profile.is_active === false ? '✅ Activate':'⛔ Deactivate'}</button>${user.id !== memberAccess?.profile?.id ? `<button class="danger member-delete-btn" onclick="deleteMember('${attr(user.id)}')">🗑️ Delete</button>` : ''}` : ''}
         </div>
       </article>`;
     }).join('')}</div>`;
@@ -907,7 +909,7 @@
     return `<div class="member-permission-toolbar">
       <div class="member-permission-toolbar-copy"><strong>Effective permissions / الصلاحيات الفعلية</strong><small>Unchecked permissions are denied. Changes that match the selected role are saved as inherited.</small></div>
       <div class="member-permission-toolbar-actions">
-        <button type="button" onclick="setAllUserPermissions(true)">✓ Select all / تحديد الكل</button>
+        <button type="button" onclick="setAllUserPermissions(true)">✅ Select all / تحديد الكل</button>
         <button type="button" onclick="setAllUserPermissions(false)">□ Clear all / إلغاء الكل</button>
         <button type="button" onclick="applySelectedRolePermissions()">↺ Restore role / استعادة الدور</button>
       </div>
@@ -1072,7 +1074,7 @@
     return `<div class="member-permission-toolbar">
       <div class="member-permission-toolbar-copy"><strong>Role permissions / صلاحيات الدور</strong><small>Select the permissions inherited by every member assigned to this role.</small></div>
       <div class="member-permission-toolbar-actions">
-        <button type="button" onclick="setAllRolePermissions(true)">✓ Select all / تحديد الكل</button>
+        <button type="button" onclick="setAllRolePermissions(true)">✅ Select all / تحديد الكل</button>
         <button type="button" onclick="setAllRolePermissions(false)">□ Clear all / إلغاء الكل</button>
       </div>
       <span class="member-permission-summary" id="rolePermissionSummary">${current.size} / ${permissions.length} selected</span>

@@ -150,3 +150,105 @@ html[dir="rtl"] body input.cce-search-field:not(#cce-s):not(#cce-t){background-p
 .report-metric-icon .cce-ic{width:18px;height:18px;vertical-align:0}
 .report-metric-icon .cce-ic-check{color:inherit}
 .show-office-launch>span .cce-ic{color:var(--gold,#C9A24C)}
+
+/* ───────────────────────── v4.75.0 — full review, computer and iPhone ───────────────────────── */
+/* A button hidden by the code stays hidden: the pill rules above set display with !important */
+html body :is(button,.btn)[style*="display: none"]{display:none!important}
+
+/* iPhone zooms the whole page into any field with text under 16px */
+@media (max-width:700px){
+  html body :is(.form-group,#modalBody,.modal,#page-dashboard .section,.app-page,.cce-dialog) :is(input:not([type=checkbox]):not([type=radio]),select:not(.badge-select),textarea):not(#cce-a):not(#cce-b):not(#cce-c){font-size:16px!important}
+  html body #page-main-dashboard .dash-period-card select:not(#cce-a):not(#cce-b):not(#cce-c){height:40px!important;min-height:40px!important}
+  html body #page-main-dashboard .dash-period-card button{min-height:40px!important}
+}
+#page-main-dashboard .dash-period-card button{min-height:40px!important}
+
+/* Small windows (confirm, enter a number): same pill fields and buttons */
+html body .cce-dialog .cce-dialog-input{height:var(--cce-field-h);min-height:var(--cce-field-h);padding:0 18px;border-radius:var(--cce-field-r);box-sizing:border-box}
+html body .cce-dialog .cce-dialog-actions button{min-height:46px}
+
+/* Wide buttons keep their words in the centre; beside a title they are only as wide as their words */
+html body .btn{justify-content:center;text-align:center}
+@media (min-width:701px){html body .stable-health-head .btn{flex:0 0 auto!important;width:auto!important}}
+
+/* Dashed "add" buttons, day arrows and the day field on the Paddock, Bran and Movement pages */
+html body .pd-add,html body .pd-add[class]{min-height:36px!important;height:auto;padding:6px 16px!important;white-space:nowrap;line-height:1.3;display:inline-flex;align-items:center;justify-content:center}
+html body .app-page .pd-day>input[type=date]{height:40px!important;min-height:40px!important;border-radius:var(--cce-field-r)!important;padding:9px 16px!important;line-height:20px!important}
+html body .app-page .pd-day>button{height:40px!important;min-height:40px!important;min-width:40px!important}
+html body .mv-del{min-height:36px!important;padding:0 16px!important;width:auto!important;justify-self:end;white-space:nowrap}
+
+/* Round icon buttons */
+html body .session-icon-btn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;display:inline-grid!important;place-items:center}
+html body .so-actions .action-btn:not(.so-delete):not(.so-class-link){background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff))!important;color:var(--ink,#1E2B4A)!important}
+
+/* Owner page: horse details without the tall empty rows, and a pill Edit button */
+html body #ownerPortal .info-item{min-height:0!important;padding:8px 14px!important}
+html body #ownerPortal .edit-toggle{border-radius:var(--pill)!important;padding:8px 18px!important}
+@media (max-width:700px){html body #ownerPortal .info-grid{grid-template-columns:1fr 1fr!important}}
+
+/* Trainer page: arrows, date and Today on one line */
+@media (min-width:701px){html body .instructor-schedule-toolbar>.instructor-scope-switch{margin-inline-end:auto}}
+html body .instructor-schedule-toolbar{margin-bottom:12px}
+html body .member-admin-tabs{margin-bottom:14px!important}
+
+/* An odd last number card fills its row instead of leaving a hole */
+@media (max-width:700px){
+  html body #statsGrid>:last-child:nth-child(odd),html body .health-stat-grid>:last-child:nth-child(odd){grid-column:1/-1!important}
+  html body .health-stat-grid button{min-height:96px!important}
+}
+
+/* Pop-up content never runs past the window */
+html body #modalBody>div{min-width:0}
+html body #modalBody>div[style*="display:grid"]{grid-template-columns:minmax(0,1fr)}
+html body #modalBody .tbl-wrap,html body #modalBody table{max-width:100%}
+
+/* Closed "Add new…" cards are one tidy line */
+html body .card:has(>.card-title[onclick]):has(>.card-title+[style*="display: none"]),html body .card:has(>.card-title[onclick]):has(>.card-title+[style*="display:none"]){padding-bottom:18px!important}
+html body .card>.card-title[onclick]:has(+[style*="display: none"]),html body .card>.card-title[onclick]:has(+[style*="display:none"]){margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important}
+html body .card>.card-title[onclick]:has(+[style*="display: none"])::after,html body .card>.card-title[onclick]:has(+[style*="display:none"])::after{display:none!important}
+
+/* Icon and word inside a badge or button never touch */
+html body .badge>.cce-ic:first-child{margin-inline-end:5px}
+
+/* Live results: gold, silver and bronze pills instead of emoji medals; the place never covers the name */
+.so-live-place.is-top{justify-content:center;min-width:48px;height:32px;padding:0 10px;border-radius:var(--pill);font-size:16px;box-sizing:border-box;color:var(--navy)}
+.so-live-place.is-top-1{background:#E8CB84}.so-live-place.is-top-2{background:#DDE1E8}.so-live-place.is-top-3{background:#E6BFA0}
+@media (max-width:760px){html body .so-live-row{grid-template-columns:56px minmax(0,1fr)!important;gap:8px 12px!important}}
+html body .show-office-kicker{font-size:11px;color:var(--gold-ink)}
+html body .so-course-head .show-office-kicker{color:#E2C27A}
+
+/* File picker button in the theme */
+html body input[type=file]{max-width:100%;font-size:13px;color:var(--muted)}
+html body input[type=file]::file-selector-button{min-height:38px;padding:0 18px;margin-inline-end:12px;border:1px solid var(--line);border-radius:var(--pill);background:var(--surface);color:var(--ink);font:700 13px 'Cairo',system-ui,sans-serif;cursor:pointer}
+
+/* Words large and dark enough to read */
+html body .member-permission-toolbar small,html body .member-permission-check small,html body .member-permission-origin,html body .member-permission-group-title,html body .member-permission-summary,html body .member-permission-toolbar button,
+html body .member-chip,html body .cce-header-user small,html body .bar-label,html body .service-header .header-sub{font-size:11px!important}
+html body .badge-amber{color:var(--gold-ink)!important}
+html body :is(.horse-profile-tab.active,.mv-seg button.on.mv-sev-mild){color:var(--navy)!important}
+html body .mv-date{color:var(--gold-ink)}
+html body .bs-hist td.bs-left:not(.bs-neg){color:#16633D}
+html body .report-list-title{color:var(--ink)}
+html body .health-status.treatment,html body .health-score.watch{color:#8A5600}
+html body #modalBody legend{color:var(--gold-ink)}
+html body .modal-close{min-width:44px}
+html body .mv-tools button[class]{min-height:44px!important}
+html body .health-alert>span:last-child{flex:1 1 auto;min-width:0;text-align:start}
+@media (max-width:700px){html body .page-btn{min-width:44px}html body .bs-del{min-height:40px!important}}
+/* Numbers marked left-to-right keep their sign and % on the correct side in Arabic */
+html[dir="rtl"] [dir="ltr"]{direction:ltr;unicode-bidi:isolate}
+.report-metric-copy strong[dir="ltr"]{text-align:start}
+html[dir="rtl"] .report-metric-copy strong[dir="ltr"]{text-align:right}
+html[dir="rtl"] .pkg-card.popular::before{content:'الأكثر طلباً'}
+.pkg-card.popular::before{color:var(--navy)!important;font-size:11px!important}
+/* In Arabic the page title already says it: no second Arabic line under it */
+html[dir="rtl"] .service-hero .hero-sub{display:none}
+/* Trainer page: the owner of the sessions is fixed, so the empty switch takes no space */
+html body .instructor-schedule-toolbar>.instructor-scope-switch:has(>[style*="display: none"]+[style*="display: none"]){display:none!important}
+@media (max-width:700px){
+  html:root body .instructor-schedule-toolbar>.schedule-date-label.schedule-date-label{flex:1 1 90px!important;min-width:0!important;white-space:normal;text-align:center;font-size:13px}
+  html body :is(.so-course-shell,.so-course-box) :is(input,select):not(#cce-a):not(#cce-b){font-size:16px!important}
+}
+html[dir="rtl"] .so-judge-print small{display:none}
+html[dir="rtl"] #modalBody .so-print-choices .btn :is(br,small){display:none}
+html body .mv-limb{border-radius:var(--pill)!important}

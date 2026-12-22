@@ -9,7 +9,6 @@
 :root{
   --pill:999px;
   --gold-soft:color-mix(in srgb,var(--gold) 16%,var(--surface));
-  --gold-ink:#7A5A17;
   --track:color-mix(in srgb,var(--line) 45%,var(--page));
   --shadow-soft:0 6px 18px rgba(30,43,74,.07);
 }

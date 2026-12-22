@@ -8,12 +8,13 @@
   --gold:#C9A24C;          /* brand accent: active sub-tab, primary actions */
   --amber:var(--gold);     /* legacy alias */
   --ink:#1E2B4A;           /* main text */
-  --muted:#6E7689;         /* secondary text */
+  --muted:#5F677A;         /* secondary text */
   --page:#FCFAF4;          /* page background (cream) */
   --cream:#FCFAF4;         /* legacy alias */
   --surface:#FFFFFF;       /* cards, inputs, modals */
   --line:#E6DECD;          /* hairlines and input borders */
   --border:var(--line);    /* legacy alias */
+  --gold-ink:#7A5A17;      /* gold for words and prices on light cards */
   --green:#1E7D4E;
   --red:#C0392B;
   --tint:100%;             /* strength of soft tinted backgrounds (badges, chips) */
