@@ -309,3 +309,16 @@ html:root body #globalHeader#globalHeader .cce-header-user :is(strong,small){lin
 @media (min-width:701px){html:root body.member-authenticated .dash-nav-wrap{top:var(--cce-header-h,0px)!important}}
 /* Login: in Arabic the logo stays at the outer edge, like the other pages */
 html[dir="rtl"]:root body.page-admin:not(.member-authenticated) #globalHeader#globalHeader .cce-header-brand{direction:rtl!important}
+
+/* ───────────────────────── v4.75.1 — round close buttons, user cards ───────────────────────── */
+html:root body #alertsPanel .alerts-panel-header button,html:root body .so-course-shell .btn.so-course-close{
+  flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important;
+  padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important
+}
+html:root body .so-course-shell .btn.so-course-close{flex-basis:44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+/* User cards: the actions stay on one line, delete is a round icon at the end (as on horse cards) */
+html:root body .member-user-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+html:root body .member-user-actions{flex-wrap:nowrap}
+html:root body .member-user-actions .member-delete-btn{flex:0 0 auto;margin-inline-start:auto;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;aspect-ratio:1}
+/* Header account pill hugs the name */
+html:root body #globalHeader#globalHeader .cce-header-user{min-width:0!important}
