@@ -17,6 +17,20 @@
   'use strict';
 
   const DICT = {
+    // v4.75.1: users and notifications pages
+    'Create accounts, link an owner or trainer, and manage roles and permissions.': 'إنشاء الحسابات، ربط المالك أو المدرب، وإدارة الأدوار والصلاحيات.',
+    'How it works': 'كيف تعمل',
+    'Press Enable and allow notifications in the browser. Reminders are sent while the app is open.': 'اضغط تفعيل واسمح للمتصفح بالإشعارات. تُرسل التذكيرات والتطبيق مفتوح.',
+    'Notifications while the app is closed need a separate push service.': 'الإشعارات والتطبيق مغلق تحتاج خدمة منفصلة.',
+    'Send daily when the app is opened after': 'إرسال يومي عند فتح التطبيق بعد الساعة',
+    'New booking alert': 'إشعار الحجوزات الجديدة',
+    'Right away': 'فوري عند الحجز',
+    'Manual only': 'يدوي فقط',
+    'Alert types': 'أنواع التنبيهات',
+    'This browser does not support notifications': 'المتصفح لا يدعم الإشعارات',
+    'Notifications are on': 'الإشعارات مفعّلة',
+    'Blocked. Allow notifications in the browser settings': 'محظورة. اسمح بالإشعارات من إعدادات المتصفح',
+    'Waiting for permission': 'في انتظار الإذن',
     // v4.75.0: member portals, booking pages and the last English labels
     'Username: 3–32 lowercase letters, numbers, dot, dash, or underscore. Email is optional; when omitted, the system creates a private internal login email. For owner accounts, enter the owner name exactly as stored in the Horses table. For trainers, select the matching instructor record.': 'اسم المستخدم من 3 إلى 32: حروف إنجليزية صغيرة وأرقام ونقطة وشرطة. البريد اختياري، وإذا تركته ينشئ النظام بريد داخلي للدخول. لحساب المالك اكتب الاسم مثل ما هو في سجل الخيل، وللمدرب اختر سجله.',
     'This creates or links one Schedule row per slot. It does not change Amount BD, Paid BD, or the remaining balance.': 'يضيف أو يربط حصة في الجدول لكل موعد. ما يغيّر المبلغ ولا المدفوع ولا المتبقي.',

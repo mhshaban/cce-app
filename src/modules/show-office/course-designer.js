@@ -187,7 +187,7 @@ ${state.canEdit ? `<td class="so-course-order"><button type="button" title="Move
     ${canEdit ? '<button type="button" class="btn" onclick="courseDesignerAddFence()">＋ Fence · حاجز</button>' : ''}
     <button type="button" class="btn" onclick="courseDesignerPrint()">🖨️ Print · طباعة</button>
     ${canEdit ? '<button type="button" class="btn btn-amber" id="soCourseSave" onclick="courseDesignerSave()">💾 Save · حفظ</button>' : ''}
-    <button type="button" class="btn" onclick="closeCourseDesigner()">✕</button>
+    <button type="button" class="btn so-course-close" aria-label="Close" onclick="closeCourseDesigner()">✕</button>
   </div>
 </header>
 <div class="so-course-body">

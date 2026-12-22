@@ -2555,7 +2555,7 @@ function buildAlerts(){
       alerts.push({
         type:'blue',icon:'clipboard',
         title:`${pendingBooks.length} pending booking request${pendingBooks.length>1?'s':''}`,
-        desc:summaryLines(pendingBooks,r=>(r.customer_name||'Unknown')+' — '+(r.service_name||r.activity||r.horse_name||'Booking')+' ('+(r.start_time||fmt(r.requested_date||r.date))+')'),
+        desc:summaryLines(pendingBooks,r=>(r.customer_name||'Unknown')+' — '+(r.service_name||r.activity||r.horse_name||'Booking')+' ('+(String(r.start_time||'').slice(0,5)||fmt(r.requested_date||r.date))+')'),
         count:pendingBooks.length,
         action:()=>openAdmin('bookings')
       });
@@ -2574,7 +2574,7 @@ function buildAlerts(){
       alerts.push({
         type:'blue',icon:'calendar',
         title:`${mySessions.length} upcoming session${mySessions.length>1?'s':''}`,
-        desc:summaryLines(mySessions,r=>`${fmt(r.date)} ${r.start_time||''} — ${r.activity||'Session'}${r.horse_name?' · '+r.horse_name:''}`,8),
+        desc:summaryLines(mySessions,r=>`${fmt(r.date)} ${String(r.start_time||'').slice(0,5)} — ${r.activity||'Session'}${r.horse_name?' · '+r.horse_name:''}`,8),
         count:mySessions.length,
         action:openTrainer
       });
@@ -4085,18 +4085,18 @@ function checkPushStatus(){
   const el=document.getElementById('pushStatus');
   const btn=document.getElementById('pushEnableBtn');
   if(!('Notification' in window)){
-    if(el) el.innerHTML='&#10060; إشعارات المتصفح غير مدعومة في هذا المتصفح';
+    if(el) el.innerHTML='&#10060; This browser does not support notifications';
     if(btn) btn.disabled=true;
     return;
   }
   if(Notification.permission==='granted'){
-    if(el) el.innerHTML='&#9989; مفعّل — الإشعارات تعمل';
+    if(el) el.innerHTML='&#9989; Notifications are on';
     if(btn){btn.textContent='🔔 Enabled';btn.style.background='var(--green)';}
   } else if(Notification.permission==='denied'){
-    if(el) el.innerHTML='&#10060; محظور — يرجى السماح من إعدادات المتصفح';
+    if(el) el.innerHTML='&#10060; Blocked. Allow notifications in the browser settings';
     if(btn) btn.disabled=true;
   } else {
-    if(el) el.innerHTML='&#9675; في انتظار الإذن';
+    if(el) el.innerHTML='&#9675; Waiting for permission';
   }
 }
 
@@ -5325,7 +5325,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261222-4750', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261222-4751', {scope:'./'})
       .then(reg => {
 
         reg.update();
