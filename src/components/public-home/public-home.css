@@ -3,7 +3,7 @@
    Scoped to .ph so no other page changes. Loaded last; global button and
    font rules use !important, so the few properties they touch do too. */
 :root body .ph{
-  --ph-navy:#111A30;--ph-navy2:#1A2744;--ph-gold:#C9A24C;--ph-gold2:#E2C27A;--ph-gold-ink:#9C7A2E;
+  --ph-navy:#111A30;--ph-navy2:#1A2744;--ph-gold:#C9A24C;--ph-gold2:#E2C27A;--ph-gold-ink:#7A5A17;
   --ph-cream:#F7F2E8;--ph-muted:#6E6A60;--ph-line:#E4D8BF;
   min-height:100vh;background:var(--ph-cream)!important;color:var(--ph-navy2)
 }
@@ -12,7 +12,6 @@
 :root body .ph .ph-latin{font-family:'Cinzel',Georgia,serif!important}
 
 /* Status bar: navy in Safari (tint) and in the installed app (fixed strip) */
-body.page-home .cce-top-tint{background-color:#1A2744!important}
 .ph::before{content:"";position:fixed;z-index:60;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1A2744;pointer-events:none;opacity:0;transition:opacity .2s ease}
 .ph.ph-scrolled::before{opacity:1}
 
@@ -100,7 +99,7 @@ body.page-home .cce-top-tint{background-color:#1A2744!important}
 /* Steps */
 .ph-steps{display:grid;grid-template-columns:1fr;margin-top:34px;border-top:1px solid var(--ph-navy2)}
 .ph-step{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding:16px 0;border-bottom:1px solid var(--ph-line)}
-.ph-num{font-size:24px;font-weight:600;color:#B08A3A}
+.ph-num{font-size:24px;font-weight:600;color:#7A5A17}
 .ph-step b{display:block;font-size:16px;font-weight:800;color:var(--ph-navy2)}
 .ph-step p{margin:0;font-size:12.5px;font-weight:600;color:var(--ph-muted)}
 
@@ -138,6 +137,7 @@ body.page-home .cce-top-tint{background-color:#1A2744!important}
   .ph-brand{gap:8px}
   .ph-brand img{width:36px;height:36px}
   .ph-brand strong{font-size:14px}
+  html[dir="ltr"] .ph-brand strong{font-size:13px;letter-spacing:-.1px}
   [dir="ltr"] .ph-hero h1{font-size:36px}
 }
 @media (max-width:360px){

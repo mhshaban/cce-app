@@ -151,9 +151,10 @@
     menu.dir = ar ? 'rtl' : 'ltr';
     const rect = btn ? btn.getBoundingClientRect() : {bottom:60, right:window.innerWidth - 12, left:12};
     menu.style.top = `${Math.round(rect.bottom + 8)}px`;
-    // The header keeps its actions on the right in both languages.
-    menu.style.right = `${Math.max(8, Math.round(window.innerWidth - rect.right))}px`;
-    menu.style.left = 'auto';
+    // Buttons sit at the end of the bar: right in English, left in Arabic.
+    const onLeft = rect.left < window.innerWidth / 2;
+    menu.style.left = onLeft ? `${Math.max(8, Math.round(rect.left))}px` : 'auto';
+    menu.style.right = onLeft ? 'auto' : `${Math.max(8, Math.round(window.innerWidth - rect.right))}px`;
     menu.hidden = false;
     if (btn) btn.setAttribute('aria-expanded', 'true');
   }

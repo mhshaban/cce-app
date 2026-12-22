@@ -68,7 +68,7 @@ body.mode-book .portal-link{display:none !important}
 .bar{border-radius:4px 4px 0 0;min-height:4px;cursor:pointer;transition:height .5s}.bar:hover{opacity:.8}
 .bar-label{font-size:10px;color:var(--muted);text-align:center}
 .chart-legend{display:flex;gap:16px;margin-top:8px;font-size:12px;color:var(--muted)}
-.legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
 .pie-legend{display:flex;flex-direction:column;gap:7px}
 .pie-legend-item{display:flex;align-items:center;gap:8px;font-size:13px}
 .pie-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
@@ -79,7 +79,7 @@ td{padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr:hover td{background:var(--surface)}
 .badge{border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700;white-space:nowrap}
 .badge-green{background:color-mix(in srgb,#E8F5EE var(--tint),var(--surface));color:var(--green)}.badge-red{background:color-mix(in srgb,#FDECEA var(--tint),var(--surface));color:var(--red)}
-.badge-amber{background:color-mix(in srgb,#FEF3E2 var(--tint),var(--surface));color:var(--amber)}.badge-navy{background:color-mix(in srgb,#E8EAF0 var(--tint),var(--surface));color:var(--ink)}
+.badge-amber{background:color-mix(in srgb,#FEF3E2 var(--tint),var(--surface));color:var(--gold-ink,#7A5A17)}.badge-navy{background:color-mix(in srgb,#E8EAF0 var(--tint),var(--surface));color:var(--ink)}
 .badge-muted{background:color-mix(in srgb,#F0F1F4 var(--tint),var(--surface));color:var(--muted)}
 select.badge-select{min-height:auto;box-sizing:border-box;border-radius:12px;padding:3px 22px 3px 10px;font-size:11px!important;font-weight:700;line-height:1.6;border:1px solid rgba(0,0,0,.06);cursor:pointer;appearance:auto}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -161,7 +161,7 @@ body{font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;background:var(--
 .booking-horse-card .h-icon{font-size:28px;margin-bottom:6px}
 .booking-horse-card .h-name{font-size:13px;font-weight:700;color:var(--ink)}
 .note-box{background:linear-gradient(135deg,color-mix(in srgb,#FEF3E2 var(--tint),var(--surface)),color-mix(in srgb,#FFF8ED var(--tint),var(--surface)));border:1px solid var(--gold);border-radius:12px;padding:18px;margin-bottom:20px}
-.note-title{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.note-title{font-size:13px;font-weight:700;color:var(--gold-ink,#7A5A17);margin-bottom:8px}
 .note-text{font-size:13px;color:var(--ink);line-height:1.6}
 .iban{font-family:monospace;font-size:15px;font-weight:700;color:var(--ink);background:var(--surface);padding:8px 14px;border-radius:8px;display:inline-block;margin-top:6px;letter-spacing:1px}
 .btn{width:100%;background:var(--navy);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;transition:background .2s}
@@ -189,11 +189,11 @@ body{font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;background:var(--
 .pkg-card{border:2px solid color-mix(in srgb,#E3D9C6 var(--tint),var(--line));border-radius:14px;padding:18px;text-align:center;cursor:pointer;transition:all .2s;background:var(--surface);position:relative}
 .pkg-card:hover{border-color:var(--gold);background:color-mix(in srgb,#FEF3E2 var(--tint),var(--surface))}
 .pkg-card.selected{border-color:var(--gold);background:color-mix(in srgb,#FEF3E2 var(--tint),var(--surface))}
-.pkg-card.popular::before{content:'⭐ Popular';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.pkg-card.popular::before{content:'Popular';position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
 .pkg-icon{font-size:32px;margin-bottom:8px}
 .pkg-name{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
 .pkg-sessions{font-size:12px;color:var(--muted);margin-bottom:8px}
-.pkg-price{font-size:22px;font-weight:700;color:var(--gold)}
+.pkg-price{font-size:22px;font-weight:700;color:var(--gold-ink,#7A5A17)}
 .pkg-price span{font-size:12px;color:var(--muted);font-weight:400}
 .card{background:var(--surface);border:1px solid color-mix(in srgb,#E3D9C6 var(--tint),var(--line));border-radius:16px;padding:24px;margin-bottom:16px}
 .card-title{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:18px;display:flex;align-items:center;gap:8px}
@@ -203,9 +203,9 @@ body{font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;background:var(--
 .form-group input:focus{border-color:var(--gold)}
 .selected-pkg-box{background:color-mix(in srgb,#FEF3E2 var(--tint),var(--surface));border:1px solid var(--gold);border-radius:10px;padding:14px;margin-bottom:16px;display:none;text-align:center}
 .selected-pkg-box .pkg-label{font-size:13px;color:var(--muted)}
-.selected-pkg-box .pkg-value{font-size:16px;font-weight:700;color:var(--gold);margin-top:2px}
+.selected-pkg-box .pkg-value{font-size:16px;font-weight:700;color:var(--gold-ink,#7A5A17);margin-top:2px}
 .note-box{background:linear-gradient(135deg,color-mix(in srgb,#FEF3E2 var(--tint),var(--surface)),color-mix(in srgb,#FFF8ED var(--tint),var(--surface)));border:1px solid var(--gold);border-radius:12px;padding:18px;margin-bottom:20px}
-.note-title{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px}
+.note-title{font-size:13px;font-weight:700;color:var(--gold-ink,#7A5A17);margin-bottom:8px}
 .note-text{font-size:13px;color:var(--ink);line-height:1.6}
 .iban{font-family:monospace;font-size:15px;font-weight:700;color:var(--ink);background:var(--surface);padding:8px 14px;border-radius:8px;display:inline-block;margin-top:6px;letter-spacing:1px}
 .btn{width:100%;background:var(--navy);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;transition:background .2s}
@@ -242,7 +242,7 @@ body{font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;background:var(--
 .portal{display:none;padding:20px;max-width:700px;margin:0 auto}
 .welcome{background:linear-gradient(135deg,var(--navy),#2C3E6B);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:20px}
 .welcome-name{font-size:20px;font-weight:700;margin-bottom:4px}
-.welcome-sub{font-size:13px;color:var(--gold)}
+.welcome-sub{font-size:13px;color:var(--gold-ink,#7A5A17)}
 
 /* Horse cards */
 .horse-section{margin-bottom:20px}
@@ -255,7 +255,7 @@ body{font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif;background:var(--
 .badge{border-radius:12px;padding:2px 10px;font-size:11px;font-weight:700}
 .badge-green{background:color-mix(in srgb,#E8F5EE var(--tint),var(--surface));color:color-mix(in srgb,#1E7D4E var(--fgk),#fff)}
 .badge-red{background:color-mix(in srgb,#FDECEA var(--tint),var(--surface));color:color-mix(in srgb,#C0392B var(--fgk),#fff)}
-.badge-amber{background:color-mix(in srgb,#FEF3E2 var(--tint),var(--surface));color:var(--gold)}
+.badge-amber{background:color-mix(in srgb,#FEF3E2 var(--tint),var(--surface));color:var(--gold-ink,#7A5A17)}
 
 /* Edit form */
 .edit-toggle{background:color-mix(in srgb,#E8EAF0 var(--tint),var(--surface));color:var(--ink);border:none;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Cairo','Segoe UI', Roboto, Arial, sans-serif}
@@ -332,7 +332,7 @@ input[type="tel"],input[type="time"],input[type="date"],.iban{direction:ltr;text
 .ride-card.selected{border-color:var(--amber);background:var(--surface);box-shadow:0 8px 20px rgba(200,146,58,.18)}
 .ride-card .ride-name{font-weight:700;color:var(--ink);font-size:13px}
 .ride-card .ride-desc{font-size:11px;color:var(--muted);margin:4px 0}
-.ride-card .ride-price{font-size:18px;font-weight:800;color:var(--amber)}
+.ride-card .ride-price{font-size:18px;font-weight:800;color:var(--gold-ink,#7A5A17)}
 .whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#1E7D4E!important;color:#fff!important;border:none;border-radius:10px;padding:11px 16px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;width:100%;margin-top:10px}
 .whatsapp-btn.secondary{background:#128C7E!important}
 .required-hint{font-size:11px;color:var(--muted);margin-top:6px}
@@ -437,9 +437,6 @@ html[dir="rtl"] .badge {
   display: inline-block;
 }
 
-html[dir="rtl"] .pie-legend-item {
-  flex-direction: row-reverse;
-}
 
 /* Ensure all text respects direction */
 * {
@@ -515,7 +512,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 .schedule-segmented button,.schedule-status-filter button,.instructor-view-switch button,.instructor-status-switch button,.instructor-scope-switch button{min-height:42px!important;padding:8px 13px!important;border:0;background:color-mix(in srgb,#F0F0F0 var(--tint),var(--surface));color:var(--ink);font-weight:700;font-size:.82rem!important;line-height:1.1!important;cursor:pointer}
 .schedule-nav-btn,.schedule-today-btn,.schedule-add-btn{min-height:42px;border-radius:11px;font:800 .82rem/1 var(--font-latin);cursor:pointer}
 .schedule-nav-btn{width:42px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem}
-.schedule-today-btn{padding:0 15px;border:1px solid var(--amber);background:var(--surface);color:var(--amber)}
+.schedule-today-btn{padding:0 15px;border:1px solid var(--amber);background:var(--surface);color:var(--gold-ink,#7A5A17)}
 .schedule-add-btn{margin-inline-start:auto;padding:0 16px;border:0;background:var(--green);color:#fff}
 .schedule-date-label{flex:1;min-width:155px;text-align:center;font-size:.92rem;font-weight:900;color:var(--ink)}
 .schedule-calendar-card{padding:0!important;overflow:hidden!important}

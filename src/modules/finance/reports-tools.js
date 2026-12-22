@@ -45,7 +45,7 @@ function renderAdvancedReports(){
   const topServices=topBy(income,r=>r.activity,r=>incomeStableShare(r),10);
   const topExpenses=topBy(expenses,r=>r.category,r=>calcPaidExpenseAmount(r),10);
   const svcProfit=Object.entries(income.reduce((m,r)=>{const k=normalizeActivityCategory(r.activity);m[k]=(m[k]||0)+incomeStableShare(r);return m;},{})).map(([k,v])=>[k, v-(expenses.filter(x=>normalizeActivityCategory(x.category)===k).reduce((s,x)=>s+calcPaidExpenseAmount(x),0))]).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  const metric=(tone,label,value,sub,icon)=>`<article class="report-metric ${tone}"><div class="report-metric-icon">${icon}</div><div class="report-metric-copy"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div></article>`;
+  const metric=(tone,label,value,sub,icon)=>`<article class="report-metric ${tone}"><div class="report-metric-icon">${icon}</div><div class="report-metric-copy"><span>${label}</span><strong dir="ltr">${value}</strong><small>${sub}</small></div></article>`;
   el.innerHTML=`
     <div class="report-metrics">
       ${metric('positive','Stable cash profit',BD(cur.netCash),`vs ${prevLabel}: ${pctDelta(cur.netCash,prev.netCash)}`,cceIcon('trend'))}
@@ -105,7 +105,7 @@ function renderReceipts(){
   if(window.cceReceiptsKey!==key){window.cceReceiptsKey=key;window.cceReceiptsLimit=50;}
   const rows=all.slice(0,window.cceReceiptsLimit||50);
   if(!rows.length){el.innerHTML='<p style="color:var(--muted);padding:12px">No receipts found</p>';return;}
-  el.innerHTML='<table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Horse</th><th>Service</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Actions</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><strong>${receiptNo(r)}</strong></td><td>${fmt(r.date)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td>${esc(r.activity||'—')}</td><td>${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td>${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="printReceipt(${r.id})">Print/PDF</button> <button class="action-btn" style="background:#25D366;color:#fff" onclick="whatsappReceipt(${r.id})">WhatsApp</button></td></tr>`).join('')+'</tbody></table>';
+  el.innerHTML='<table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Horse</th><th>Service</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Actions</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><strong>${receiptNo(r)}</strong></td><td>${fmt(r.date)}</td><td>${esc(r.customer_name||'—')}</td><td>${esc(r.horse_name||'—')}</td><td>${esc(r.activity||'—')}</td><td>${BD(r.amount_bd)}</td><td>${BD(r.paid_bd)}</td><td>${BD(calcRemaining(r))}</td><td style="white-space:nowrap"><button class="action-btn" style="background:color-mix(in srgb,#E8F5EE var(--tint,100%),var(--surface,#fff));color:var(--green)" onclick="printReceipt(${r.id})">Print/PDF</button> <button class="action-btn" style="background:#0F7B48;color:#fff" onclick="whatsappReceipt(${r.id})">WhatsApp</button></td></tr>`).join('')+'</tbody></table>';
   if(all.length>rows.length)el.insertAdjacentHTML('beforeend','<div style="text-align:center;padding:12px"><button class="action-btn" style="padding:9px 18px" onclick="window.cceReceiptsLimit=(window.cceReceiptsLimit||50)+50;renderReceipts()">Show more ('+(all.length-rows.length)+')</button></div>');
 }
 async function openCustomerStatement(){
@@ -127,7 +127,7 @@ function downloadTextFile(name,text,type='application/json'){
 }
 async function backupObject(){
   if(!window.CCE?.backupRuntime)throw new Error('Backup runtime is unavailable.');
-  return window.CCE.backupRuntime.createJsonBackup({app:'Country Club Equestrian',version:'4.74.0',created_at:new Date().toISOString(),income,expenses,horses,breeding,schedule:schedule_data,instructors:instructors_data,booking_requests,audit_logs:readAuditLog()});
+  return window.CCE.backupRuntime.createJsonBackup({app:'Country Club Equestrian',version:'4.75.0',created_at:new Date().toISOString(),income,expenses,horses,breeding,schedule:schedule_data,instructors:instructors_data,booking_requests,audit_logs:readAuditLog()});
 }
 async function downloadJsonBackup(){
   try{

@@ -9,7 +9,6 @@
 :root{
   --pill:999px;
   --gold-soft:color-mix(in srgb,var(--gold) 16%,var(--surface));
-  --gold-ink:#7A5A17;
   --track:color-mix(in srgb,var(--line) 45%,var(--page));
   --shadow-soft:0 6px 18px rgba(30,43,74,.07);
 }
@@ -156,7 +155,7 @@ html body.member-authenticated #globalHeader .cce-header-user{
   html body.member-authenticated #globalHeader .alert-bell-badge{top:-4px!important;right:-4px!important}
 
 /* ───────────────────────── 4. Public pages: light theme ───────────────────────── */
-.cce-top-tint{background-color:var(--page)!important}
+.cce-top-tint{background-color:#1A2744!important}
 
 /* Home navbar */
 :root body .public-home{background:var(--page)}

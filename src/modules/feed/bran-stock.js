@@ -20,8 +20,8 @@
       noAccounts:'No Bran accounts yet.',noOwnerAccount:'Your horses are not on a Bran account.',loading:'Loading Bran stock…',unable:'Unable to load Bran stock.',
       bags:'bags',qtyInvalid:'Enter a number of bags.',locale:'en-GB',
       left:'Left now',balanceTable:'Monthly balance',colMonth:'Month',colCarried:'Carried over',colBought:'Bought',colShare:'Share',colTotal:'Total',colIssued:'Issued',colLeft:'Left',showPast:n=>`Show previous months (${n})`,hidePast:'Hide previous months'},
-    ar:{title:'مخزون البران',sub:n=>`الإسطبل يشتري ${n} كيس شهرياً، تتوزع على الخيول الموجودة. كل شهر الحساب ياخذ حصته مع الأكياس اللي اشتراها ملاكه، واللي ما ينصرف يترحل للشهر اللي بعده.`,
-      ownerTitle:'البران · أكياسك',ownerSub:'حصتك الشهرية من الإسطبل، والأكياس اللي استلمتها، والأكياس اللي اشتريتها ومحفوظة في المخزن.',
+    ar:{title:'مخزون النخالة',sub:n=>`الإسطبل يشتري ${n} كيس شهرياً، تتوزع على الخيول الموجودة. كل شهر الحساب ياخذ حصته مع الأكياس اللي اشتراها ملاكه، واللي ما ينصرف يترحل للشهر اللي بعده.`,
+      ownerTitle:'النخالة · أكياسك',ownerSub:'حصتك الشهرية من الإسطبل، والأكياس اللي استلمتها، والأكياس اللي اشتريتها ومحفوظة في المخزن.',
       thisMonth:'هذا الشهر',prev:'الشهر السابق',next:'الشهر التالي',prevGlyph:'›',nextGlyph:'‹',
       horses:'الخيول',share:'الحصة الشهرية',shareAuto:'تلقائية حسب الخيول',shareFixed:'ثابتة',issued:'المنصرف',shareLeft:'الباقي من الحصة',
       fromOwn:'من المخزون الخاص',purchased:'مشتريات المالك',opening:'المخزون الخاص أول الشهر',closing:'المخزون الخاص الحين',
@@ -30,7 +30,7 @@
       entries:'حركات هذا الشهر',none:'ما في حركات هذا الشهر.',del:'حذف',confirmDel:'حذف هذه الحركة؟',
       edit:'تعديل الحساب',addAccount:'+ حساب',name:'اسم الحساب',owners:'الملاك (أسماء الملاك كما في بطاقات الخيول، بينها فاصلة)',
       fixed:'حصة شهرية ثابتة (فاضي = تلقائي حسب الخيول)',active:'فعّال',save:'حفظ',cancel:'إلغاء',stableBags:'أكياس الإسطبل شهرياً',
-      noAccounts:'ما في حسابات بران للحين.',noOwnerAccount:'خيولك مو مسجلة في حساب بران.',loading:'جارٍ تحميل مخزون البران…',unable:'تعذّر تحميل مخزون البران.',
+      noAccounts:'ما في حسابات نخالة للحين.',noOwnerAccount:'خيولك مو مسجلة في حساب نخالة.',loading:'جارٍ تحميل مخزون النخالة…',unable:'تعذّر تحميل مخزون النخالة.',
       bags:'كيس',qtyInvalid:'اكتب عدد الأكياس.',locale:'ar-u-nu-latn',
       left:'الباقي الحين',balanceTable:'الرصيد الشهري',colMonth:'الشهر',colCarried:'المرحّل',colBought:'شراء',colShare:'الحصة',colTotal:'المجموع',colIssued:'المصروف',colLeft:'الباقي',showPast:n=>`عرض الأشهر السابقة (${n})`,hidePast:'إخفاء الأشهر السابقة'}
   };

@@ -111,13 +111,12 @@
 
   function placingBadge(placing) {
     if (placing == null) return '<span class="so-live-place is-pending">—</span>';
-    const medal = placing === 1 ? '🥇' : placing === 2 ? '🥈' : placing === 3 ? '🥉' : '';
-    return `<span class="so-live-place">${medal ? `<em>${medal}</em>` : ''}#${html(placing)}</span>`;
+    return `<span class="so-live-place${placing <= 3 ? ` is-top is-top-${Number(placing)}` : ''}" dir="ltr">#${html(placing)}</span>`;
   }
 
   function updatedAgoLabel() {
     if (!lastUpdatedAt) return '';
-    return lastUpdatedAt.toLocaleTimeString(document.documentElement.lang === 'ar' ? 'ar-BH' : 'en-GB', {
+    return lastUpdatedAt.toLocaleTimeString(document.documentElement.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
       hour: '2-digit', minute: '2-digit', second: '2-digit'
     });
   }

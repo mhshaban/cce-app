@@ -1,7 +1,7 @@
 (function(){
   function normalizePortalBranding(){
     document.querySelectorAll('.header-brand img').forEach(function(img){
-      img.src='icons/logo-transparent.png';
+      img.src='icons/logo-gold.png';
       img.alt='Country Club Equestrian';
       img.onerror=function(){this.onerror=null;this.src='icons/icon-192.png';};
     });

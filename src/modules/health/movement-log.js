@@ -207,13 +207,13 @@
     if(r.kind==='log'){
       const limbs=(r.limbs||[]).map(l=>`<span class="mv-chip">${h(t.limb[l]||l)}</span>`).join('');
       const sym=(r.symptoms||[]).map(s=>`<span class="mv-chip">${h(t.sym[s]||s)}</span>`).join('');
-      return `<article class="mv-entry mv-sev-${h(r.severity)}"><div class="mv-date" dir="ltr">${h(r.date)}</div><div class="mv-body">
+      return `<article class="mv-entry mv-sev-${h(r.severity)}"><div class="mv-date" dir="ltr">${h(typeof fmtDisplayDate==='function'?fmtDisplayDate(r.date):r.date)}</div><div class="mv-body">
         <div class="mv-title">${head}<span class="mv-badge mv-sev-${h(r.severity)}">${h(t.sev[r.severity]||r.severity)}</span>${r.onset?`<span class="mv-chip mv-onset">${h(t.on[r.onset]||r.onset)}</span>`:''}${r.ride_check_id?`<span class="mv-chip">${t.fromCheck}</span>`:''}${task}</div>
         ${limbs||sym?`<div class="mv-chips">${limbs}${sym}</div>`:''}${r.notes?`<p>${h(r.notes)}</p>`:''}${mediaHtml(r.media)}${by}</div>${del}</article>`;
     }
     const n=checkConcerns(r.items);
     const items=Object.entries(r.items||{}).map(([k,v])=>`<li class="${v==='concern'?'bad':'ok'}">${v==='concern'?'⚠':'✓'} ${h(t.items[r.phase]?.[k]||k)}</li>`).join('');
-    return `<article class="mv-entry mv-check ${n?'mv-check-bad':''}"><div class="mv-date" dir="ltr">${h(r.date)}</div><div class="mv-body">
+    return `<article class="mv-entry mv-check ${n?'mv-check-bad':''}"><div class="mv-date" dir="ltr">${h(typeof fmtDisplayDate==='function'?fmtDisplayDate(r.date):r.date)}</div><div class="mv-body">
       <div class="mv-title">${head}<span class="mv-badge ${n?'mv-sev-moderate':'mv-sev-none'}">${h(t.phase[r.phase])}</span><span class="mv-chip">${n?t.concerns(n):t.cleared}</span>${r.decision?`<span class="mv-chip mv-dec-${h(r.decision)}">${h(t.dec[r.decision])}</span>`:''}${r.schedule_id?`<span class="mv-chip">${t.session} #${Number(r.schedule_id)}</span>`:''}${task}</div>
       <ul class="mv-items">${items}</ul>${r.notes?`<p>${h(r.notes)}</p>`:''}${mediaHtml(r.media)}${by}</div>${del}</article>`;
   }

@@ -241,7 +241,7 @@
       return '<button class="btn so-judge-reopen" onclick="reopenShowOfficeClass()">🔓 Reopen Class</button>';
     }
     if (!finalized && can('show_office.judging.finalize')) {
-      return '<button class="btn btn-green" onclick="finalizeShowOfficeClass()">✓ Finalize &amp; Lock</button>';
+      return '<button class="btn btn-green" onclick="finalizeShowOfficeClass()">✅ Finalize &amp; Lock</button>';
     }
     return '<span class="so-read-only">View only</span>';
   }

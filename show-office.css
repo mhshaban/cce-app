@@ -50,7 +50,7 @@ html.so-course-lock,html.so-course-lock body{overflow:hidden}
 .so-course-legend{font-size:12px;color:var(--muted)}
 .so-course-right{display:flex;flex-direction:column;gap:10px;min-width:0}
 .so-course-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
-.so-course-box legend{font-weight:800;color:color-mix(in srgb,#A8842F var(--fgk),#fff);padding:0 6px;font-size:13px}
+.so-course-box legend{font-weight:800;color:color-mix(in srgb,#7A5A17 var(--fgk),#fff);padding:0 6px;font-size:13px}
 .so-course-box label,.so-course-notes{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink)}
 .so-course-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .so-course-summary{margin-top:8px;font-size:12.5px;line-height:1.6}

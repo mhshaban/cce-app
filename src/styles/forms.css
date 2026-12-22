@@ -134,9 +134,9 @@ html body .hchip .cce-ic-horseshoe{width:14px;height:14px}
   html body .horse-card.hcard .hcard-body{flex:1 1 0}
   html body .horse-card.hcard .hcard-actions{flex:1 0 100%;justify-content:flex-end;padding-top:12px;border-top:1px solid var(--line,#E8E3D8)}
 }
-/* Phone: keep the alerts panel above the bottom tab bar (about 64px + safe area); the list scrolls inside it. */
+/* Phone: keep the alerts panel above the bottom tab bar (floating pill, about 78px + safe area); the list scrolls inside it. */
 @media (max-width:700px){
-  html body.member-authenticated #alertsPanel.alerts-panel{max-height:calc(100dvh - var(--cce-header-bottom,0px) - 84px - env(safe-area-inset-bottom,0px))!important;display:none}
+  html body.member-authenticated #alertsPanel.alerts-panel{max-height:calc(100dvh - var(--cce-header-bottom,0px) - 100px - env(safe-area-inset-bottom,0px))!important;display:none}
   html body.member-authenticated #alertsPanel.alerts-panel.open{display:flex!important;flex-direction:column}
   html body.member-authenticated #alertsPanel #alertsList{flex:1 1 auto;min-height:0;max-height:none!important}
 }
@@ -150,3 +150,162 @@ html[dir="rtl"] body input.cce-search-field:not(#cce-s):not(#cce-t){background-p
 .report-metric-icon .cce-ic{width:18px;height:18px;vertical-align:0}
 .report-metric-icon .cce-ic-check{color:inherit}
 .show-office-launch>span .cce-ic{color:var(--gold,#C9A24C)}
+
+/* ───────────────────────── v4.75.0 — full review, computer and iPhone ───────────────────────── */
+/* A button hidden by the code stays hidden: the pill rules above set display with !important */
+html body :is(button,.btn)[style*="display: none"]{display:none!important}
+
+/* iPhone zooms the whole page into any field with text under 16px */
+@media (max-width:700px){
+  html body :is(.form-group,#modalBody,.modal,#page-dashboard .section,.app-page,.cce-dialog) :is(input:not([type=checkbox]):not([type=radio]),select:not(.badge-select),textarea):not(#cce-a):not(#cce-b):not(#cce-c){font-size:16px!important}
+  html body #page-main-dashboard .dash-period-card select:not(#cce-a):not(#cce-b):not(#cce-c){height:40px!important;min-height:40px!important}
+  html body #page-main-dashboard .dash-period-card button{min-height:40px!important}
+}
+#page-main-dashboard .dash-period-card button{min-height:40px!important}
+
+/* Small windows (confirm, enter a number): same pill fields and buttons */
+html body .cce-dialog .cce-dialog-input{height:var(--cce-field-h);min-height:var(--cce-field-h);padding:0 18px;border-radius:var(--cce-field-r);box-sizing:border-box}
+html body .cce-dialog .cce-dialog-actions button{min-height:46px}
+
+/* Wide buttons keep their words in the centre; beside a title they are only as wide as their words */
+html body .btn{justify-content:center;text-align:center}
+@media (min-width:701px){html body .stable-health-head .btn{flex:0 0 auto!important;width:auto!important}}
+
+/* Dashed "add" buttons, day arrows and the day field on the Paddock, Bran and Movement pages */
+html body .pd-add,html body .pd-add[class]{min-height:36px!important;height:auto;padding:6px 16px!important;white-space:nowrap;line-height:1.3;display:inline-flex;align-items:center;justify-content:center}
+html body .app-page .pd-day>input[type=date]{height:40px!important;min-height:40px!important;border-radius:var(--cce-field-r)!important;padding:9px 16px!important;line-height:20px!important}
+html body .app-page .pd-day>button{height:40px!important;min-height:40px!important;min-width:40px!important}
+html body .mv-del{min-height:36px!important;padding:0 16px!important;width:auto!important;justify-self:end;white-space:nowrap}
+
+/* Round icon buttons */
+html body .session-icon-btn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;display:inline-grid!important;place-items:center}
+html body .so-actions .action-btn:not(.so-delete):not(.so-class-link){background:color-mix(in srgb,#E8EAF0 var(--tint,100%),var(--surface,#fff))!important;color:var(--ink,#1E2B4A)!important}
+
+/* Owner page: horse details without the tall empty rows, and a pill Edit button */
+html body #ownerPortal .info-item{min-height:0!important;padding:8px 14px!important}
+html body #ownerPortal .edit-toggle{border-radius:var(--pill)!important;padding:8px 18px!important}
+@media (max-width:700px){html body #ownerPortal .info-grid{grid-template-columns:1fr 1fr!important}}
+
+/* Trainer page: arrows, date and Today on one line */
+@media (min-width:701px){html body .instructor-schedule-toolbar>.instructor-scope-switch{margin-inline-end:auto}}
+html body .instructor-schedule-toolbar{margin-bottom:12px}
+html body .member-admin-tabs{margin-bottom:14px!important}
+
+/* An odd last number card fills its row instead of leaving a hole */
+@media (max-width:700px){
+  html body #statsGrid>:last-child:nth-child(odd),html body .health-stat-grid>:last-child:nth-child(odd){grid-column:1/-1!important}
+  html body .health-stat-grid button{min-height:96px!important}
+}
+
+/* Pop-up content never runs past the window */
+html body #modalBody>div{min-width:0}
+html body #modalBody>div[style*="display:grid"]{grid-template-columns:minmax(0,1fr)}
+html body #modalBody .tbl-wrap,html body #modalBody table{max-width:100%}
+
+/* Closed "Add new…" cards are one tidy line */
+html body .card:has(>.card-title[onclick]):has(>.card-title+[style*="display: none"]),html body .card:has(>.card-title[onclick]):has(>.card-title+[style*="display:none"]){padding-bottom:18px!important}
+html body .card>.card-title[onclick]:has(+[style*="display: none"]),html body .card>.card-title[onclick]:has(+[style*="display:none"]){margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important}
+html body .card>.card-title[onclick]:has(+[style*="display: none"])::after,html body .card>.card-title[onclick]:has(+[style*="display:none"])::after{display:none!important}
+
+/* Icon and word inside a badge or button never touch */
+html body .badge>.cce-ic:first-child{margin-inline-end:5px}
+
+/* Live results: gold, silver and bronze pills instead of emoji medals; the place never covers the name */
+.so-live-place.is-top{justify-content:center;min-width:48px;height:32px;padding:0 10px;border-radius:var(--pill);font-size:16px;box-sizing:border-box;color:var(--navy)}
+.so-live-place.is-top-1{background:#E8CB84}.so-live-place.is-top-2{background:#DDE1E8}.so-live-place.is-top-3{background:#E6BFA0}
+@media (max-width:760px){html body .so-live-row{grid-template-columns:56px minmax(0,1fr)!important;gap:8px 12px!important}}
+html body .show-office-kicker{font-size:11px;color:var(--gold-ink)}
+html body .so-course-head .show-office-kicker{color:#E2C27A}
+
+/* File picker button in the theme */
+html body input[type=file]{max-width:100%;font-size:13px;color:var(--muted)}
+html body input[type=file]::file-selector-button{min-height:38px;padding:0 18px;margin-inline-end:12px;border:1px solid var(--line);border-radius:var(--pill);background:var(--surface);color:var(--ink);font:700 13px 'Cairo',system-ui,sans-serif;cursor:pointer}
+
+/* Words large and dark enough to read */
+html body .member-permission-toolbar small,html body .member-permission-check small,html body .member-permission-origin,html body .member-permission-group-title,html body .member-permission-summary,html body .member-permission-toolbar button,
+html body .member-chip,html body .cce-header-user small,html body .bar-label,html body .service-header .header-sub{font-size:11px!important}
+html body .badge-amber{color:var(--gold-ink)!important}
+html body :is(.horse-profile-tab.active,.mv-seg button.on.mv-sev-mild){color:var(--navy)!important}
+html body .mv-date{color:var(--gold-ink)}
+html body .bs-hist td.bs-left:not(.bs-neg){color:#16633D}
+html body .report-list-title{color:var(--ink)}
+html body .health-status.treatment,html body .health-score.watch{color:#8A5600}
+html body #modalBody legend{color:var(--gold-ink)}
+html body .modal-close{min-width:44px}
+html body .mv-tools button[class]{min-height:44px!important}
+html body .health-alert>span:last-child{flex:1 1 auto;min-width:0;text-align:start}
+@media (max-width:700px){html body .page-btn{min-width:44px}html body .bs-del{min-height:40px!important}}
+/* Numbers marked left-to-right keep their sign and % on the correct side in Arabic */
+html[dir="rtl"] [dir="ltr"]{direction:ltr;unicode-bidi:isolate}
+.report-metric-copy strong[dir="ltr"]{text-align:start}
+html[dir="rtl"] .report-metric-copy strong[dir="ltr"]{text-align:right}
+html[dir="rtl"] .pkg-card.popular::before{content:'الأكثر طلباً'}
+.pkg-card.popular::before{color:var(--navy)!important;font-size:11px!important}
+/* In Arabic the page title already says it: no second Arabic line under it */
+html[dir="rtl"] .service-hero .hero-sub{display:none}
+/* Trainer page: the owner of the sessions is fixed, so the empty switch takes no space */
+html body .instructor-schedule-toolbar>.instructor-scope-switch:has(>[style*="display: none"]+[style*="display: none"]){display:none!important}
+@media (max-width:700px){
+  html:root body .instructor-schedule-toolbar>.schedule-date-label.schedule-date-label{flex:1 1 90px!important;min-width:0!important;white-space:normal;text-align:center;font-size:13px}
+  html body :is(.so-course-shell,.so-course-box) :is(input,select):not(#cce-a):not(#cce-b){font-size:16px!important}
+}
+html[dir="rtl"] .so-judge-print small{display:none}
+html[dir="rtl"] #modalBody .so-print-choices .btn :is(br,small){display:none}
+html body .mv-limb{border-radius:var(--pill)!important}
+/* A last button on its own row takes the whole row */
+html body #modalBody .btn-row>.btn:last-child:nth-child(odd){grid-column:1/-1}
+
+/* ───────────────────────── Navy header on every page (v4.75.0) ─────────────────────────
+   The public home header, everywhere: solid navy, gold logo, white title over a gold line,
+   round outlined buttons. background-color stays solid and there is no backdrop-filter:
+   iOS colours the status bar from it and leaves out its own blur. */
+html:root body #globalHeader#globalHeader,html:root body .header.service-header.service-header,html:root body #page-instructor>.header.header{
+  background:#1A2744 linear-gradient(180deg,#1A2744,#16213B)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  color:#fff!important;border:0!important;border-bottom:1px solid rgba(226,194,122,.25)!important;box-shadow:none!important
+}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header,#page-instructor>.header.header) :is(.header-brand,.cce-header-brand) img{
+  width:40px!important;height:40px!important;object-fit:contain!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;filter:none!important
+}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) .header-title{color:#fff!important}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) .header-sub{color:#E2C27A!important}
+html:root body.member-authenticated #globalHeader#globalHeader .cce-header-brand .header-sub{color:#fff!important}
+html:root body.member-authenticated #globalHeader#globalHeader .cce-header-brand .header-sub .hs-grp{color:#E2C27A!important}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) :is(.cce-header-action,.cce-header-bell,.cce-header-more,.home-btn){
+  background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.24)!important;color:#fff!important;box-shadow:none!important
+}
+html:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) :is(.cce-header-action,.cce-header-bell,.cce-header-more):is(:hover,[aria-expanded="true"]){background:rgba(255,255,255,.14)!important}
+html:root body #globalHeader#globalHeader .cce-header-user{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:none!important}
+html:root body #globalHeader#globalHeader .cce-header-user :is(strong,b,span){color:#fff!important}
+html:root body #globalHeader#globalHeader .cce-header-user small{color:#E2C27A!important}
+html:root body #globalHeader#globalHeader .alert-bell-badge{border-color:#1A2744!important}
+/* Apps added to the Home Screen before v4.75 keep the old status bar until they are added again:
+   there iOS blurs a little below the status bar, so the logo and buttons start lower. */
+@media (display-mode:standalone) and (max-width:700px){
+  html:root body #globalHeader#globalHeader,html:root body .header.service-header.service-header{padding-top:calc(env(safe-area-inset-top,0px) + 10px + min(12px,env(safe-area-inset-top,0px)))!important}
+  html:root body .ph .ph-nav{height:calc(68px + env(safe-area-inset-top,0px) + min(12px,env(safe-area-inset-top,0px)));padding-top:calc(env(safe-area-inset-top,0px) + min(12px,env(safe-area-inset-top,0px)))}
+}
+/* Logo first, then the name, buttons at the far end — mirrored in Arabic like the public home */
+html[dir="rtl"]:root body :is(#globalHeader#globalHeader,.header.service-header.service-header){direction:rtl!important}
+html[dir="rtl"]:root body.member-authenticated #globalHeader#globalHeader .cce-header-brand{direction:rtl!important}
+html[dir="rtl"]:root body :is(#globalHeader#globalHeader,.header.service-header.service-header) :is(.header-brand,.cce-header-brand)>div{text-align:right!important}
+html:root body .header.service-header.service-header,html:root body.page-admin #globalHeader#globalHeader{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  min-height:0!important;padding-left:clamp(16px,3vw,30px)!important;padding-right:clamp(16px,3vw,30px)!important;padding-bottom:10px!important
+}
+html:root body .header.service-header.service-header :is(.header-brand,.cce-header-brand),html:root body.page-admin #globalHeader#globalHeader .cce-header-brand{
+  order:0!important;flex:0 1 auto!important;display:flex!important;flex-direction:row-reverse!important;justify-content:flex-end!important;align-items:center!important;gap:10px!important;
+  margin:0!important;padding:0!important;min-width:0!important;max-width:none!important;width:auto!important
+}
+html:root body .header.service-header.service-header>:not(.header-brand):not(.cce-header-brand),html:root body.page-admin #globalHeader#globalHeader .cce-header-actions{order:1!important;flex:0 0 auto!important;margin:0!important;width:auto}
+html:root body .header.service-header.service-header .cce-header-action-label{display:none!important}
+html:root body .header.service-header.service-header .header-title{font-size:15px!important}
+html:root body #globalHeader#globalHeader .cce-header-user{display:flex;flex-direction:column;justify-content:center;gap:1px;height:40px!important;padding:0 18px!important}
+html:root body #globalHeader#globalHeader .cce-header-user :is(strong,small){line-height:1.25!important;margin:0!important}
+@media (max-width:700px){
+  html:root body #globalHeader#globalHeader .cce-header-user{display:none!important}
+  html[dir="ltr"]:root body :is(.header.service-header.service-header,#globalHeader#globalHeader) .header-title{font-size:14px!important}
+}
+/* The section row starts right under the header (it used to be pushed down by a fixed 74px) */
+@media (min-width:701px){html:root body.member-authenticated .dash-nav-wrap{top:var(--cce-header-h,0px)!important}}
+/* Login: in Arabic the logo stays at the outer edge, like the other pages */
+html[dir="rtl"]:root body.page-admin:not(.member-authenticated) #globalHeader#globalHeader .cce-header-brand{direction:rtl!important}

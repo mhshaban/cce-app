@@ -178,7 +178,6 @@ html[dir="rtl"] #alertsPanel.alerts-panel{right:auto!important;left:12px!importa
    web apps. Reported workaround: an opaque sticky header covering the top
    edge, so headers stick there with a solid background-color and no blur. */
 @media (display-mode: standalone) and (max-width:700px){
-  .cce-top-tint{display:none!important}
   /* overflow-x:hidden on html/body makes body a scroll container, which stops
      position:sticky from sticking; clip hides overflow without that. */
   html,body{overflow-x:clip!important}

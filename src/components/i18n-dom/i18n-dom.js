@@ -17,6 +17,67 @@
   'use strict';
 
   const DICT = {
+    // v4.75.0: member portals, booking pages and the last English labels
+    'Username: 3–32 lowercase letters, numbers, dot, dash, or underscore. Email is optional; when omitted, the system creates a private internal login email. For owner accounts, enter the owner name exactly as stored in the Horses table. For trainers, select the matching instructor record.': 'اسم المستخدم من 3 إلى 32: حروف إنجليزية صغيرة وأرقام ونقطة وشرطة. البريد اختياري، وإذا تركته ينشئ النظام بريد داخلي للدخول. لحساب المالك اكتب الاسم مثل ما هو في سجل الخيل، وللمدرب اختر سجله.',
+    'This creates or links one Schedule row per slot. It does not change Amount BD, Paid BD, or the remaining balance.': 'يضيف أو يربط حصة في الجدول لكل موعد. ما يغيّر المبلغ ولا المدفوع ولا المتبقي.',
+    'Assign & Schedule Sessions': 'تعيين المدرب وجدولة الحصص',
+    'Veterinary': 'بيطري',
+    'Leave "Next dose after" empty if no follow-up is needed. The next dose is counted from the administered date (or the due date) and shows as upcoming, then overdue, in alerts.': 'اترك «الجرعة التالية بعد» فارغة إذا ما في متابعة. الجرعة التالية تنحسب من تاريخ الإعطاء (أو الاستحقاق) وتظهر في التنبيهات كقادمة ثم متأخرة.',
+    'Farrier (30+ days)': 'البيطار (أكثر من 30 يوم)', 'Deworm (90+ days)': 'الديدان (أكثر من 90 يوم)', 'Vaccine (150+ days)': 'التطعيم (أكثر من 150 يوم)',
+    'Teeth (180+ days)': 'الأسنان (أكثر من 180 يوم)', 'New bookings': 'حجوزات جديدة', 'Lesson Booking — حجز الحصص': 'حجز الحصص',
+    'The instructor logs in with name + password. The password will be stored as a SHA-256 hash, not displayed later.': 'المدرب يدخل بالاسم وكلمة المرور. كلمة المرور تنحفظ مشفّرة وما تنعرض بعدين.',
+    'Selecting a suggestion reuses the existing record. Plain text creates a permanent Show Office record; no Guest Rider is created.': 'اختيار اقتراح يستخدم السجل الموجود. كتابة اسم جديد تضيف سجل دائم في مكتب البطولات.',
+    'Print ranking': 'طباعة الترتيب', 'Edit Class': 'تعديل الفئة', 'Update class details': 'تحديث بيانات الفئة', 'Save & Next →': 'حفظ والتالي ←', 
+    'Provisional order uses the official faults entered by the judge, then time. Refusals and allowed time are displayed but do not automatically add penalties.': 'الترتيب المبدئي حسب الأخطاء اللي سجلها الحكم ثم الوقت. الرفض والوقت المسموح للعرض فقط وما يضيفون أخطاء تلقائياً.',
+    'Delete this record?': 'حذف هذا السجل؟', '— Select —': '— اختر —', '— None —': '— بدون —', 'Defaults to the last fence': 'تلقائياً آخر حاجز',
+    'Enter your password': 'اكتب كلمة المرور', 'Enter your username': 'اكتب اسم المستخدم', 'Example: 12': 'مثال: 12', 'Example: 1A': 'مثال: 1A',
+    'Example: CCE Summer Cup 2026': 'مثال: بطولة الصيف 2026',
+    'Example: Electrical tools - switches, timer, lamp': 'مثال: أدوات كهرباء، مفاتيح، مؤقت، لمبة',
+    'Example: Open Jumping 100 cm': 'مثال: قفز مفتوح 100 سم', 'Example: Table A': 'مثال: الجدول A',
+    'Example: reimbursement deduction, supplier payment, etc.': 'مثال: خصم تعويض، دفعة مورد...', 'Invoice item / description': 'بند الفاتورة / الوصف',
+    'Leave empty for manual entry': 'اتركه فارغ للإدخال اليدوي', 'Leave empty if not Two Phase': 'اتركه فارغ إذا الفئة مو مرحلتين',
+    'Paste agreement, reimbursement mechanism, or any long expense details here...': 'اكتب الاتفاق أو طريقة السداد أو أي تفاصيل طويلة هنا...',
+    'Payment note': 'ملاحظة الدفع', 'Same vaccine — dose 2': 'نفس اللقاح، الجرعة الثانية', 'e.g. 21': 'مثال: 21',
+    'e.g. Full amount or 50%': 'مثال: المبلغ كامل أو 50%', 'e.g. mohamed': 'مثال: mohamed', '← Back to guest services': '← الرجوع لخدمات الزوار',
+    'Welcome,': 'أهلاً', 'Manage your horse(s) information': 'بيانات خيولك وتحديثها', 'Daily horse care checklist': 'قائمة العناية اليومية بالخيل',
+    'Farrier overdue': 'خيول تحتاج تحذية', 'Schedule': 'الجدول', 'This Month': 'هذا الشهر', 'All Trainers': 'كل المدربين', 'My Sessions': 'حصصي',
+    'No upcoming sessions.': 'ما في حصص قادمة.', 'No sessions': 'ما في حصص', 'No scheduled sessions': 'ما في حصص مجدولة',
+    'No done sessions': 'ما في حصص منتهية', 'No cancelled sessions': 'ما في حصص ملغية', 'No all sessions': 'ما في حصص',
+    'Loading stats...': 'جارٍ التحميل...', 'Mark done': 'تسجيل كمنتهية', 'Add note': 'إضافة ملاحظة',
+    'No horses linked to this account.': 'ما في خيول مرتبطة بهذا الحساب.',
+    'Please ask the administrator to link the owner account to the correct horse record.': 'اطلب من الإدارة ربط حسابك بسجل الخيل الصحيح.',
+    'Home': 'الرئيسية', 'Member Login': 'دخول الأعضاء', 'Login': 'دخول', 'Enter password': 'اكتب كلمة المرور', 'Administrator': 'مدير النظام',
+    'Super Admin': 'مدير عام', 'Manager': 'مدير', 'Horse Owner': 'مالك خيل', 'Trainer': 'مدرب', 'Staff': 'موظف', 'Trainer linked': 'مرتبط بمدرب',
+    'From role': 'من الدور', 'Custom': 'مخصص', 'None provided': 'لا يوجد', 'Total Competitions': 'إجمالي البطولات', 'Total Classes': 'إجمالي الفئات',
+    'Total Entries': 'إجمالي المشاركات', 'Timing': 'الوقت', 'Start List': 'قائمة الانطلاق', 'Not scored': 'بدون نتيجة', 'Save & Next': 'حفظ والتالي',
+    'Reset': 'تصفير', 'Provisional Ranking': 'الترتيب المبدئي', 'First Round / Jump-Off': 'الجولة الأولى / الجولة الفاصلة',
+    'Show Jumping': 'قفز الحواجز', 'Judge': 'الحكم', 'Designer': 'مصمم المسار', 'press Refresh for the latest': 'اضغط تحديث لآخر النتائج',
+    'Edit Competition': 'تعديل البطولة', 'Update competition details': 'تحديث بيانات البطولة',
+    'Classes are managed inside each competition.': 'الفئات تُدار من داخل كل بطولة.', 'Add a competition class': 'إضافة فئة للبطولة',
+    'Create Class': 'إنشاء الفئة', 'Phase 1 Fences (Two Phase only)': 'حواجز المرحلة الأولى (لفئة المرحلتين فقط)',
+    'Register rider and horse': 'تسجيل الفارس والخيل', 'Create Entry': 'إضافة المشاركة', 'Print All Show Forms': 'طباعة كل نماذج البطولة',
+    'Course plans': 'مخططات المسار', 'Start list': 'قائمة الانطلاق', 'Booking': 'الحجز', 'Rider Level': 'مستوى الراكب', 'Beginner': 'مبتدئ',
+    'Number of Sessions': 'عدد الحصص', 'Booking Amount': 'مبلغ الحجز', 'Booking Status': 'حالة الحجز', 'Booked On': 'تاريخ الحجز',
+    'Not scheduled': 'غير مجدول', 'Expense Details': 'تفاصيل المصروف', 'Invoice Total': 'إجمالي الفاتورة',
+    'Agreement / Details': 'الاتفاق / التفاصيل', 'No agreement/details text saved for this expense.': 'ما في تفاصيل محفوظة لهذا المصروف.',
+    'No attachment': 'بدون مرفق', 'No invoice lines saved.': 'ما في بنود فاتورة محفوظة.', 'Edit Details': 'تعديل التفاصيل',
+    'Expense Installments': 'أقساط المصروف', 'Expense Remaining': 'المتبقي من المصروف', 'Plan Remaining': 'المتبقي من الخطة',
+    'Installments Paid': 'الأقساط المدفوعة', 'No installments yet. Add variable installments below.': 'ما في أقساط للحين. أضف الأقساط من تحت.',
+    'Add Variable Installment': 'إضافة قسط', 'Installment Amount BD': 'مبلغ القسط د.ب', 'Add Installment': 'إضافة القسط',
+    'Wash (daily)': 'غسيل (يومي)', 'Feed (2 meals/day)': 'علف (وجبتين باليوم)', 'Shower (3 BD)': 'استحمام (3 د.ب)',
+    'VIP Shower (10 BD)': 'استحمام VIP (10 د.ب)', 'Cleaning (3 BD)': 'تنظيف (3 د.ب)', 'Outdoor Leading (3 BD/day)': 'تمشية خارجية (3 د.ب باليوم)',
+    'Training (60 BD)': 'تدريب (60 د.ب)', 'Teben (3 BD/bundle)': 'تبن (3 د.ب للربطة)', 'Hay (11 BD/bundle)': 'برسيم (11 د.ب للربطة)',
+    'Wood Shavings (10 BD/16 bags)': 'نشارة (10 د.ب لكل 16 كيس)', 'Horse Ride Booking': 'حجز جولة', 'Book a Horse Ride': 'احجز جولة',
+    'Your Information': 'بياناتك', 'Select Ride Type': 'اختر نوع الجولة',
+    'Please select a service before submitting your booking.': 'اختر الخدمة قبل إرسال الحجز.', 'Available horses': 'الخيول المتاحة',
+    'Your Riding Level Assessment': 'مستواك في الركوب', 'Horse Renting Agreement': 'اتفاقية تأجير ركوب الخيل', 'Choose Your Package': 'اختر باقتك',
+    'Single Session': 'حصة واحدة', '1 session': 'لمرة واحدة', 'Starter Pack': 'باقة البداية', 'Advanced Pack': 'الباقة المتقدمة',
+    'Pro Pack': 'باقة المحترفين', 'Popular': 'الأكثر طلباً', 'Selected Package': 'الباقة المختارة', 'Terms & Conditions': 'الشروط والأحكام',
+    'Livery Booking': 'حجز إيواء', 'Book Livery': 'احجز إيواء', 'Horse Information': 'بيانات الخيل', 'Owner Information': 'بيانات المالك',
+    'Full Livery': 'إيواء كامل', 'AC Livery': 'إيواء مكيف', 'Horse Lease': 'إيجار خيل', 'Book a Lease': 'اطلب إيجار',
+    'Personal ID / CPR': 'الرقم الشخصي', 'Preferred Horse': 'الخيل المفضل', 'Horse Lease Agreement': 'اتفاقية إيجار الخيل',
+    'Send Lease Request': 'إرسال طلب الإيجار', 'Extra Care - Shower': 'استحمام', 'VIP Shower': 'استحمام VIP', 'Extra Care - Cleaning': 'تنظيف',
+    'Outdoor Leading': 'تمشية خارجية', 'Extra Care - Training': 'تدريب', 'Teben': 'تبن',
     // Finance pages: titles and cards
     'Dashboard Period': 'فترة اللوحة', 'All Years': 'كل السنوات', 'All Months': 'كل الأشهر',
     'Overdue Payments': 'المدفوعات المتأخرة', 'Overdue': 'متأخرات', 'Overdue Income': 'دخل متأخر', 'Overdue Expenses': 'مصاريف متأخرة',
@@ -226,7 +287,7 @@
   const TH_DICT = { 'Paid': 'المدفوع', 'Pending': 'المعلّق', 'Type': 'النوع' };
 
   // Cells that are otherwise left alone may hold one of these words only.
-  const CELL_WORDS = new Set(['Paid', 'Pending', 'Partial', 'Unpaid', 'Income', 'Expense', 'Hack', 'Lesson', 'Livery', 'Breeding', 'Bran', 'Salary',
+  const CELL_WORDS = new Set(['No installments yet. Add variable installments below.', 'No invoice lines saved.', 'Paid', 'Pending', 'Partial', 'Unpaid', 'Income', 'Expense', 'Hack', 'Lesson', 'Livery', 'Breeding', 'Bran', 'Salary',
     'Wood Shavings', 'Hay', 'Sand', 'Maintenance', 'Farrier', 'Medicant', 'Trash Container', 'Leading', 'Rent', 'Others', 'Feed', 'Training', 'Draft', 'Open', 'Running', 'Finished', 'Eliminated', 'Retired', 'create', 'update', 'delete', 'Requested', 'Confirmed', 'Scheduled', 'Completed', 'Cancelled', 'Rejected', 'Done', 'Active', 'Inactive',
     'Available', 'Out', 'Sold', 'Dead', 'Healthy', 'Injured', 'Under Treatment', 'Pregnant', 'Resting', 'Critical', 'Stallion', 'Mare', 'Gelding']);
 
@@ -272,6 +333,10 @@
 
   // Translate one phrase: keep leading emoji/space, trailing " *" or ":".
   function phrase(text) {
+    if (DICT[text.trim()]) return text.replace(text.trim(), () => DICT[text.trim()]);
+    // "— Select —"
+    const dashed = text.match(/^(\s*— )(.+)( —\s*)$/);
+    if (dashed && DICT[dashed[2]]) return dashed[1] + DICT[dashed[2]] + dashed[3];
     const lead = (text.match(LEAD) || [''])[0];
     let core = text.slice(lead.length);
     const tail = (core.match(/(\s*[*:]\s*|\s+)$/) || [''])[0];
@@ -287,6 +352,26 @@
     // Counts, schedule lines and dates
     const SPECIAL = [
       [/^(\d+) alerts?$/, m => m[1] + ' تنبيه'],
+      [/^Welcome, (.+?)!(.*)$/s, m => 'أهلاً ' + m[1] + '!' + m[2]],
+      [/^Stable #(\S+) ·$/, m => 'إسطبل #' + m[1] + ' ·'],
+      [/^([A-Z][a-z]+ \d{4}) — (\d+) (?:of your sessions|حصص)$/, m => m[1].replace(/^[A-Za-z]+/, w => DICT[w] || w) + ' — ' + m[2] + ' من حصصك'],
+      [/^(\d+) sessions?(?: \/ month)?$/, m => m[1] + (/month/.test(m[0]) ? ' حصص شهرياً' : ' حصص')],
+      [/^(\d+) permissions?$/, m => m[1] + ' صلاحية'],
+      [/^(\d+) \/ (\d+) selected$/, m => m[1] + ' من ' + m[2] + ' محددة'],
+      [/^(\d+(?:\.\d+)?) faults?$/, m => m[1] + ' خطأ'],
+      [/^(\d+(?:\.\d+)?) s$/, m => m[1] + ' ث'],
+      [/^(\d+(?:\.\d+)?) s allowed$/, m => 'المسموح ' + m[1] + ' ث'],
+      [/^(\d+(?:\.\d+)?) s limit$/, m => 'الحد ' + m[1] + ' ث'],
+      [/^(\d+) cm$/, m => m[1] + ' سم'],
+      [/^([A-Z][a-z]+) (\d{4})$/, m => DICT[m[1]] ? DICT[m[1]] + ' ' + m[2] : null],
+      [/^The customer receipt remains (.+?) and the remaining balance becomes (.+?)\.$/, m => 'إيصال العميل يبقى ' + m[1] + ' والمتبقي يصير ' + m[2] + '.'],
+      [/^(\d+) requested · (\d+) already scheduled$/, m => m[1] + ' مطلوبة · ' + m[2] + ' مجدولة'],
+      [/^Assign & Schedule (\d+) Sessions$/, m => 'جدولة الحصص (' + m[1] + ')'],
+      [/^Every class in one print job, .*?(\d+) riders per sheet, A4 landscape\.$/s, m => 'كل الفئات في طباعة واحدة بالترتيب: ورقة التحكيم، والجولة الفاصلة إذا موجودة، وورقة النتائج. ' + m[1] + ' فارس في الورقة، A4 بالعرض.'],
+      [/^START (\d+)$/, m => 'رقم ' + m[1]],
+      [/^Class (\S+)$/, m => 'فئة ' + m[1]],
+      [/^Updated ([^·]+?)$/, m => 'آخر تحديث ' + m[1]],
+      [/^Tap a fence to cycle Clear → Knockdown → Refusal\. (\d+) refusals in this round eliminate the entry automatically; correct it below if needed\.$/, m => 'اضغط على الحاجز للتبديل: نظيف ← إسقاط ← رفض. ' + m[1] + ' رفضات في الجولة تقصي المشارك تلقائياً، وتقدر تعدلها من تحت.'],
       [/^(\d+) visits?$/, m => m[1] + ' زيارة'],
       [/^(\d+) sessions? this month$/, m => m[1] + ' حصة هذا الشهر'],
       [/^(\d+) done$/, m => m[1] + ' منتهية'],
@@ -302,7 +387,9 @@
       [/^(\d+) income, (\d+) expense records$/, m => m[1] + ' سجل دخل، ' + m[2] + ' سجل مصروفات'],
       [/^Showing all-time data$/, () => 'كل البيانات'],
       [/^Day (\d+)$/, m => 'اليوم ' + m[1]],
-      [/^All Dates — (.+)$/, m => 'كل التواريخ — ' + (DICT[m[1]] || m[1])],
+      [/^All Dates — (.+)$/, m => 'كل التواريخ — ' + m[1].split(' — ').map(p => DICT[p] || p).join(' — ')],
+      [/^(\d+) ([A-Z][a-z]+)( \d{4})?$/, m => DICT[m[2]] ? m[1] + ' ' + DICT[m[2]] + (m[3] || '') : null],
+      [/^(Lesson|Hack|Livery|Breeding|Training) (\d\d?:\d\d)$/, m => (DICT[m[1]] || m[1]) + ' ' + m[2]],
       [/^(\d\d?:\d\d) (.+)$/, m => DICT[m[2]] ? m[1] + ' ' + DICT[m[2]] : null],
       [/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\d+) ([A-Za-z]+) (\d{4})$/, m => DAYS[m[1]] + ' ' + m[2] + ' ' + (DICT[m[3]] || m[3]) + ' ' + m[4]]
     ];
@@ -348,6 +435,24 @@
     if (!el || SKIP.has(el.tagName) || el.closest('[data-no-i18n],[contenteditable="true"]')) return false;
     return true;
   }
+  // "Full Name — الاسم الكامل" and "Beginner / مبتدئ": forms that carry both
+  // languages show only the Arabic half while the app is in Arabic.
+  const BILINGUAL = '#page-booking,#page-training,#page-livery,#page-lease,#page-admin,label,button,legend,.member-permission-toolbar,.member-form-section>h4';
+  function arabicHalf(text) {
+    const m = text.match(/^(\s*)([\s\S]*?)(\s*\*?\s*)$/);
+    for (const sep of [' — ', ' | ', ' / ']) {
+      const at = m[2].lastIndexOf(sep);
+      if (at < 0) continue;
+      const halves = [m[2].slice(0, at), m[2].slice(at + sep.length)];
+      const arabic = halves.filter(h => /[\u0600-\u06FF]/.test(h) && !/[A-Za-z]/.test(h));
+      const latin = halves.filter(h => /[A-Za-z]/.test(h) && !/[\u0600-\u06FF]/.test(h));
+      if (arabic.length !== 1 || latin.length !== 1) continue;
+      const lead = arabic[0] === halves[1] ? (halves[0].match(LEAD) || [''])[0] : '';
+      return m[1] + lead + arabic[0].trim() + m[3];
+    }
+    return null;
+  }
+
   function doText(node) {
     if (!allowedText(node)) return;
     const prev = done.get(node);
@@ -355,7 +460,9 @@
     if (prev && value === prev.ar) return;           // our own write
     const en = value;
     const el = node.parentElement;
-    let out = el.tagName === 'TH' && TH_DICT[en.trim()] ? en.replace(en.trim(), TH_DICT[en.trim()]) : translate(en);
+    let out = el.tagName === 'TH' && TH_DICT[en.trim()] ? en.replace(en.trim(), TH_DICT[en.trim()]) : ((el.closest(BILINGUAL) && arabicHalf(en)) || translate(en));
+    // "Horse Owner — مالك خيل" would read twice once translated
+    if (out) out = out.replace(/^(\s*)(.+) — \2(\s*)$/, '$1$2$3');
     // Plain table cells hold names and notes: only single category/status words.
     if (out && el.tagName === 'TD' && !CELL_WORDS.has(en.trim())) out = null;
     if (el.tagName === 'OPTION' && !el.hasAttribute('value')) el.setAttribute('value', el.textContent);
@@ -387,7 +494,8 @@
     while ((n = tw.nextNode())) { if (n.nodeType === 3) doText(n); else doAttrs(n); }
   }
 
-  const ROOTS = ['page-dashboard', 'modalOverlay', 'alertsPanel'];
+  const ROOTS = ['page-dashboard', 'page-owner', 'page-staff', 'page-instructor', 'page-booking', 'page-training', 'page-livery', 'page-lease', 'page-admin',
+    'modalOverlay', 'alertsPanel', 'globalHeader'];
   let observer = null;
   function roots() { return ROOTS.map(id => document.getElementById(id)).filter(Boolean); }
   function apply() {

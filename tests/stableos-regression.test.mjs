@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.74.0 cache key',()=>{
+test('all app assets use the v4.75.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.74.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261222-4740/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261222-4740/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261222-4740/);
-  assert.equal(read('VERSION.txt').trim(),'4.74.0');
+  assert.ok((html.match(/20261222-4750/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261222-4750/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261222-4750/);
+  assert.equal(read('VERSION.txt').trim(),'4.75.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261222-4740"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261222-4740" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261222-4750"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261222-4750" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -1841,7 +1841,8 @@ test('in the installed Home Screen app on phones, headers stick to the top with 
   const start=css.indexOf('@media (display-mode: standalone) and (max-width:700px){');
   assert.ok(start>css.lastIndexOf('@media (max-width:700px){'),'standalone rules must come after the phone rules they override');
   const block=css.slice(start);
-  assert.match(block,/\.cce-top-tint\{display:none!important\}/);
+  assert.doesNotMatch(block,/\.cce-top-tint/,'the solid strip stays on in the installed app too: the public home has no sticky header');
+  assert.doesNotMatch(read('index.html'),/content="black-translucent"/,'the page must start below the status bar, or iOS 26+ blurs its top');
   assert.match(block,/html,body\{overflow-x:clip!important\}/,'overflow-x:hidden on html/body would stop sticky from sticking');
   for(const sel of ['.public-nav','.service-header','#globalHeader','#globalHeader.cce-workspace-header','body.member-authenticated #globalHeader.cce-workspace-header'])assert.ok(block.includes(sel),`standalone rule should cover ${sel}`);
   for(const decl of ['position:sticky!important','top:0!important','backdrop-filter:none!important'])assert.ok(block.includes(decl),`standalone rule should set ${decl}`);
@@ -1905,7 +1906,7 @@ test('the Shuwar category is renamed to Bran and Sand is a finance category',()=
 test('Full Livery price is 90 BD/mo everywhere it is advertised, and the electronic Livery booking form carries the stable-damage liability clause in both Arabic and English',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('80 BD'));
-  assert.match(html,/Full Livery<\/div>\s*<div style="font-size:18px;font-weight:700;color:var\(--amber\);margin-top:4px">90 BD\/mo/);
+  assert.match(html,/Full Livery<\/div>\s*<div style="font-size:18px;font-weight:700;color:var\(--gold-ink,#7A5A17\);margin-top:4px">90 BD\/mo/);
   assert.match(html,/<span class="ph-price">90 <span data-i18n="publicCurrency">/);
   assert.match(html,/publicFactLivery">الإيواء الشهري/);
   assert.match(html,/publicLiveryPrice1">إيواء كامل · شهريًا<\/span><b>90 <span data-i18n="publicCurrency">/);
@@ -2476,12 +2477,12 @@ test('v4.68.0 Course Designer role: courses only, and fences turn by dragging th
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261222-4740/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261222-4750/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261222-4740/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261222-4750/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2505,9 +2506,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261222-4740');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261222-4740'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261222-4740" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261222-4750');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261222-4750'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261222-4750" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2515,8 +2516,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261222-4740');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261222-4740'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261222-4750');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261222-4750'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2652,7 +2653,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261222-4740/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261222-4750/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);
@@ -2862,8 +2863,8 @@ test('v4.70.0 horseshoe icon for farrier dates and one SVG icon style on the hor
   const html=read('index.html');
   const icons=read('src/components/icons/icons.js');
   assert.match(icons,/horseshoe:/);
-  const ic=html.indexOf('src/components/icons/icons.js?v=20261222-4740');
-  assert.ok(ic>0&&ic<html.indexOf('app-core.js?v=20261222-4740'),'icons.js loads before app-core.js');
+  const ic=html.indexOf('src/components/icons/icons.js?v=20261222-4750');
+  assert.ok(ic>0&&ic<html.indexOf('app-core.js?v=20261222-4750'),'icons.js loads before app-core.js');
   const core=read('app-core.js');
   assert.doesNotMatch(core,/'🔧'|🔧 \$\{fmt|&#128295;/,'no wrench left for farrier dates');
   assert.doesNotMatch(html,/🔧 Farrier|<span class="nv-ic" aria-hidden="true">🔧/);
@@ -2920,6 +2921,24 @@ test('v4.74.0 public home: navy hero, service tiles, prices and contact',()=>{
   assert.match(css,/\.ph-tabbar\.show\{/);
   assert.match(css,/@media \(min-width:900px\)\{[\s\S]*\.ph-tabbar\{display:none\}/);
   assert.match(js,/window\.phScrollTo=/);
-  const ic=html.indexOf('src/components/public-home/public-home.js?v=20261222-4740');
-  assert.ok(ic>html.indexOf('src/components/icons/icons.js?v=20261222-4740'),'public-home.js loads after icons.js');
+  const ic=html.indexOf('src/components/public-home/public-home.js?v=20261222-4750');
+  assert.ok(ic>html.indexOf('src/components/icons/icons.js?v=20261222-4750'),'public-home.js loads after icons.js');
+});
+
+test('v4.75.0 full review: portals and booking pages are translated, phone fields do not zoom, hidden buttons stay hidden',()=>{
+  const i18n=read('src/components/i18n-dom/i18n-dom.js');
+  for(const id of ['page-owner','page-staff','page-instructor','page-booking','page-training','page-livery','page-lease','page-admin'])
+    assert.match(i18n,new RegExp(`ROOTS = \\[[^\\]]*'${id}'`));
+  const fn=i18n.match(/function arabicHalf\(text\) \{[\s\S]*?\n  \}/)[0];
+  const lead=i18n.match(/const LEAD = .*;/)[0];
+  const arabicHalf=new Function(`${lead}\n${fn}\nreturn arabicHalf;`)();
+  assert.equal(arabicHalf('Full Name — الاسم الكامل *'),'الاسم الكامل *');
+  assert.equal(arabicHalf('Beginner / مبتدئ'),'مبتدئ');
+  assert.equal(arabicHalf('Ahmed Ali'),null);
+  assert.equal(arabicHalf('Blaze — Flame Spirit'),null);
+  const forms=read('src/styles/forms.css');
+  assert.match(forms,/html body :is\(button,\.btn\)\[style\*="display: none"\]\{display:none!important\}/);
+  assert.match(forms,/@media \(max-width:700px\)\{\s*html body :is\(\.form-group[^{]*\{font-size:16px!important\}/);
+  assert.doesNotMatch(read('index.html'),/حجز جديدs/);
+  assert.doesNotMatch(read('live-results.js'),/🥇|🥈|🥉/);
 });
