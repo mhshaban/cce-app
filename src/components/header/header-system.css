@@ -5,6 +5,7 @@
   --cce-header-gold:#d29a32;
   --cce-header-gap:10px;
   --cce-safe-top:env(safe-area-inset-top,0px);
+  --cce-tint-h:0px;
   --cce-safe-bottom:env(safe-area-inset-bottom,0px);
   --cce-header-safe-gap:8px;
   --cce-header-bottom:0px;
@@ -30,6 +31,8 @@
    -webkit-touch-callout limits it to iOS Safari. */
 .cce-top-tint{display:none}
 @supports (-webkit-touch-callout:none){
+  /* The strip covers this much of the page: headers start their content below it */
+  :root{--cce-tint-h:max(11px,env(safe-area-inset-top,0px))}
   .cce-top-tint{
     display:block;
     position:fixed;

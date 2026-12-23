@@ -278,11 +278,14 @@ html:root body #globalHeader#globalHeader .cce-header-user{background:rgba(255,2
 html:root body #globalHeader#globalHeader .cce-header-user :is(strong,b,span){color:#fff!important}
 html:root body #globalHeader#globalHeader .cce-header-user small{color:#E2C27A!important}
 html:root body #globalHeader#globalHeader .alert-bell-badge{border-color:#1A2744!important}
-/* Apps added to the Home Screen before v4.75 keep the old status bar until they are added again:
-   there iOS blurs a little below the status bar, so the logo and buttons start lower. */
-@media (display-mode:standalone) and (max-width:700px){
-  html:root body #globalHeader#globalHeader,html:root body .header.service-header.service-header{padding-top:calc(env(safe-area-inset-top,0px) + 10px + min(12px,env(safe-area-inset-top,0px)))!important}
-  html:root body .ph .ph-nav{height:calc(68px + env(safe-area-inset-top,0px) + min(12px,env(safe-area-inset-top,0px)));padding-top:calc(env(safe-area-inset-top,0px) + min(12px,env(safe-area-inset-top,0px)))}
+/* iPhone and iPad: .cce-top-tint covers the first 11px of the page (or the whole status bar in apps added
+   to the Home Screen before v4.75, where iOS also blurs a little below it). Logo and buttons start under it. */
+@supports (-webkit-touch-callout:none){
+  html:root body #globalHeader#globalHeader,html:root body .header.service-header.service-header,html:root body #page-instructor>.header.header{
+    padding-top:calc(var(--cce-tint-h) + 8px + min(12px,env(safe-area-inset-top,0px)))!important;
+    background-image:linear-gradient(180deg,#1A2744 var(--cce-tint-h),#16213B)!important
+  }
+  html:root body .ph .ph-nav{height:calc(var(--cce-tint-h) + 60px + min(12px,env(safe-area-inset-top,0px)));padding-top:calc(var(--cce-tint-h) + min(12px,env(safe-area-inset-top,0px)))}
 }
 /* Logo first, then the name, buttons at the far end — mirrored in Arabic like the public home */
 html[dir="rtl"]:root body :is(#globalHeader#globalHeader,.header.service-header.service-header){direction:rtl!important}

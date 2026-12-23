@@ -33,6 +33,11 @@
 /* Hero */
 .ph-hero{position:relative;overflow:hidden;color:#fff;padding:0 20px 30px;
   background:radial-gradient(120% 80% at 80% 0%,#25365F 0%,var(--ph-navy2) 45%,var(--ph-navy) 100%)}
+/* iPhone: the hero starts in the flat status bar navy and fades into its own light, so no line shows between them */
+@supports (-webkit-touch-callout:none){
+  .ph-hero{background:linear-gradient(180deg,#1A2744 var(--cce-tint-h),rgba(26,39,68,0) calc(var(--cce-tint-h) + 170px)),
+    radial-gradient(120% 80% at 80% 0%,#25365F 0%,var(--ph-navy2) 45%,var(--ph-navy) 100%)}
+}
 .ph-arc{position:absolute;border:1px solid rgba(201,162,76,.22);border-radius:50%;pointer-events:none}
 .ph-arc-1{width:520px;height:520px;inset-inline-end:-300px;top:140px}
 .ph-arc-2{width:760px;height:760px;inset-inline-end:-420px;top:20px}
