@@ -111,12 +111,12 @@ html body .so-course-shell .so-course-table td.so-course-order{padding-right:8px
 @media (max-width:640px){
 .so-course-overlay.is-open{padding:0}
 .so-course-shell{border-radius:0;height:100vh;height:100dvh}
-.so-course-head{position:relative;flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.so-course-head{background:#1A2744;position:relative;flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px;padding:calc(10px + max(var(--cce-tint-h,0px),env(safe-area-inset-top,0px))) 12px 10px}
 .so-course-head>div:first-child{padding-right:44px}
 .so-course-head h2{font-size:17px}
 .so-course-actions{flex-wrap:nowrap;gap:6px}
 .so-course-actions .btn{flex:1 1 0;min-width:0;padding:8px 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.so-course-actions .btn:last-child{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;flex:none;width:36px;height:36px;padding:0}
+.so-course-actions .btn:last-child{position:absolute;top:calc(10px + max(var(--cce-tint-h,0px),env(safe-area-inset-top,0px)));right:12px;flex:none;width:36px;height:36px;padding:0}
 .so-course-body{padding:10px 10px calc(16px + env(safe-area-inset-bottom));gap:10px}
 .so-course-selection{font-size:13px}
 .so-course-arena{padding:2px}
