@@ -1204,7 +1204,7 @@ async function addIncome(){
   const amt=parseFloat(document.getElementById('inc-amount').value)||0;
   if(!date||!cust||!amt){alert('Fill: Date, Customer, Amount');return;}
   const qty=parseFloat(document.getElementById('inc-qty').value)||1;
-  const total=qty*amt;
+  const total=money3(qty*amt);
   const paid=parseFloat(document.getElementById('inc-paid').value)||0;
   if(!validatePaymentInput(total,paid,'Income'))return;
   const activity=normalizeActivityCategory(document.getElementById('inc-activity').value);
@@ -3001,7 +3001,7 @@ function editIncome(id){
 async function saveIncome(id){
   const qty=parseFloat(document.getElementById('ei-qty').value)||1;
   const amt=parseFloat(document.getElementById('ei-amt').value)||0;
-  const total=qty*amt;const paid=parseFloat(document.getElementById('ei-paid').value)||0;
+  const total=money3(qty*amt);const paid=parseFloat(document.getElementById('ei-paid').value)||0;
   if(!validatePaymentInput(total,paid,'Income'))return;
   const activity=normalizeActivityCategory(document.getElementById('ei-act').value);
   const splitEnabled=isTrainingIncome({activity})&&!!document.getElementById('ei-training-split-enabled')?.checked;
@@ -3208,7 +3208,7 @@ async function confirmTrainingPayment(id){
   const r=income.find(x=>String(x.id)===String(id));if(!r)return;
   const trainer=selectedInstructor('training-payment-instructor');
   if(!trainer){alert('Select an active instructor.');return;}
-  const finalAmount=moneyNum(r.amount_bd);
+  const finalAmount=money3(r.amount_bd);
   try{
     await sbPatch('income',id,{paid_bd:finalAmount,status:'Paid',date:bahrainDateISO(),training_split_enabled:true,instructor_id:trainer.id});
     closeModal();await loadAll();
@@ -3218,7 +3218,7 @@ async function confirmTrainingPayment(id){
 async function markPaid(t,id,amt){
   const rows=(t==='income')?income:expenses;
   const row=rows.find(x=>String(x.id)===String(id));
-  const finalAmount=moneyNum(row?.amount_bd ?? amt);
+  const finalAmount=money3(row?.amount_bd ?? amt);
   if(t==='income'&&row&&isTrainingIncome(row)){openTrainingPaymentModal(id);return;}
   if(t==='expenses'&&row){
     const plan=expenseInstallments(row);
@@ -5325,7 +5325,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261223-4760', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261223-4761', {scope:'./'})
       .then(reg => {
 
         reg.update();
