@@ -335,21 +335,36 @@ function innerTabParent(id){
   for(const [parent,pages] of Object.entries(INNER_TABS)) if(pages.includes(id)) return parent;
   return id;
 }
+// Scrolls a tab row just enough to show its active tab with the row's side margin.
+function keepActiveTabInView(row){
+  const active=row&&row.querySelector('.active');
+  if(!active||!row.offsetParent)return;
+  const box=row.getBoundingClientRect(),tab=active.getBoundingClientRect(),margin=12;
+  if(tab.left<box.left+margin)row.scrollLeft+=tab.left-box.left-margin;
+  else if(tab.right>box.right-margin)row.scrollLeft+=tab.right-box.right+margin;
+}
 function renderInnerTabs(id){
   const parent=innerTabParent(id);
+  const nav=document.getElementById('dashNav');
+  const strip=nav&&nav.querySelector(':scope > .dash-inner-strip');
+  const stripScroll=strip?strip.scrollLeft:0;
+  if(strip)strip.remove();
   const section=document.getElementById('page-'+(id==='dashboard'?'main-dashboard':id));
   if(!section)return;
   section.querySelectorAll(':scope > .inner-tabs').forEach(n=>n.remove());
   const can=typeof window.cceCanOpenDashPage==='function'?window.cceCanOpenDashPage:()=>true;
   const pages=(INNER_TABS[parent]||[]).filter(can);
   if(pages.length<2)return;
+  // v4.76.3: a section with one sub-tab (Show Office, Management) shows its
+  // pages in the strip under the header, like every other section.
+  const inStrip=!!nav&&nav.classList.contains('has-single-sub');
   const bar=document.createElement('div');
-  bar.className='inner-tabs';
+  bar.className=inStrip?'nav nav-subtabs dash-inner-strip':'inner-tabs';
   bar.setAttribute('role','tablist');
   pages.forEach(page=>{
     const b=document.createElement('button');
     b.type='button';
-    b.className='inner-tab'+(page===id?' active':'');
+    b.className=(inStrip?'nav-btn':'inner-tab')+(page===id?' active':'');
     b.setAttribute('role','tab');
     b.setAttribute('aria-selected',page===id?'true':'false');
     const icon=document.querySelector('#nav-'+page+' .nv-ic');
@@ -360,7 +375,9 @@ function renderInnerTabs(id){
     b.onclick=()=>showDashPage(page,document.getElementById('nav-'+parent));
     bar.appendChild(b);
   });
-  section.prepend(bar);
+  if(inStrip){nav.appendChild(bar);bar.scrollLeft=stripScroll;}
+  else section.prepend(bar);
+  keepActiveTabInView(bar);
 }
 function dashGroupForPage(id){
   for(const [group,pages] of Object.entries(DASH_GROUPS)) if(pages.includes(id)) return group;
@@ -379,7 +396,7 @@ function updateDashGroupedNav(id){
     b.classList.toggle('active',b.id==='nav-'+parent);
   });
   // v4.58.0: a group with one sub-tab (Show Office, Management) hides the
-  // sub-nav row, so its inner tabs sit right under the main nav.
+  // sub-nav row; renderInnerTabs() puts its inner tabs there instead.
   const can=typeof window.cceCanOpenDashPage==='function'?window.cceCanOpenDashPage:()=>true;
   const visible=[...document.querySelectorAll('#dashSubNav .nav-btn')].filter(b=>{
     const page=b.id.replace(/^nav-/,'');
@@ -402,6 +419,7 @@ function showDashPage(id, btn) {
   const nb=document.getElementById('nav-'+innerTabParent(id));if(nb)nb.classList.add('active');
   updateDashGroupedNav(id);
   renderInnerTabs(id);
+  keepActiveTabInView(document.getElementById('dashSubNav'));
   if(id==='reports') renderAdvancedReports();
   if(id==='receipts') renderReceipts();
   if(id==='health') renderHorseHealth();
@@ -5325,7 +5343,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261223-4762', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261223-4763', {scope:'./'})
       .then(reg => {
 
         reg.update();
