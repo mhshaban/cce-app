@@ -114,9 +114,9 @@
 <section aria-labelledby="guest-services-title" class="ph-services" id="guest-services">
 <div class="ph-head"><h2 data-i18n="publicChooseExperience" id="guest-services-title">اختر تجربتك</h2><span class="ph-latin">SERVICES</span></div>
 <div class="ph-cards">
-<a class="ph-tile ph-card ph-t-navy" href="#" onclick="event.preventDefault();navigate('training')">
+<a class="ph-tile ph-card ph-card-big ph-t-navy" href="#" onclick="event.preventDefault();navigate('training')">
 <i aria-hidden="true" class="ph-tile-bg" data-ph-ic="cap"></i>
-<div class="ph-card-top"><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="cap"></i><span class="ph-tag" data-i18n="publicMostPopular">الأكثر طلبًا</span></div>
+<div class="ph-card-top"><span class="ph-tag" data-i18n="publicMostPopular">الأكثر طلبًا</span></div>
 <h3 data-i18n="publicTrainingTitle">تدريب ركوب الخيل</h3><p data-i18n="publicTrainingTag">حصص فردية وباقات شهرية</p>
 <div class="ph-rows">
 <div class="ph-row"><span data-i18n="publicTrainingPrice1">حصة واحدة</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
@@ -150,12 +150,12 @@
 </div>
 <span class="ph-go"><span data-i18n="publicRequestLivery">اطلب خدمة إيواء</span><i aria-hidden="true" class="ph-go-arrow" data-ph-ic="back"></i></span>
 </a>
-</div>
 <a class="ph-tile ph-tile-wide ph-t-clay" href="#" onclick="event.preventDefault();navigate('lease')">
 <i aria-hidden="true" class="ph-tile-bg" data-ph-ic="key"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="key"></i>
 <span class="ph-tile-text"><h3 data-i18n="publicLeaseTitle">إيجار طويل الأمد</h3><p data-i18n="publicLeaseTagShort">حصان مخصص لك، السعر حسب الاتفاق</p></span>
 <i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
 </a>
+</div>
 <div class="ph-steps">
 <div class="ph-step"><span class="ph-num ph-latin">01</span><div><b data-i18n="publicStep1Title">اختر الخدمة</b><p data-i18n="publicStep1Text">تدريب، جولة، إيواء، أو إيجار</p></div></div>
 <div class="ph-step"><span class="ph-num ph-latin">02</span><div><b data-i18n="publicStep2Title">حدد الموعد والباقة</b><p data-i18n="publicStep2Text">صباحي أو مسائي</p></div></div>
@@ -168,13 +168,29 @@
 </section>
 </main>
 <section aria-labelledby="public-contact-title" class="ph-contact" id="contact">
-<h2 data-i18n="publicContactTitle" id="public-contact-title">نادي الريف للفروسية</h2>
-<p data-i18n="publicLocationValue">جنوسان · مملكة البحرين</p>
-<div class="ph-contact-links">
-<a class="ph-btn ph-btn-gold ph-btn-md" href="https://wa.me/97332266061" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="message"></i><span data-i18n="publicWhatsApp">واتساب</span><span dir="ltr">+973 3226 6061</span></a>
-<a class="ph-btn ph-btn-ghost ph-btn-md" href="https://www.instagram.com/countryclub__equestrian/" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="instagram"></i><span dir="ltr">@countryclub__equestrian</span></a>
-<a class="ph-btn ph-btn-ghost ph-btn-md" href="https://maps.google.com/?q=26.230785,50.497482" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="pin"></i><span data-i18n="publicOpenMap">فتح الموقع</span></a>
+<span aria-hidden="true" class="ph-arc ph-arc-1"></span><span aria-hidden="true" class="ph-arc ph-arc-2"></span>
+<div class="ph-contact-main">
+<img alt="" class="ph-hero-logo" src="icons/logo-gold.png"/>
+<h2 data-i18n="publicContactTitle" id="public-contact-title"><span class="ph-thin">عندك سؤال؟</span>تواصل <em>معنا</em></h2>
+<div class="ph-links">
+<a class="ph-link ph-link-gold" href="https://wa.me/97332266061" rel="noopener noreferrer" target="_blank">
+<i aria-hidden="true" class="ph-tile-ic" data-ph-ic="message"></i>
+<span class="ph-link-text"><small data-i18n="publicWhatsApp">واتساب</small><b dir="ltr">+973 3226 6061</b></span>
+<i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
+</a>
+<a class="ph-link" href="https://www.instagram.com/countryclub__equestrian/" rel="noopener noreferrer" target="_blank">
+<i aria-hidden="true" class="ph-tile-ic" data-ph-ic="instagram"></i>
+<span class="ph-link-text"><small data-i18n="publicInstagram">إنستغرام</small><b dir="ltr">@countryclub__equestrian</b></span>
+<i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
+</a>
+<a class="ph-link" href="https://maps.google.com/?q=26.230785,50.497482" rel="noopener noreferrer" target="_blank">
+<i aria-hidden="true" class="ph-tile-ic" data-ph-ic="pin"></i>
+<span class="ph-link-text"><small data-i18n="publicLocationShort">خرائط Google</small><b data-i18n="publicLocationValue">جنوسان · مملكة البحرين</b></span>
+<i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
+</a>
 </div>
+</div>
+<a aria-labelledby="ph-tab-home" class="ph-cue ph-cue-up" href="#phTop" onclick="event.preventDefault();phScrollTo('phTop')"><i aria-hidden="true" data-ph-ic="back"></i></a>
 <footer class="ph-footer" data-i18n="publicFooter">نادي الريف للفروسية · البحرين</footer>
 </section>
 <nav aria-label="Quick links" class="ph-tabbar">

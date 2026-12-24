@@ -2960,7 +2960,7 @@ test('income totals and mark-paid amounts are rounded to 3 decimals (v4.76.1)',(
 test('v4.76.4 public home: the navy hero fills the first screen and ends with a scroll cue',()=>{
   const html=read('index.html');
   const css=read('src/components/public-home/public-home.css');
-  const hero=css.match(/\.ph-hero\{[^}]*\}/)[0];
+  const hero=css.match(/\.ph-hero,\.ph-contact\{[^}]*\}/)[0];
   assert.match(hero,/min-height:100vh;min-height:100lvh/);
   assert.match(hero,/100lvh - 100svh/);
   assert.match(html,/aria-labelledby="guest-services-title" class="ph-cue" href="#guest-services"/);
@@ -2975,8 +2975,19 @@ test('v4.77.0 public home: prices sit inside the service cards on one full scree
   assert.equal(cards.length,3);
   for(const card of cards) assert.equal((card.match(/class="ph-row"/g)||[]).length,4);
   for(const key of ['publicTrainingPrice1','publicTourPrice1','publicLiveryPrice1']) assert.equal((html.match(new RegExp('data-i18n="'+key+'"','g'))||[]).length,1,key+' is shown once');
+  assert.match(services,/ph-card ph-card-big ph-t-navy/);
   assert.doesNotMatch(html,/ph-price-card/);
   assert.match(services,/class="ph-cue ph-cue-up" href="#phTop"/);
   assert.match(services,/class="ph-cue" href="#contact"/);
   assert.match(css,/\.ph-services\{[^}]*min-height:100svh/);
+});
+
+test('v4.77.0 public home: contact closes the page as a full screen with three link cards',()=>{
+  const html=read('index.html');
+  const css=read('src/components/public-home/public-home.css');
+  const contact=html.slice(html.indexOf('id="contact"'),html.indexOf('class="ph-tabbar"'));
+  assert.equal((contact.match(/class="ph-link(?: ph-link-gold)?"/g)||[]).length,3);
+  for(const href of ['https://wa.me/97332266061','https://www.instagram.com/countryclub__equestrian/','https://maps.google.com/?q=26.230785,50.497482']) assert.ok(contact.includes('href="'+href+'"'),href);
+  assert.match(contact,/class="ph-cue ph-cue-up" href="#phTop"/);
+  assert.match(css,/\.ph-hero,\.ph-contact\{[^}]*min-height:100lvh/);
 });

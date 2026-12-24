@@ -32,7 +32,7 @@ const CCE_I18N={
     publicBrandName:'Country Club Equestrian',publicLogin:'Login',publicBrandAlt:'نادي الريف للفروسية',publicBookNow:'Book now',publicContactUs:'Contact us',publicCurrency:'BD',
     publicFactTours:'Rides from',publicFactLesson:'Per lesson',publicFactLivery:'Monthly livery',
     publicChooseExperience:'Choose your experience',publicMostPopular:'Most popular',publicLeaseTagShort:'A horse just for you, price by agreement',
-    publicStep1Title:'Pick a service',publicStep1Text:'Lessons, rides, livery or lease',publicStep2Title:'Choose date and package',publicStep2Text:'Morning or evening',publicStep3Title:'Send your request',publicStep3Text:'No account needed, we confirm your booking',
+    publicStep1Title:'Pick a service',publicStep1Text:'Lessons, rides, livery or lease',publicStep2Title:'Pick a date',publicStep2Text:'Morning or evening',publicStep3Title:'Send your request',publicStep3Text:'No account needed, we confirm your booking',
     publicTabHome:'Home',publicTabBook:'Book',publicTabContact:'Contact',
     publicBrowseServices:'Browse guest services',
     publicGuestServicesKicker:'Guest Services',publicChooseBooking:'Choose your booking type',
@@ -45,7 +45,7 @@ const CCE_I18N={
     publicToursTitle:'Horse Riding Tours',publicToursTag:'Recreational and family experiences',
     publicToursDescription:'Recreational riding experiences for individuals and families, with photography options and different durations.',
     publicToursPoint1:'Half-hour or one-hour rides',publicToursPoint2:'Photo session with a ride',publicToursPoint3:'Family package for four rides',
-    publicBookTour:'Book a tour',publicTourPrice1:'Half Hour Ride',publicTourPrice2:'1 Hour Hack Ride',publicTourPrice3:'Photo Session + Ride',publicTourPrice4:'Family Package · 4 rides',
+    publicBookTour:'Book a tour',publicTourPrice1:'Half Hour Ride',publicTourPrice2:'1 Hour Hack Ride',publicTourPrice3:'Photo Session + Ride',publicTourPrice4:'Family Pack · 4 rides',
     publicLiveryTitle:'Horse Livery Services',publicLiveryTag:'Monthly boarding and daily care',
     publicLiveryDescription:'Monthly boarding and daily horse care with full or air-conditioned livery and optional care services.',
     publicLiveryPoint1:'Full Livery or AC Livery',publicLiveryPoint2:'Daily feeding, cleaning, and care',publicLiveryPoint3:'Optional shower and training services',
@@ -59,8 +59,8 @@ const CCE_I18N={
     publicBenefit2Title:'Specialized training',publicBenefit2Text:'Options for beginners and advanced riders',
     publicBenefit3Title:'Selected horses',publicBenefit3Text:'A suitable horse is selected for each service',
     publicBenefit4Title:'Direct booking',publicBenefit4Text:'Send a guest request without signing in',
-    publicContactKicker:'Contact us',publicContactTitle:'Country Club Equestrian',
-    publicLocationValue:'Janusan · Kingdom of Bahrain',publicWhatsApp:'WhatsApp',publicInstagram:'Instagram',publicOpenMap:'Open location',publicLocationShort:'Google Maps',
+    publicContactTitle:'<span class="ph-thin">Any questions?</span>Talk <em>to us</em>',
+    publicLocationValue:'Janusan · Kingdom of Bahrain',publicWhatsApp:'WhatsApp',publicInstagram:'Instagram',publicLocationShort:'Google Maps',
     publicFooter:'Country Club Equestrian · Bahrain'
   },
   ar:{
@@ -112,8 +112,8 @@ const CCE_I18N={
     publicBenefit2Title:'تدريب متخصص',publicBenefit2Text:'خيارات تدريب للمبتدئ والمتقدم',
     publicBenefit3Title:'خيول مختارة',publicBenefit3Text:'اختيار الخيل المناسب حسب الخدمة',
     publicBenefit4Title:'حجز مباشر',publicBenefit4Text:'أرسل طلبك كزائر دون تسجيل دخول',
-    publicContactKicker:'تواصل معنا',publicContactTitle:'نادي الريف للفروسية',
-    publicLocationValue:'جنوسان · مملكة البحرين',publicWhatsApp:'واتساب',publicInstagram:'إنستغرام',publicOpenMap:'فتح الموقع',publicLocationShort:'خرائط Google',
+    publicContactTitle:'<span class="ph-thin">عندك سؤال؟</span>تواصل <em>معنا</em>',
+    publicLocationValue:'جنوسان · مملكة البحرين',publicWhatsApp:'واتساب',publicInstagram:'إنستغرام',publicLocationShort:'خرائط Google',
     publicFooter:'نادي الريف للفروسية · البحرين'
   }
 }
