@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <!-- PWA -->
 <link href="manifest.json" id="cceManifestLink" rel="manifest"/>
-<script src="app-bootstrap.js?v=20261224-4764"></script>
+<script src="app-bootstrap.js?v=20261224-4770"></script>
 <meta content="light" name="color-scheme"/>
 <meta content="#1A2744" name="theme-color"/>
 <meta content="Country Club Equestrian — horse ride bookings, training packages, and livery services in Bahrain. يدعم الموقع اللغة العربية بشكل كامل." name="description"/>
@@ -24,21 +24,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <title>Country Club Equestrian | نادي الريف للفروسية</title>
-<link href="app-core.css?v=20261224-4764" rel="stylesheet"/>
-<link href="member-portal.css?v=20261224-4764" rel="stylesheet"/>
-<link href="show-office.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/styles/design-system.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/modules/paddocks/paddock-board.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/modules/feed/bran-stock.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/modules/health/movement-log.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/components/header/header-system.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/components/table-cards/table-cards.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/components/dialogs/dialogs.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/styles/theme.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/styles/phone-layout.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/styles/unify.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/styles/forms.css?v=20261224-4764" rel="stylesheet"/>
-<link href="src/components/public-home/public-home.css?v=20261224-4764" rel="stylesheet"/>
+<link href="app-core.css?v=20261224-4770" rel="stylesheet"/>
+<link href="member-portal.css?v=20261224-4770" rel="stylesheet"/>
+<link href="show-office.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/styles/design-system.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/modules/paddocks/paddock-board.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/modules/feed/bran-stock.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/modules/health/movement-log.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/components/header/header-system.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/components/table-cards/table-cards.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/components/dialogs/dialogs.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/styles/theme.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/styles/phone-layout.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/styles/unify.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/styles/forms.css?v=20261224-4770" rel="stylesheet"/>
+<link href="src/components/public-home/public-home.css?v=20261224-4770" rel="stylesheet"/>
 </head>
 <body class="page-home">
 <div aria-hidden="true" class="cce-top-tint"></div>
@@ -111,25 +111,44 @@
 </div>
 </section>
 <main class="ph-main">
-<section aria-labelledby="guest-services-title" id="guest-services">
+<section aria-labelledby="guest-services-title" class="ph-services" id="guest-services">
 <div class="ph-head"><h2 data-i18n="publicChooseExperience" id="guest-services-title">اختر تجربتك</h2><span class="ph-latin">SERVICES</span></div>
-<div class="ph-tiles">
-<a class="ph-tile ph-tile-big ph-t-navy" href="#" onclick="event.preventDefault();navigate('training')">
+<div class="ph-cards">
+<a class="ph-tile ph-card ph-card-big ph-t-navy" href="#" onclick="event.preventDefault();navigate('training')">
 <i aria-hidden="true" class="ph-tile-bg" data-ph-ic="cap"></i>
-<span class="ph-tag" data-i18n="publicMostPopular">الأكثر طلبًا</span>
-<h3 data-i18n="publicTrainingTitle">تدريب ركوب الخيل</h3>
-<p data-i18n="publicTrainingDescription">حصص للمبتدئين والمتقدمين، صباحًا ومساءً.</p>
-<span class="ph-go"><span data-i18n="publicBookTraining">احجز تدريبًا</span><span class="ph-go-price">· <span data-i18n="publicFrom">من</span> 10 <span data-i18n="publicCurrency">د.ب</span></span><i aria-hidden="true" class="ph-go-arrow" data-ph-ic="back"></i></span>
+<div class="ph-card-top"><span class="ph-tag" data-i18n="publicMostPopular">الأكثر طلبًا</span></div>
+<h3 data-i18n="publicTrainingTitle">تدريب ركوب الخيل</h3><p data-i18n="publicTrainingTag">حصص فردية وباقات شهرية</p>
+<div class="ph-rows">
+<div class="ph-row"><span data-i18n="publicTrainingPrice1">حصة واحدة</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTrainingPrice2">باقة البداية · 4 حصص</span><b>35 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTrainingPrice3">الباقة المتقدمة · 8 حصص</span><b>70 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTrainingPrice4">الباقة الاحترافية · 12 حصة</span><b>100 <span data-i18n="publicCurrency">د.ب</span></b></div>
+</div>
+<span class="ph-go"><span data-i18n="publicBookTraining">احجز تدريبًا</span><i aria-hidden="true" class="ph-go-arrow" data-ph-ic="back"></i></span>
 </a>
-<a class="ph-tile ph-t-gold" href="#" onclick="event.preventDefault();navigate('booking')">
-<span class="ph-price">5 <span data-i18n="publicCurrency">د.ب</span></span>
-<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="horse"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="horse"></i>
+<a class="ph-tile ph-card ph-t-gold" href="#" onclick="event.preventDefault();navigate('booking')">
+<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="horse"></i>
+<div class="ph-card-top"><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="horse"></i></div>
 <h3 data-i18n="publicToursTitle">جولات ركوب الخيل</h3><p data-i18n="publicToursTag">جولات ترفيهية وتجارب عائلية</p>
+<div class="ph-rows">
+<div class="ph-row"><span data-i18n="publicTourPrice1">جولة نصف ساعة</span><b>5 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTourPrice2">جولة لمدة ساعة</span><b>7 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTourPrice3">جلسة تصوير مع ركوب</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicTourPrice4">باقة عائلية · 4 جولات</span><b>22 <span data-i18n="publicCurrency">د.ب</span></b></div>
+</div>
+<span class="ph-go"><span data-i18n="publicBookTour">احجز جولة</span><i aria-hidden="true" class="ph-go-arrow" data-ph-ic="back"></i></span>
 </a>
-<a class="ph-tile ph-t-green" href="#" onclick="event.preventDefault();navigate('livery')">
-<span class="ph-price">90 <span data-i18n="publicCurrency">د.ب</span></span>
-<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="home"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="home"></i>
+<a class="ph-tile ph-card ph-t-green" href="#" onclick="event.preventDefault();navigate('livery')">
+<i aria-hidden="true" class="ph-tile-bg" data-ph-ic="home"></i>
+<div class="ph-card-top"><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="home"></i></div>
 <h3 data-i18n="publicLiveryTitle">خدمات إيواء الخيل</h3><p data-i18n="publicLiveryTag">إيواء شهري ورعاية يومية</p>
+<div class="ph-rows">
+<div class="ph-row"><span data-i18n="publicLiveryPrice1">إيواء كامل · شهريًا</span><b>90 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicLiveryPrice2">إيواء مكيف · شهريًا</span><b>150 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicLiveryPrice3">استحمام أو تنظيف</span><b>3 <span data-i18n="publicCurrency">د.ب</span></b></div>
+<div class="ph-row"><span data-i18n="publicLiveryPrice4">استحمام VIP</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
+</div>
+<span class="ph-go"><span data-i18n="publicRequestLivery">اطلب خدمة إيواء</span><i aria-hidden="true" class="ph-go-arrow" data-ph-ic="back"></i></span>
 </a>
 <a class="ph-tile ph-tile-wide ph-t-clay" href="#" onclick="event.preventDefault();navigate('lease')">
 <i aria-hidden="true" class="ph-tile-bg" data-ph-ic="key"></i><i aria-hidden="true" class="ph-tile-ic" data-ph-ic="key"></i>
@@ -137,52 +156,45 @@
 <i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
 </a>
 </div>
-</section>
-<section aria-label="How to book" class="ph-steps">
+<div class="ph-steps">
 <div class="ph-step"><span class="ph-num ph-latin">01</span><div><b data-i18n="publicStep1Title">اختر الخدمة</b><p data-i18n="publicStep1Text">تدريب، جولة، إيواء، أو إيجار</p></div></div>
 <div class="ph-step"><span class="ph-num ph-latin">02</span><div><b data-i18n="publicStep2Title">حدد الموعد والباقة</b><p data-i18n="publicStep2Text">صباحي أو مسائي</p></div></div>
 <div class="ph-step"><span class="ph-num ph-latin">03</span><div><b data-i18n="publicStep3Title">أرسل الطلب</b><p data-i18n="publicStep3Text">بدون إنشاء حساب، ونؤكد لك الحجز</p></div></div>
-</section>
-<section aria-labelledby="ph-prices-title" class="ph-prices" id="prices">
-<div class="ph-head"><h2 data-i18n="publicPricesTitle" id="ph-prices-title">الأسعار</h2><span class="ph-latin">PRICES</span></div>
-<div class="ph-price-grid">
-<div class="ph-price-card"><h3><i aria-hidden="true" data-ph-ic="cap"></i><span data-i18n="publicTrainingTitle">تدريب ركوب الخيل</span></h3>
-<div class="ph-row"><span data-i18n="publicTrainingPrice1">حصة واحدة</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicTrainingPrice2">باقة البداية · 4 حصص</span><b>35 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicTrainingPrice3">الباقة المتقدمة · 8 حصص</span><b>70 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicTrainingPrice4">الباقة الاحترافية · 12 حصة</span><b>100 <span data-i18n="publicCurrency">د.ب</span></b></div>
 </div>
-<div class="ph-price-card"><h3><i aria-hidden="true" data-ph-ic="horse"></i><span data-i18n="publicToursTitle">جولات ركوب الخيل</span></h3>
-<div class="ph-row"><span data-i18n="publicTourPrice1">جولة نصف ساعة</span><b>5 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicTourPrice2">جولة لمدة ساعة</span><b>7 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicTourPrice3">جلسة تصوير مع ركوب</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicTourPrice4">باقة عائلية · 4 جولات</span><b>22 <span data-i18n="publicCurrency">د.ب</span></b></div>
-</div>
-<div class="ph-price-card"><h3><i aria-hidden="true" data-ph-ic="home"></i><span data-i18n="publicLiveryTitle">خدمات إيواء الخيل</span></h3>
-<div class="ph-row"><span data-i18n="publicLiveryPrice1">إيواء كامل · شهريًا</span><b>90 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicLiveryPrice2">إيواء مكيف · شهريًا</span><b>150 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicLiveryPrice3">استحمام أو تنظيف</span><b>3 <span data-i18n="publicCurrency">د.ب</span></b></div>
-<div class="ph-row"><span data-i18n="publicLiveryPrice4">استحمام VIP</span><b>10 <span data-i18n="publicCurrency">د.ب</span></b></div>
-</div>
-<div class="ph-price-card"><h3><i aria-hidden="true" data-ph-ic="key"></i><span data-i18n="publicLeaseTitle">إيجار طويل الأمد</span></h3>
-<p class="ph-note" data-i18n="publicLeasePricingNote">يُتفق على السعر بشكل فردي لكل عقد إيجار — تواصل معنا للمناقشة.</p>
-<a class="ph-btn ph-btn-navy ph-btn-md" data-i18n="publicBookLease" href="#" onclick="event.preventDefault();navigate('lease')">اطلب إيجار</a>
-</div>
+<div class="ph-cues">
+<a aria-labelledby="ph-tab-home" class="ph-cue ph-cue-up" href="#phTop" onclick="event.preventDefault();phScrollTo('phTop')"><i aria-hidden="true" data-ph-ic="back"></i></a>
+<a aria-labelledby="public-contact-title" class="ph-cue" href="#contact" onclick="event.preventDefault();phScrollTo('contact')"><i aria-hidden="true" data-ph-ic="back"></i></a>
 </div>
 </section>
 </main>
 <section aria-labelledby="public-contact-title" class="ph-contact" id="contact">
-<h2 data-i18n="publicContactTitle" id="public-contact-title">نادي الريف للفروسية</h2>
-<p data-i18n="publicLocationValue">جنوسان · مملكة البحرين</p>
-<div class="ph-contact-links">
-<a class="ph-btn ph-btn-gold ph-btn-md" href="https://wa.me/97332266061" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="message"></i><span data-i18n="publicWhatsApp">واتساب</span><span dir="ltr">+973 3226 6061</span></a>
-<a class="ph-btn ph-btn-ghost ph-btn-md" href="https://www.instagram.com/countryclub__equestrian/" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="instagram"></i><span dir="ltr">@countryclub__equestrian</span></a>
-<a class="ph-btn ph-btn-ghost ph-btn-md" href="https://maps.google.com/?q=26.230785,50.497482" rel="noopener noreferrer" target="_blank"><i aria-hidden="true" data-ph-ic="pin"></i><span data-i18n="publicOpenMap">فتح الموقع</span></a>
+<span aria-hidden="true" class="ph-arc ph-arc-1"></span><span aria-hidden="true" class="ph-arc ph-arc-2"></span>
+<div class="ph-contact-main">
+<img alt="" class="ph-hero-logo" src="icons/logo-gold.png"/>
+<h2 data-i18n="publicContactTitle" id="public-contact-title"><span class="ph-thin">عندك سؤال؟</span>تواصل <em>معنا</em></h2>
+<div class="ph-links">
+<a class="ph-link ph-link-gold" href="https://wa.me/97332266061" rel="noopener noreferrer" target="_blank">
+<i aria-hidden="true" class="ph-tile-ic" data-ph-ic="message"></i>
+<span class="ph-link-text"><small data-i18n="publicWhatsApp">واتساب</small><b dir="ltr">+973 3226 6061</b></span>
+<i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
+</a>
+<a class="ph-link" href="https://www.instagram.com/countryclub__equestrian/" rel="noopener noreferrer" target="_blank">
+<i aria-hidden="true" class="ph-tile-ic" data-ph-ic="instagram"></i>
+<span class="ph-link-text"><small data-i18n="publicInstagram">إنستغرام</small><b dir="ltr">@countryclub__equestrian</b></span>
+<i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
+</a>
+<a class="ph-link" href="https://maps.google.com/?q=26.230785,50.497482" rel="noopener noreferrer" target="_blank">
+<i aria-hidden="true" class="ph-tile-ic" data-ph-ic="pin"></i>
+<span class="ph-link-text"><small data-i18n="publicLocationShort">خرائط Google</small><b data-i18n="publicLocationValue">جنوسان · مملكة البحرين</b></span>
+<i aria-hidden="true" class="ph-tile-arrow" data-ph-ic="back"></i>
+</a>
 </div>
+</div>
+<a aria-labelledby="ph-tab-home" class="ph-cue ph-cue-up" href="#phTop" onclick="event.preventDefault();phScrollTo('phTop')"><i aria-hidden="true" data-ph-ic="back"></i></a>
 <footer class="ph-footer" data-i18n="publicFooter">نادي الريف للفروسية · البحرين</footer>
 </section>
 <nav aria-label="Quick links" class="ph-tabbar">
-<a class="on" href="#phTop" onclick="event.preventDefault();phScrollTo('phTop')"><i aria-hidden="true" data-ph-ic="home"></i><span data-i18n="publicTabHome">الرئيسية</span></a>
+<a class="on" href="#phTop" onclick="event.preventDefault();phScrollTo('phTop')"><i aria-hidden="true" data-ph-ic="home"></i><span data-i18n="publicTabHome" id="ph-tab-home">الرئيسية</span></a>
 <a href="#guest-services" onclick="event.preventDefault();phScrollTo('guest-services')"><i aria-hidden="true" data-ph-ic="calendar"></i><span data-i18n="publicTabBook">احجز</span></a>
 <a href="#contact" onclick="event.preventDefault();phScrollTo('contact')"><i aria-hidden="true" data-ph-ic="phone"></i><span data-i18n="publicTabContact">تواصل</span></a>
 </nav>
@@ -1371,43 +1383,43 @@
 <div class="modal-overlay hidden" id="modalOverlay" onclick="if(event.target===this)closeModal()">
 <div class="modal"><div class="modal-title"><span id="modalTitle">Edit</span><button class="modal-close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div>
 </div>
-<script src="src/components/icons/icons.js?v=20261224-4764"></script>
-<script src="src/components/public-home/public-home.js?v=20261224-4764"></script>
-<script src="src/components/dialogs/dialogs.js?v=20261224-4764"></script>
-<script src="src/components/i18n-dom/i18n-dom.js?v=20261224-4764"></script>
-<script src="src/core/events.js?v=20261224-4764"></script>
-<script src="src/core/config.js?v=20261224-4764"></script>
-<script src="src/core/store.js?v=20261224-4764"></script>
-<script src="src/services/supabase-runtime.js?v=20261224-4764"></script>
-<script src="src/services/backup-runtime.js?v=20261224-4764"></script>
-<script src="src/modules/show-office/competition-service.js?v=20261224-4764"></script>
-<script src="src/modules/show-office/class-service.js?v=20261224-4764"></script>
-<script src="src/modules/show-office/entry-service.js?v=20261224-4764"></script>
-<script src="src/modules/show-office/judging-service.js?v=20261224-4764"></script>
-<script src="src/modules/show-office/scoring-forms.js?v=20261224-4764"></script>
-<script src="src/modules/show-office/course-designer.js?v=20261224-4764"></script>
-<script src="src/modules/show-office/show-office-module-service.js?v=20261224-4764"></script>
-<script src="src/modules/horses/horse-service.js?v=20261224-4764"></script>
-<script src="src/modules/health/health-service.js?v=20261224-4764"></script>
-<script src="src/modules/timeline/timeline-service.js?v=20261224-4764"></script>
-<script src="src/modules/horses/profile/overview-panel.js?v=20261224-4764"></script>
-<script src="src/modules/horses/profile/medical-panel.js?v=20261224-4764"></script>
-<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261224-4764"></script>
-<script src="src/modules/horses/profile/care-panel.js?v=20261224-4764"></script>
-<script src="src/modules/horses/profile/timeline-panel.js?v=20261224-4764"></script>
-<script src="src/modules/horses/profile/profile-shell.js?v=20261224-4764"></script>
-<script src="src/modules/health/movement-log.js?v=20261224-4764"></script>
-<script src="src/modules/paddocks/paddock-board.js?v=20261224-4764"></script>
-<script src="src/modules/feed/bran-stock.js?v=20261224-4764"></script>
-<script src="app-core.js?v=20261224-4764"></script>
-<script src="src/modules/finance/reports-tools.js?v=20261224-4764"></script>
-<script src="app-branding.js?v=20261224-4764"></script>
-<script src="show-office.js?v=20261224-4764"></script>
-<script src="judge-panel.js?v=20261224-4764"></script>
-<script src="live-results.js?v=20261224-4764"></script>
-<script src="horse-health.js?v=20261224-4764"></script>
-<script src="member-portal.js?v=20261224-4764"></script>
-<script src="src/components/header/header-system.js?v=20261224-4764"></script>
-<script src="src/components/table-cards/table-cards.js?v=20261224-4764"></script>
+<script src="src/components/icons/icons.js?v=20261224-4770"></script>
+<script src="src/components/public-home/public-home.js?v=20261224-4770"></script>
+<script src="src/components/dialogs/dialogs.js?v=20261224-4770"></script>
+<script src="src/components/i18n-dom/i18n-dom.js?v=20261224-4770"></script>
+<script src="src/core/events.js?v=20261224-4770"></script>
+<script src="src/core/config.js?v=20261224-4770"></script>
+<script src="src/core/store.js?v=20261224-4770"></script>
+<script src="src/services/supabase-runtime.js?v=20261224-4770"></script>
+<script src="src/services/backup-runtime.js?v=20261224-4770"></script>
+<script src="src/modules/show-office/competition-service.js?v=20261224-4770"></script>
+<script src="src/modules/show-office/class-service.js?v=20261224-4770"></script>
+<script src="src/modules/show-office/entry-service.js?v=20261224-4770"></script>
+<script src="src/modules/show-office/judging-service.js?v=20261224-4770"></script>
+<script src="src/modules/show-office/scoring-forms.js?v=20261224-4770"></script>
+<script src="src/modules/show-office/course-designer.js?v=20261224-4770"></script>
+<script src="src/modules/show-office/show-office-module-service.js?v=20261224-4770"></script>
+<script src="src/modules/horses/horse-service.js?v=20261224-4770"></script>
+<script src="src/modules/health/health-service.js?v=20261224-4770"></script>
+<script src="src/modules/timeline/timeline-service.js?v=20261224-4770"></script>
+<script src="src/modules/horses/profile/overview-panel.js?v=20261224-4770"></script>
+<script src="src/modules/horses/profile/medical-panel.js?v=20261224-4770"></script>
+<script src="src/modules/horses/profile/vaccinations-panel.js?v=20261224-4770"></script>
+<script src="src/modules/horses/profile/care-panel.js?v=20261224-4770"></script>
+<script src="src/modules/horses/profile/timeline-panel.js?v=20261224-4770"></script>
+<script src="src/modules/horses/profile/profile-shell.js?v=20261224-4770"></script>
+<script src="src/modules/health/movement-log.js?v=20261224-4770"></script>
+<script src="src/modules/paddocks/paddock-board.js?v=20261224-4770"></script>
+<script src="src/modules/feed/bran-stock.js?v=20261224-4770"></script>
+<script src="app-core.js?v=20261224-4770"></script>
+<script src="src/modules/finance/reports-tools.js?v=20261224-4770"></script>
+<script src="app-branding.js?v=20261224-4770"></script>
+<script src="show-office.js?v=20261224-4770"></script>
+<script src="judge-panel.js?v=20261224-4770"></script>
+<script src="live-results.js?v=20261224-4770"></script>
+<script src="horse-health.js?v=20261224-4770"></script>
+<script src="member-portal.js?v=20261224-4770"></script>
+<script src="src/components/header/header-system.js?v=20261224-4770"></script>
+<script src="src/components/table-cards/table-cards.js?v=20261224-4770"></script>
 </body>
 </html>

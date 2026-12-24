@@ -16,7 +16,7 @@
     var el=document.getElementById(id);
     if(!el)return;
     if(id==='phTop')window.scrollTo({top:0,behavior:'smooth'});
-    else el.scrollIntoView({behavior:'smooth',block:'start'});
+    else window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY,behavior:'smooth'});
     setTab(id);
   };
   function onScroll(){
