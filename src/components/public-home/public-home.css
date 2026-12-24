@@ -31,7 +31,11 @@
 :root body .ph .ph-btn-navy{background:var(--ph-navy2)!important;color:#fff!important}
 
 /* Hero */
-.ph-hero{position:relative;overflow:hidden;color:#fff;padding:0 20px 30px;
+/* Fills the first screen, so the cream starts only on scroll. On phones the
+   navy also covers the strip behind the browser toolbar (100lvh) while the
+   content stays in the part that is always visible (100svh). */
+.ph-hero{position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;box-sizing:border-box;
+  min-height:100vh;min-height:100lvh;padding:0 20px 14px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px) + 100lvh - 100svh);
   background:radial-gradient(120% 80% at 80% 0%,#25365F 0%,var(--ph-navy2) 45%,var(--ph-navy) 100%)}
 /* iPhone: the hero starts in the flat status bar navy and fades into its own light, so no line shows between them */
 @supports (-webkit-touch-callout:none){
@@ -41,27 +45,32 @@
 .ph-arc{position:absolute;border:1px solid rgba(201,162,76,.22);border-radius:50%;pointer-events:none}
 .ph-arc-1{width:520px;height:520px;inset-inline-end:-300px;top:140px}
 .ph-arc-2{width:760px;height:760px;inset-inline-end:-420px;top:20px}
-.ph-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;height:calc(68px + env(safe-area-inset-top,0px));max-width:1132px;margin:0 auto;padding-top:env(safe-area-inset-top,0px)}
+.ph-nav{flex:none;width:100%;box-sizing:border-box;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;height:calc(68px + env(safe-area-inset-top,0px));max-width:1132px;margin:0 auto;padding-top:env(safe-area-inset-top,0px)}
 .ph-brand{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden;color:#fff;text-decoration:none}
 .ph-brand img{width:40px;height:40px;object-fit:contain;flex:none}
 .ph-brand>span{min-width:0}
 .ph-brand strong{display:block;font-size:15px;font-weight:800;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph-brand small{display:block;font-size:11px;font-weight:600;color:var(--ph-gold2);white-space:nowrap}
 .ph-nav-actions{display:flex;gap:8px;flex:none}
-.ph-hero-inner{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding-top:22px;text-align:center}
+.ph-hero-inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;width:100%;max-width:1180px;margin:0 auto;text-align:center}
+.ph-hero-main{margin:auto 0;padding:14px 0 24px}
 .ph-hero-logo{display:block;width:96px;margin:0 auto 14px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35))}
 .ph-eyebrow{font-size:11px;letter-spacing:3px;color:var(--ph-gold2);direction:ltr}
 .ph-hero h1{font-size:44px;line-height:1.2;font-weight:900;margin:14px 0 12px;letter-spacing:-.3px;color:#fff}
 .ph-hero h1 .ph-thin{display:block;font-weight:300;color:rgba(255,255,255,.9)}
 .ph-hero h1 em{font-style:normal;color:var(--ph-gold);background:linear-gradient(180deg,#F0D592,#C9A24C);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.ph-lead{font-size:15px;line-height:1.8;color:rgba(255,255,255,.74);max-width:480px;margin:0 auto}
+.ph-lead{font-size:15px;line-height:1.8;color:rgba(255,255,255,.74);max-width:480px;margin:0 auto;text-wrap:balance}
 .ph-ctas{display:flex;gap:10px;justify-content:center;margin-top:24px}
-.ph-facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px;margin:30px auto 0;border-top:1px solid rgba(226,194,122,.25)}
+.ph-facts{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:640px;margin:0 auto;border-top:1px solid rgba(226,194,122,.25)}
 .ph-fact{padding:14px 4px 4px}
 .ph-fact+.ph-fact{border-inline-start:1px solid rgba(226,194,122,.25)}
 .ph-fact b{display:flex;align-items:baseline;justify-content:center;gap:4px;font-size:22px;font-weight:900;color:#fff}
 .ph-fact b i{font-style:normal;font-size:13px;font-weight:800;color:var(--ph-gold2)}
 .ph-fact span{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.62)}
+/* Scroll cue: line arrow to the services */
+.ph-cue{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:14px auto 0;border:1px solid rgba(226,194,122,.4);border-radius:999px;color:var(--ph-gold2);transition:background-color .15s ease}
+.ph-cue:hover{background:rgba(226,194,122,.12)}
+.ph-cue svg{width:18px;height:18px;transform:rotate(-90deg)}
 
 /* Main */
 .ph-main{max-width:1180px;margin:0 auto;padding:30px 16px 40px}
@@ -151,7 +160,7 @@
   .ph-tabbar a{padding:0 14px}
 }
 @media (min-width:900px){
-  .ph-hero{padding-bottom:50px}
+  .ph-hero{padding-bottom:22px}
   .ph-hero h1{font-size:68px}
   .ph-lead{font-size:17px}
   .ph-hero-logo{width:110px}
@@ -174,6 +183,27 @@
   .ph-contact{padding:44px 24px 40px}
   .ph-contact h2{font-size:28px}
   .ph-tabbar{display:none}
+}
+/* Short windows: a smaller logo and headline keep the whole hero in view */
+@media (max-width:899px) and (max-height:690px){
+  .ph-hero-logo{width:84px;margin-bottom:10px}
+  .ph-hero-main{padding:8px 0 20px}
+}
+@media (max-width:899px) and (max-height:600px){
+  .ph-hero-logo{width:60px}
+  .ph-hero h1{font-size:36px;margin:8px 0}
+  .ph-ctas{margin-top:16px}
+}
+@media (min-width:900px) and (max-height:780px){
+  .ph-hero-logo{width:84px}
+  .ph-hero h1{font-size:56px}
+  .ph-hero-main{padding:8px 0 20px}
+}
+@media (min-width:900px) and (max-height:690px){
+  .ph-hero-logo{width:64px;margin-bottom:8px}
+  .ph-hero h1{font-size:44px;margin:8px 0}
+  .ph-ctas{margin-top:16px}
+  .ph-fact b{font-size:24px}
 }
 [dir="ltr"] .ph-head .ph-latin{display:none}
 :root body .ph [dir="ltr"]{direction:ltr!important;unicode-bidi:isolate!important}
