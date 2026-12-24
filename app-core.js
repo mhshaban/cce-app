@@ -355,7 +355,7 @@ function renderInnerTabs(id){
   const can=typeof window.cceCanOpenDashPage==='function'?window.cceCanOpenDashPage:()=>true;
   const pages=(INNER_TABS[parent]||[]).filter(can);
   if(pages.length<2)return;
-  // v4.76.3: a section with one sub-tab (Show Office, Management) shows its
+  // v4.76.4: a section with one sub-tab (Show Office, Management) shows its
   // pages in the strip under the header, like every other section.
   const inStrip=!!nav&&nav.classList.contains('has-single-sub');
   const bar=document.createElement('div');
@@ -5343,7 +5343,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261223-4763', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261224-4764', {scope:'./'})
       .then(reg => {
 
         reg.update();
