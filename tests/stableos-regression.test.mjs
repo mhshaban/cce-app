@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.76.4 cache key',()=>{
+test('all app assets use the v4.77.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.76.4 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261224-4764/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261224-4764/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261224-4764/);
-  assert.equal(read('VERSION.txt').trim(),'4.76.4');
+  assert.ok((html.match(/20261224-4770/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261224-4770/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261224-4770/);
+  assert.equal(read('VERSION.txt').trim(),'4.77.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261224-4764"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261224-4764" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261224-4770"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261224-4770" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -1912,7 +1912,6 @@ test('Full Livery price is 90 BD/mo everywhere it is advertised, and the electro
   const html=read('index.html');
   assert.ok(!html.includes('80 BD'));
   assert.match(html,/Full Livery<\/div>\s*<div style="font-size:18px;font-weight:700;color:var\(--gold-ink,#7A5A17\);margin-top:4px">90 BD\/mo/);
-  assert.match(html,/<span class="ph-price">90 <span data-i18n="publicCurrency">/);
   assert.match(html,/publicFactLivery">الإيواء الشهري/);
   assert.match(html,/publicLiveryPrice1">إيواء كامل · شهريًا<\/span><b>90 <span data-i18n="publicCurrency">/);
   assert.match(html,/في حال تسبب الخيل أو صاحبه بأي تلف أو أضرار في مرافق الإسطبل، يتحمل مالك الخيل كامل تكاليف الإصلاح\./);
@@ -2482,12 +2481,12 @@ test('v4.68.0 Course Designer role: courses only, and fences turn by dragging th
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261224-4764/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261224-4770/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261224-4764/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261224-4770/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2511,9 +2510,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261224-4764');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261224-4764'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261224-4764" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261224-4770');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261224-4770'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261224-4770" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2521,8 +2520,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261224-4764');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261224-4764'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261224-4770');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261224-4770'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2660,7 +2659,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261224-4764/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261224-4770/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);
@@ -2870,8 +2869,8 @@ test('v4.70.0 horseshoe icon for farrier dates and one SVG icon style on the hor
   const html=read('index.html');
   const icons=read('src/components/icons/icons.js');
   assert.match(icons,/horseshoe:/);
-  const ic=html.indexOf('src/components/icons/icons.js?v=20261224-4764');
-  assert.ok(ic>0&&ic<html.indexOf('app-core.js?v=20261224-4764'),'icons.js loads before app-core.js');
+  const ic=html.indexOf('src/components/icons/icons.js?v=20261224-4770');
+  assert.ok(ic>0&&ic<html.indexOf('app-core.js?v=20261224-4770'),'icons.js loads before app-core.js');
   const core=read('app-core.js');
   assert.doesNotMatch(core,/'🔧'|🔧 \$\{fmt|&#128295;/,'no wrench left for farrier dates');
   assert.doesNotMatch(html,/🔧 Farrier|<span class="nv-ic" aria-hidden="true">🔧/);
@@ -2918,18 +2917,18 @@ test('v4.74.0 public home: navy hero, service tiles, prices and contact',()=>{
   const js=read('src/components/public-home/public-home.js');
   const home=html.slice(html.indexOf('id="page-home"'),html.indexOf('BOOKING PAGE'));
   assert.match(home,/class="public-home ph"/);
-  for(const id of ['publicLangBtn','publicMemberButton','guest-services','prices','contact']) assert.match(home,new RegExp('id="'+id+'"'));
+  for(const id of ['publicLangBtn','publicMemberButton','guest-services','contact']) assert.match(home,new RegExp('id="'+id+'"'));
   for(const page of ['training','booking','livery','lease']) assert.match(home,new RegExp("navigate\\('"+page+"'\\)"));
   assert.match(home,/https:\/\/wa\.me\/97332266061/);
   assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(home),'no emoji on the public home');
-  for(const key of ['publicChooseExperience','publicPricesTitle','publicFactTours','publicStep1Title','publicTabContact','publicCurrency','publicLogin','publicBrandAlt']){
+  for(const key of ['publicChooseExperience','publicFactTours','publicStep1Title','publicTabContact','publicCurrency','publicLogin','publicBrandAlt']){
     assert.equal((core.match(new RegExp(key+':','g'))||[]).length,2,key+' has EN and AR');
   }
   assert.match(css,/\.ph-tabbar\.show\{/);
   assert.match(css,/@media \(min-width:900px\)\{[\s\S]*\.ph-tabbar\{display:none\}/);
   assert.match(js,/window\.phScrollTo=/);
-  const ic=html.indexOf('src/components/public-home/public-home.js?v=20261224-4764');
-  assert.ok(ic>html.indexOf('src/components/icons/icons.js?v=20261224-4764'),'public-home.js loads after icons.js');
+  const ic=html.indexOf('src/components/public-home/public-home.js?v=20261224-4770');
+  assert.ok(ic>html.indexOf('src/components/icons/icons.js?v=20261224-4770'),'public-home.js loads after icons.js');
 });
 
 test('v4.75.0 full review: portals and booking pages are translated, phone fields do not zoom, hidden buttons stay hidden',()=>{
@@ -2966,4 +2965,18 @@ test('v4.76.4 public home: the navy hero fills the first screen and ends with a 
   assert.match(hero,/100lvh - 100svh/);
   assert.match(html,/aria-labelledby="guest-services-title" class="ph-cue" href="#guest-services"/);
   assert.ok(html.indexOf('class="ph-cue"')<html.indexOf('<main class="ph-main">'),'the cue sits inside the hero');
+});
+
+test('v4.77.0 public home: prices sit inside the service cards on one full screen with up and down arrows',()=>{
+  const html=read('index.html');
+  const css=read('src/components/public-home/public-home.css');
+  const services=html.slice(html.indexOf('id="guest-services"'),html.indexOf('id="contact"'));
+  const cards=services.split('class="ph-tile ph-card').slice(1);
+  assert.equal(cards.length,3);
+  for(const card of cards) assert.equal((card.match(/class="ph-row"/g)||[]).length,4);
+  for(const key of ['publicTrainingPrice1','publicTourPrice1','publicLiveryPrice1']) assert.equal((html.match(new RegExp('data-i18n="'+key+'"','g'))||[]).length,1,key+' is shown once');
+  assert.doesNotMatch(html,/ph-price-card/);
+  assert.match(services,/class="ph-cue ph-cue-up" href="#phTop"/);
+  assert.match(services,/class="ph-cue" href="#contact"/);
+  assert.match(css,/\.ph-services\{[^}]*min-height:100svh/);
 });

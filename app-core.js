@@ -29,11 +29,11 @@ const CCE_I18N={
     publicHeroBadge:'🐎 Equestrian experiences in Bahrain',
     publicHeroTitle:'<span class="ph-thin">Where your journey</span>with <em>horses</em> begins',
     publicHeroDescription:'Riding lessons, family rides and full livery for your horse. Book in a minute, no account needed.',
-    publicBrandName:'Country Club Equestrian',publicLogin:'Login',publicBrandAlt:'نادي الريف للفروسية',publicBookNow:'Book now',publicContactUs:'Contact us',publicCurrency:'BD',publicFrom:'from',
+    publicBrandName:'Country Club Equestrian',publicLogin:'Login',publicBrandAlt:'نادي الريف للفروسية',publicBookNow:'Book now',publicContactUs:'Contact us',publicCurrency:'BD',
     publicFactTours:'Rides from',publicFactLesson:'Per lesson',publicFactLivery:'Monthly livery',
     publicChooseExperience:'Choose your experience',publicMostPopular:'Most popular',publicLeaseTagShort:'A horse just for you, price by agreement',
     publicStep1Title:'Pick a service',publicStep1Text:'Lessons, rides, livery or lease',publicStep2Title:'Choose date and package',publicStep2Text:'Morning or evening',publicStep3Title:'Send your request',publicStep3Text:'No account needed, we confirm your booking',
-    publicPricesTitle:'Prices',publicTabHome:'Home',publicTabBook:'Book',publicTabContact:'Contact',
+    publicTabHome:'Home',publicTabBook:'Book',publicTabContact:'Contact',
     publicBrowseServices:'Browse guest services',
     publicGuestServicesKicker:'Guest Services',publicChooseBooking:'Choose your booking type',
     publicChooseBookingDescription:'Each service has a dedicated form to make it easy to select a package, date, and send your request to the club.',
@@ -82,11 +82,11 @@ const CCE_I18N={
     publicHeroBadge:'🐎 تجارب فروسية في البحرين',
     publicHeroTitle:'<span class="ph-thin">حيث تبدأ</span>علاقتك <em>بالخيل</em>',
     publicHeroDescription:'دروس ركوب، جولات عائلية، وإيواء متكامل لخيلك. احجز في دقيقة وبدون إنشاء حساب.',
-    publicBrandName:'نادي الريف للفروسية',publicLogin:'دخول',publicBrandAlt:'Country Club Equestrian',publicBookNow:'احجز الآن',publicContactUs:'تواصل معنا',publicCurrency:'د.ب',publicFrom:'من',
+    publicBrandName:'نادي الريف للفروسية',publicLogin:'دخول',publicBrandAlt:'Country Club Equestrian',publicBookNow:'احجز الآن',publicContactUs:'تواصل معنا',publicCurrency:'د.ب',
     publicFactTours:'تبدأ الجولات',publicFactLesson:'الحصة التدريبية',publicFactLivery:'الإيواء الشهري',
     publicChooseExperience:'اختر تجربتك',publicMostPopular:'الأكثر طلبًا',publicLeaseTagShort:'حصان مخصص لك، السعر حسب الاتفاق',
     publicStep1Title:'اختر الخدمة',publicStep1Text:'تدريب، جولة، إيواء، أو إيجار',publicStep2Title:'حدد الموعد والباقة',publicStep2Text:'صباحي أو مسائي',publicStep3Title:'أرسل الطلب',publicStep3Text:'بدون إنشاء حساب، ونؤكد لك الحجز',
-    publicPricesTitle:'الأسعار',publicTabHome:'الرئيسية',publicTabBook:'احجز',publicTabContact:'تواصل',
+    publicTabHome:'الرئيسية',publicTabBook:'احجز',publicTabContact:'تواصل',
     publicBrowseServices:'استعرض خدمات الزوار',
     publicGuestServicesKicker:'خدمات الزوار',publicChooseBooking:'اختر نوع الحجز',
     publicChooseBookingDescription:'كل خدمة لها نموذج مخصص ليسهل اختيار الباقة والموعد وإرسال الطلب إلى النادي.',
@@ -355,7 +355,7 @@ function renderInnerTabs(id){
   const can=typeof window.cceCanOpenDashPage==='function'?window.cceCanOpenDashPage:()=>true;
   const pages=(INNER_TABS[parent]||[]).filter(can);
   if(pages.length<2)return;
-  // v4.76.4: a section with one sub-tab (Show Office, Management) shows its
+  // v4.77.0: a section with one sub-tab (Show Office, Management) shows its
   // pages in the strip under the header, like every other section.
   const inStrip=!!nav&&nav.classList.contains('has-single-sub');
   const bar=document.createElement('div');
@@ -5343,7 +5343,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261224-4764', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261224-4770', {scope:'./'})
       .then(reg => {
 
         reg.update();
