@@ -1133,9 +1133,7 @@
         useSavedCourse: kind === 'course-saved',
         logoUrl: new URL('icons/logo-gold.png', window.location.href).href
       });
-      printWindow.document.open();
-      printWindow.document.write(documentHtml);
-      printWindow.document.close();
+      forms.writePrintWindow(printWindow, documentHtml);
       if (typeof window.closeModal === 'function') window.closeModal();
     } catch (error) {
       printWindow.close();
@@ -1183,9 +1181,7 @@
         kind,
         logoUrl: new URL('icons/logo-gold.png', window.location.href).href
       });
-      printWindow.document.open();
-      printWindow.document.write(documentHtml);
-      printWindow.document.close();
+      forms.writePrintWindow(printWindow, documentHtml);
       if (typeof window.closeModal === 'function') window.closeModal();
     } catch (error) {
       printWindow.close();
@@ -1212,9 +1208,7 @@
         classes,
         logoUrl: new URL('icons/logo-gold.png', window.location.href).href
       });
-      printWindow.document.open();
-      printWindow.document.write(documentHtml);
-      printWindow.document.close();
+      forms.writePrintWindow(printWindow, documentHtml);
       if (typeof window.closeModal === 'function') window.closeModal();
     } catch (error) {
       printWindow.close();
@@ -1247,9 +1241,7 @@
         useSavedCourse: true,
         logoUrl: new URL('icons/logo-gold.png', window.location.href).href
       });
-      printWindow.document.open();
-      printWindow.document.write(documentHtml);
-      printWindow.document.close();
+      forms.writePrintWindow(printWindow, documentHtml);
     } catch (error) {
       reportError('Show Office', error);
     }

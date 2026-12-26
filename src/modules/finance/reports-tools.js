@@ -94,7 +94,7 @@ function receiptHtml(r,mode='receipt'){
     </div>
   </div>`;
 }
-function printReceipt(id){const r=income.find(x=>String(x.id)===String(id));if(!r)return;const w=window.open('','_blank');w.document.write('<html><head><title>'+receiptNo(r)+'</title></head><body>'+receiptHtml(r)+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();}
+function printReceipt(id){const r=income.find(x=>String(x.id)===String(id));if(!r)return;const w=window.open('','_blank');w.document.write('<html><head><title>'+receiptNo(r)+'</title></head><body>'+receiptHtml(r)+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();window.ccePrintBar?.attach(w);}
 async function whatsappReceipt(id){const r=income.find(x=>String(x.id)===String(id));if(!r)return;let phone=findContactForIncome(r);if(!phone){const entered=await ccePrompt('Enter WhatsApp number (e.g. 39001234):');if(!entered)return;phone=waPhone(entered);}if(!phone){alert('Invalid phone number');return;}const total=moneyNum(r.amount_bd),paid=moneyNum(r.paid_bd),rem=Math.max(0,total-paid);const msg='🐴 *Country Club Equestrian*\nReceipt: '+receiptNo(r)+'\nCustomer: '+(r.customer_name||'—')+'\nService: '+(r.activity||'—')+(r.horse_name?' — '+r.horse_name:'')+'\nTotal: '+BD(total)+'\nPaid: '+BD(paid)+'\nRemaining: '+BD(rem)+'\nThank you 🙏';window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');}
 function renderReceipts(){
   const el=document.getElementById('receiptsTable'); if(!el)return;
@@ -114,7 +114,7 @@ async function openCustomerStatement(){
   if(!rows.length){alert('No records found');return;}
   const total=rows.reduce((s,r)=>s+moneyNum(r.amount_bd),0), paid=rows.reduce((s,r)=>s+moneyNum(r.paid_bd),0), rem=Math.max(0,total-paid);
   const html=`<div style="font-family:Arial,sans-serif;padding:24px"><h2>Country Club Equestrian — Customer Statement</h2><p><strong>Customer:</strong> ${esc(name)}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Date</th><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Service</th><th style="text-align:left;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Horse</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Total</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Paid</th><th style="text-align:right;border-bottom:1px solid color-mix(in srgb,#DDDDDD var(--tint,100%),var(--line,#E3D9C6));padding:7px">Remaining</th></tr></thead><tbody>${rows.map(r=>`<tr><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${fmt(r.date)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.activity||'')}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6))">${esc(r.horse_name||'')}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(r.amount_bd)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(r.paid_bd)}</td><td style="padding:7px;border-bottom:1px solid color-mix(in srgb,#EEEEEE var(--tint,100%),var(--line,#E3D9C6));text-align:right">${BD(calcRemaining(r))}</td></tr>`).join('')}</tbody></table><h3>Total: ${BD(total)} &nbsp; Paid: ${BD(paid)} &nbsp; Remaining: ${BD(rem)}</h3></div>`;
-  const w=window.open('','_blank');w.document.write('<html><head><title>Customer Statement</title></head><body>'+html+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();
+  const w=window.open('','_blank');w.document.write('<html><head><title>Customer Statement</title></head><body>'+html+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();window.ccePrintBar?.attach(w);
 }
 function asCsv(rows){
   if(!rows.length)return '';
@@ -127,7 +127,7 @@ function downloadTextFile(name,text,type='application/json'){
 }
 async function backupObject(){
   if(!window.CCE?.backupRuntime)throw new Error('Backup runtime is unavailable.');
-  return window.CCE.backupRuntime.createJsonBackup({app:'Country Club Equestrian',version:'4.77.0',created_at:new Date().toISOString(),income,expenses,horses,breeding,schedule:schedule_data,instructors:instructors_data,booking_requests,audit_logs:readAuditLog()});
+  return window.CCE.backupRuntime.createJsonBackup({app:'Country Club Equestrian',version:'4.78.0',created_at:new Date().toISOString(),income,expenses,horses,breeding,schedule:schedule_data,instructors:instructors_data,booking_requests,audit_logs:readAuditLog()});
 }
 async function downloadJsonBackup(){
   try{

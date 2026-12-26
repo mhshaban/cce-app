@@ -1671,7 +1671,7 @@ test('movement log is wired into the dashboard, horse profile, trainer and staff
   assert.match(read('src/modules/horses/profile/profile-shell.js'),/\['movement','Movement'\]/);
 });
 
-test('all app assets use the v4.77.0 cache key',()=>{
+test('all app assets use the v4.78.0 cache key',()=>{
   const html=read('index.html');
   assert.ok(!html.includes('20260714-465'));
   assert.ok(!html.includes('20261017-4313'));
@@ -1683,10 +1683,10 @@ test('all app assets use the v4.77.0 cache key',()=>{
   assert.ok(!html.includes('20261118-4393'));
   assert.ok(!html.includes('20261119-4400'));
   assert.ok(!html.includes('20261119-4410'));
-  assert.ok((html.match(/20261224-4770/g)||[]).length>=20);
-  assert.match(read('app-bootstrap.js'),/stableos-20261224-4770/);
-  assert.match(read('app-core.js'),/sw\.js\?v=20261224-4770/);
-  assert.equal(read('VERSION.txt').trim(),'4.77.0');
+  assert.ok((html.match(/20261226-4780/g)||[]).length>=20);
+  assert.match(read('app-bootstrap.js'),/stableos-20261226-4780/);
+  assert.match(read('app-core.js'),/sw\.js\?v=20261226-4780/);
+  assert.equal(read('VERSION.txt').trim(),'4.78.0');
 });
 
 test('one theme file holds the brand colours and the app is light only',()=>{
@@ -1763,8 +1763,8 @@ test('v4.51.0 finance tables read as cards on phones without changing the deskto
   const html=read('index.html');
   const js=read('src/components/table-cards/table-cards.js');
   const css=read('src/components/table-cards/table-cards.css');
-  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261224-4770"><\/script>/);
-  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261224-4770" rel="stylesheet"\/>/);
+  assert.match(html,/<script src="src\/components\/table-cards\/table-cards\.js\?v=20261226-4780"><\/script>/);
+  assert.match(html,/<link href="src\/components\/table-cards\/table-cards\.css\?v=20261226-4780" rel="stylesheet"\/>/);
   for(const id of ['incTable','expTable','overdueList','receiptsTable','bookTable']) assert.match(js,new RegExp(id+':'));
   // overdue cards lead with what is still owed
   assert.match(js,/overdueList: \['Remaining'/);
@@ -2481,12 +2481,12 @@ test('v4.68.0 Course Designer role: courses only, and fences turn by dragging th
 test('Classes list offers printable scoring forms for each class',()=>{
   assert.match(read('show-office.js'),/openClassCourseDesigner\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(read('show-office.js'),/'course-saved'/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261224-4770/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/course-designer\.js\?v=20261226-4780/);
   assert.match(read('show-office.js'),/printClassScoringForms\('\$\{attr\(row\.id\)\}', false, 'course'\)/);
   const module=read('show-office.js');
   assert.match(module,/openClassScoringForms\('\$\{attr\(row\.id\)\}'\)/);
   assert.match(module,/window\.printClassScoringForms = async function/);
-  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261224-4770/);
+  assert.match(read('index.html'),/src\/modules\/show-office\/scoring-forms\.js\?v=20261226-4780/);
 });
 
 test('alerts and daily notifications skip horses that left the stable',()=>{
@@ -2510,9 +2510,9 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
     }
   }
   const html=read('index.html');
-  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261224-4770');
-  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261224-4770'),'dialogs.js loads before app-core.js');
-  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261224-4770" rel="stylesheet"\/>/);
+  const dlg=html.indexOf('src/components/dialogs/dialogs.js?v=20261226-4780');
+  assert.ok(dlg>0&&dlg<html.indexOf('app-core.js?v=20261226-4780'),'dialogs.js loads before app-core.js');
+  assert.match(html,/<link href="src\/components\/dialogs\/dialogs\.css\?v=20261226-4780" rel="stylesheet"\/>/);
   const js=read('src/components/dialogs/dialogs.js');
   assert.match(js,/window\.cceConfirm = cceConfirm;/);
   assert.match(js,/window\.alert = message => \{ toast\(message\); \};/);
@@ -2520,8 +2520,8 @@ test('v4.53.0 confirms and messages use the in-app dialog, never the browser box
 
 test('v4.53.0 Arabic labels for the finance pages keep data, option values and phone card roles intact',()=>{
   const html=read('index.html');
-  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261224-4770');
-  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261224-4770'));
+  const i18n=html.indexOf('src/components/i18n-dom/i18n-dom.js?v=20261226-4780');
+  assert.ok(i18n>0&&i18n<html.indexOf('app-core.js?v=20261226-4780'));
   assert.match(read('app-core.js'),/if\(window\.CCE&&CCE\.i18nDom\)CCE\.i18nDom\.refresh\(\);/);
   const context={currentLang:'ar',document:{documentElement:{lang:'ar'},readyState:'complete',getElementById:()=>null,querySelectorAll:()=>[]},MutationObserver:class{observe(){}}};
   context.window=context;
@@ -2659,7 +2659,7 @@ test('v4.58.0 a group with one sub-tab hides the sub-nav row',()=>{
 });
 
 test('v4.58.0 one form system: fields, checkboxes and booking card pills',()=>{
-  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261224-4770/);
+  assert.match(read('index.html'),/src\/styles\/forms\.css\?v=20261226-4780/);
   const css=read('src/styles/forms.css');
   assert.match(css,/--cce-field-h:46px/);
   assert.match(css,/input\[type=checkbox\]\{/);
@@ -2869,8 +2869,8 @@ test('v4.70.0 horseshoe icon for farrier dates and one SVG icon style on the hor
   const html=read('index.html');
   const icons=read('src/components/icons/icons.js');
   assert.match(icons,/horseshoe:/);
-  const ic=html.indexOf('src/components/icons/icons.js?v=20261224-4770');
-  assert.ok(ic>0&&ic<html.indexOf('app-core.js?v=20261224-4770'),'icons.js loads before app-core.js');
+  const ic=html.indexOf('src/components/icons/icons.js?v=20261226-4780');
+  assert.ok(ic>0&&ic<html.indexOf('app-core.js?v=20261226-4780'),'icons.js loads before app-core.js');
   const core=read('app-core.js');
   assert.doesNotMatch(core,/'🔧'|🔧 \$\{fmt|&#128295;/,'no wrench left for farrier dates');
   assert.doesNotMatch(html,/🔧 Farrier|<span class="nv-ic" aria-hidden="true">🔧/);
@@ -2927,8 +2927,8 @@ test('v4.74.0 public home: navy hero, service tiles, prices and contact',()=>{
   assert.match(css,/\.ph-tabbar\.show\{/);
   assert.match(css,/@media \(min-width:900px\)\{[\s\S]*\.ph-tabbar\{display:none\}/);
   assert.match(js,/window\.phScrollTo=/);
-  const ic=html.indexOf('src/components/public-home/public-home.js?v=20261224-4770');
-  assert.ok(ic>html.indexOf('src/components/icons/icons.js?v=20261224-4770'),'public-home.js loads after icons.js');
+  const ic=html.indexOf('src/components/public-home/public-home.js?v=20261226-4780');
+  assert.ok(ic>html.indexOf('src/components/icons/icons.js?v=20261226-4780'),'public-home.js loads after icons.js');
 });
 
 test('v4.75.0 full review: portals and booking pages are translated, phone fields do not zoom, hidden buttons stay hidden',()=>{
@@ -2967,7 +2967,7 @@ test('v4.76.4 public home: the navy hero fills the first screen and ends with a 
   assert.ok(html.indexOf('class="ph-cue"')<html.indexOf('<main class="ph-main">'),'the cue sits inside the hero');
 });
 
-test('v4.77.0 public home: prices sit inside the service cards on one full screen with up and down arrows',()=>{
+test('v4.78.0 public home: prices sit inside the service cards on one full screen with up and down arrows',()=>{
   const html=read('index.html');
   const css=read('src/components/public-home/public-home.css');
   const services=html.slice(html.indexOf('id="guest-services"'),html.indexOf('id="contact"'));
@@ -2982,7 +2982,7 @@ test('v4.77.0 public home: prices sit inside the service cards on one full scree
   assert.match(css,/\.ph-services\{[^}]*min-height:100svh/);
 });
 
-test('v4.77.0 public home: contact closes the page as a full screen with three link cards',()=>{
+test('v4.78.0 public home: contact closes the page as a full screen with three link cards',()=>{
   const html=read('index.html');
   const css=read('src/components/public-home/public-home.css');
   const contact=html.slice(html.indexOf('id="contact"'),html.indexOf('class="ph-tabbar"'));
@@ -2990,4 +2990,19 @@ test('v4.77.0 public home: contact closes the page as a full screen with three l
   for(const href of ['https://wa.me/97332266061','https://www.instagram.com/countryclub__equestrian/','https://maps.google.com/?q=26.230785,50.497482']) assert.ok(contact.includes('href="'+href+'"'),href);
   assert.match(contact,/class="ph-cue ph-cue-up" href="#phTop"/);
   assert.match(css,/\.ph-hero,\.ph-contact\{[^}]*min-height:100lvh/);
+});
+
+test('print windows get a Back to app bar (v4.78.0)',()=>{
+  const html=read('index.html');
+  const bar=read('src/components/print-bar/print-bar.js');
+  assert.ok(html.indexOf('src/components/print-bar/print-bar.js?v=20261226-4780')>0,'print-bar.js is loaded');
+  assert.match(bar,/window\.ccePrintBar=Object\.freeze\(\{attach\}\)/);
+  assert.match(bar,/window\.close\(\)/);
+  assert.match(bar,/@media print\{\.cce-printbar,\.cce-pill\{display:none!important\}\}/);
+  assert.match(bar,/border-radius:999px/);
+  const receipts=read('src/modules/finance/reports-tools.js');
+  assert.equal((receipts.match(/ccePrintBar\?\.attach\(w\)/g)||[]).length,2,'receipt and customer statement');
+  assert.match(read('app-core.js'),/function openContractPrintWindow[\s\S]*?ccePrintBar\?\.attach\(w\)/);
+  assert.match(read('src/modules/show-office/scoring-forms.js'),/function writePrintWindow[\s\S]*?ccePrintBar\?\.attach\(printWindow\)/);
+  assert.ok(!/printWindow\.document\.write/.test(read('show-office.js')),'show-office writes through writePrintWindow');
 });
