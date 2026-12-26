@@ -724,10 +724,16 @@ tr.m1 td{background:#fbf3dc!important}tr.m1 td.p{color:#b8860b}tr.m2 td.p{color:
   function openPrintWindow(documentHtml) {
     const printWindow = window.open('', '_blank');
     if (!printWindow) throw new Error('The browser blocked the print window. Allow pop-ups for this site and try again.');
+    writePrintWindow(printWindow, documentHtml);
+    return printWindow;
+  }
+
+  // Replaces the window's page and adds the "Back to app" bar (v4.78.0).
+  function writePrintWindow(printWindow, documentHtml) {
     printWindow.document.open();
     printWindow.document.write(documentHtml);
     printWindow.document.close();
-    return printWindow;
+    window.ccePrintBar?.attach(printWindow);
   }
 
   showOffice.scoringForms = Object.freeze({
@@ -743,6 +749,7 @@ tr.m1 td{background:#fbf3dc!important}tr.m1 td.p{color:#b8860b}tr.m2 td.p{color:
     buildShowDocument,
     buildStartListDocument,
     buildRankingDocument,
-    openPrintWindow
+    openPrintWindow,
+    writePrintWindow
   });
 })();
