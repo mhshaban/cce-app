@@ -80,8 +80,8 @@
     'Add Variable Installment': 'إضافة قسط', 'Installment Amount BD': 'مبلغ القسط د.ب', 'Add Installment': 'إضافة القسط',
     'Wash (daily)': 'غسيل (يومي)', 'Feed (2 meals/day)': 'علف (وجبتين باليوم)', 'Shower (3 BD)': 'استحمام (3 د.ب)',
     'VIP Shower (10 BD)': 'استحمام VIP (10 د.ب)', 'Cleaning (3 BD)': 'تنظيف (3 د.ب)', 'Outdoor Leading (3 BD/day)': 'تمشية خارجية (3 د.ب باليوم)',
-    'Training (60 BD)': 'تدريب (60 د.ب)', 'Teben (3 BD/bundle)': 'تبن (3 د.ب للربطة)', 'Hay (11 BD/bundle)': 'برسيم (11 د.ب للربطة)',
-    'Wood Shavings (10 BD/16 bags)': 'نشارة (10 د.ب لكل 16 كيس)', 'Horse Ride Booking': 'حجز جولة', 'Book a Horse Ride': 'احجز جولة',
+    'Training (60 BD)': 'تدريب (60 د.ب)', 'Teben (3 BD/bundle)': 'تبن (3 د.ب للربطة)', 'Hay (6–8 BD/bundle)': 'هيي (6–8 د.ب للربطة)',
+    'Wood Shavings (10 BD/16 bags)': 'نشارة (10 د.ب لكل 16 كيس)', 'Sand (1.2 BD/load)': 'رمل (1.2 د.ب للحمولة)', 'Horse Ride Booking': 'حجز جولة', 'Book a Horse Ride': 'احجز جولة',
     'Your Information': 'بياناتك', 'Select Ride Type': 'اختر نوع الجولة',
     'Please select a service before submitting your booking.': 'اختر الخدمة قبل إرسال الحجز.', 'Available horses': 'الخيول المتاحة',
     'Your Riding Level Assessment': 'مستواك في الركوب', 'Horse Renting Agreement': 'اتفاقية تأجير ركوب الخيل', 'Choose Your Package': 'اختر باقتك',
@@ -144,7 +144,7 @@
     'All Categories': 'كل الفئات', 'All Status': 'كل الحالات', 'Select': 'اختر', 'Select instructor': 'اختر المدرب', 'None': 'بدون',
     // Categories
     'Hack': 'جولة', 'Lesson': 'درس', 'Livery': 'إيواء', 'Breeding': 'تلقيح', 'Bran': 'نخالة', 'Salary': 'راتب',
-    'Wood Shavings': 'نشارة', 'Hay': 'برسيم', 'Sand': 'رمل', 'Maintenance': 'صيانة', 'Farrier': 'بيطار', 'Medicant': 'أدوية',
+    'Wood Shavings': 'نشارة', 'Hay': 'هيي', 'Sand': 'رمل', 'Maintenance': 'صيانة', 'Farrier': 'بيطار', 'Medicant': 'أدوية',
     'Trash Container': 'حاوية نفايات', 'Leading': 'قيادة', 'Rent': 'إيجار', 'Others': 'أخرى', 'Feed': 'علف', 'Training': 'تدريب',
     // Shared labels used inside "Label: value"
     'Gross': 'الإجمالي', 'Stable': 'الإسطبل', 'Next': 'التالي', 'Unplanned': 'غير مخطط', 'Over planned': 'أكثر من المخطط',
@@ -164,7 +164,7 @@
     'Med Date': 'تاريخ الدواء', 'Vaccine Dr': 'طبيب التطعيم', 'Farrier Name': 'اسم البيطار', 'Farrier Frequency (weeks)': 'دورة البيطار (أسابيع)',
     'Farrier Share': 'حصة البيطار', 'Livery Type': 'نوع الإيواء', 'Livery Notes': 'ملاحظات الإيواء', 'AC Livery BD': 'إيواء مكيف د.ب',
     'Monthly Stabling Price (BD)': 'سعر الإيواء الشهري (د.ب)', 'Boarding Plan': 'خطة الإيواء', 'Boarding Days': 'أيام الإيواء',
-    'Feed Selection': 'اختيار العلف', 'Extra Care Add-ons': 'خدمات رعاية إضافية', 'Long-Term Lease Active': 'إيجار طويل فعّال',
+    'Feed Selection': 'العلف والفرشة', 'Feed & Bedding': 'العلف والفرشة', 'Extra Care Add-ons': 'خدمات رعاية إضافية', 'Long-Term Lease Active': 'إيجار طويل فعّال',
     'Lease Start Date': 'بداية الإيجار', 'Lessee Name': 'اسم المستأجر', 'Lessee Mobile': 'جوال المستأجر', 'Lessee CPR': 'الرقم الشخصي للمستأجر',
     'Lessee Address': 'عنوان المستأجر', 'Agreement Date': 'تاريخ الاتفاقية', 'Save Changes': 'حفظ التغييرات',
     // Health

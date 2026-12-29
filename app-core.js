@@ -2081,7 +2081,7 @@ const LIVERY_ADDON_PRICES={
 };
 const LIVERY_FEED_PRICES={
   feed_teben:{en:'Teben',ar:'تبن',price:3,unit:'/bundle'},
-  feed_hay:{en:'Hay',ar:'دريس',price:11,unit:'/bundle'},
+  feed_hay:{en:'Hay',ar:'هيي',price:'6–8',unit:'/bundle'},
   feed_wood_shavings:{en:'Wood Shavings',ar:'نشارة خشب',price:10,unit:'/16 bags'},
 };
 function liveryFixedAddonsTotal(h){
@@ -2108,7 +2108,7 @@ function liveryPricingRows(h){
   const addons=liverySelectionSummary(h,LIVERY_ADDON_PRICES);
   const feeds=liverySelectionSummary(h,LIVERY_FEED_PRICES);
   const addonsRow=liveryContractField('Extra Care Add-ons','إضافات العناية',addons.length?esc(addons.join(', ')):'None / لا يوجد');
-  const feedRow=liveryContractField('Feed Selection','اختيار العلف',feeds.length?esc(feeds.join(', ')):'None / لا يوجد');
+  const feedRow=liveryContractField('Feed & Bedding','العلف والفرشة',feeds.length?esc(feeds.join(', ')):'None / لا يوجد');
   const notesRow=h.livery_notes?liveryContractField('Notes','ملاحظات',esc(h.livery_notes)):'';
   const addonsTotal=liveryFixedAddonsTotal(h);
   if(liveryIsAC(h))return [
@@ -3151,10 +3151,10 @@ function editHorse(id){
       </div>
     </div>
     <div class="form-group" style="grid-column:1/-1">
-      <label>Feed Selection</label>
+      <label>Feed &amp; Bedding</label>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
         <label style="display:flex;align-items:center;gap:6px;font-weight:400;font-size:13px;cursor:pointer"><input type="checkbox" id="eh-feed-teben" ${h.feed_teben?'checked':''}> Teben (3 BD/bundle)</label>
-        <label style="display:flex;align-items:center;gap:6px;font-weight:400;font-size:13px;cursor:pointer"><input type="checkbox" id="eh-feed-hay" ${h.feed_hay?'checked':''}> Hay (11 BD/bundle)</label>
+        <label style="display:flex;align-items:center;gap:6px;font-weight:400;font-size:13px;cursor:pointer"><input type="checkbox" id="eh-feed-hay" ${h.feed_hay?'checked':''}> Hay (6–8 BD/bundle)</label>
         <label style="display:flex;align-items:center;gap:6px;font-weight:400;font-size:13px;cursor:pointer"><input type="checkbox" id="eh-feed-wood" ${h.feed_wood_shavings?'checked':''}> Wood Shavings (10 BD/16 bags)</label>
       </div>
     </div>
@@ -5251,8 +5251,9 @@ async function submitLivery(){
   if(document.getElementById('lv-outdoor-leading').checked) services.push('Outdoor Leading (3 BD/day)');
   if(document.getElementById('lv-training').checked) services.push('Extra Care - Training (60 BD)');
 if(document.getElementById('lv-teben').checked) services.push('Feed - Teben (3 BD/bundle)');
-  if(document.getElementById('lv-hay').checked) services.push('Feed - Hay (11 BD/bundle)');
+  if(document.getElementById('lv-hay').checked) services.push('Feed - Hay (6–8 BD/bundle)');
   if(document.getElementById('lv-wooddust').checked) services.push('Feed - Wood Shavings (10 BD/16 bags)');
+  if(document.getElementById('lv-sand').checked) services.push('Feed - Sand (1.2 BD/load)');
 
   const sex=document.getElementById('lv-sex').value;
   const color=document.getElementById('lv-color').value;
@@ -5292,7 +5293,7 @@ function resetLivery(){
   document.getElementById('liveryForm').style.display='block';
   document.getElementById('liverySuccess').style.display='none';
   ['lv-horse','lv-breed','lv-color','lv-name','lv-phone','lv-date','lv-notes'].forEach(id=>document.getElementById(id).value='');
-  ['lv-shower','lv-vip-shower','lv-cleaning','lv-outdoor-leading','lv-training','lv-teben','lv-hay','lv-wooddust','lv-terms'].forEach(id=>document.getElementById(id).checked=false);
+  ['lv-shower','lv-vip-shower','lv-cleaning','lv-outdoor-leading','lv-training','lv-teben','lv-hay','lv-wooddust','lv-sand','lv-terms'].forEach(id=>document.getElementById(id).checked=false);
   document.getElementById('lv-sex').value='';
   selectLiveryType('');
   selectedLiveryType='';
@@ -5344,7 +5345,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261226-4780', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261229-4782', {scope:'./'})
       .then(reg => {
 
         reg.update();
