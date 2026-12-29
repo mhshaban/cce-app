@@ -50,6 +50,7 @@
     back:'<path d="m12 19-7-7 7-7M19 12H5"/>',
     timer:'<path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/>',
     clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    sand:'<path d="M2 20h20"/><path d="M3.5 20C5 12.5 8.2 7 12 7s7 5.5 8.5 13"/><path d="M10 12h.01M14 13h.01M12 16h.01M8.5 16.5h.01M15.5 17h.01M11 19h.01"/>',
     leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>',
     gear:'<path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
     medal:'<path d="M7.2 15 2.7 7.1a2 2 0 0 1 .1-2.2l1.6-2.1A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.1a2 2 0 0 1 .1 2.2L16.8 15M11 12 5.1 2.2M13 12l5.9-9.8M8 7h8"/><circle cx="12" cy="17" r="5"/>',
@@ -107,7 +108,7 @@
     '🔐':'lock','🔒':'lock','🔓':'unlock','🔑':'key','🛡':'shield',
     '🎯':'target','🏆':'trophy','🏅':'medal','🎖':'medal','⭐':'star','🌟':'star','🏁':'flag','⚖':'scale','🗺':'map','📍':'pin',
     '🔔':'bell','💬':'message','📩':'mail','📱':'phone','📲':'phone','🖥':'monitor',
-    '🏠':'home','❄':'snowflake','🌿':'leaf','🌳':'leaf','🌾':'wheat','🌅':'sunrise','🌆':'sunset','🚿':'droplet','💎':'gem','🏷':'tag','⚡':'zap','🧹':'eraser','◎':'instagram',
+    '🏠':'home','❄':'snowflake','🌿':'leaf','🌳':'leaf','🌾':'wheat','🌅':'sunrise','🌆':'sunset','🚿':'droplet','💎':'gem','🏷':'tag','⚡':'zap','🧹':'eraser','🏖':'sand','◎':'instagram',
     '⚙':'gear','🛠':'wrench','🔧':'wrench','🩺':'stethoscope','💉':'syringe','🐛':'worm','🪱':'worm','🦷':'tooth','🔬':'microscope'
   };
   const RE=new RegExp('('+Object.keys(EMOJI).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\uFE0F?','gu');
