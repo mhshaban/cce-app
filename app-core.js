@@ -49,7 +49,7 @@ const CCE_I18N={
     publicLiveryTitle:'Horse Livery Services',publicLiveryTag:'Monthly boarding and daily care',
     publicLiveryDescription:'Monthly boarding and daily horse care with full or air-conditioned livery and optional care services.',
     publicLiveryPoint1:'Full Livery or AC Livery',publicLiveryPoint2:'Daily feeding, cleaning, and care',publicLiveryPoint3:'Optional shower and training services',
-    publicRequestLivery:'Request livery',publicLiveryPrice1:'Full Livery · monthly',publicLiveryPrice2:'AC Livery · monthly',publicLiveryPrice3:'Shower / Cleaning',publicLiveryPrice4:'VIP Shower',
+    publicRequestLivery:'Request livery',publicLiveryPrice1:'Full Livery · monthly',publicLiveryPrice2:'AC Livery · monthly',
     publicLeaseTitle:'Horse Lease',publicLeaseTag:'Long-term dedicated horse lease',
     publicLeaseDescription:'Lease one of our horses long-term with a dedicated monthly agreement covering stabling, farrier, and training arrangements.',
     publicLeasePoint1:'A dedicated horse for your exclusive use',publicLeasePoint2:'Custom monthly pricing, agreed with our team',publicLeasePoint3:'Farrier and training arranged separately',
@@ -102,7 +102,7 @@ const CCE_I18N={
     publicLiveryTitle:'خدمات إيواء الخيل',publicLiveryTag:'إيواء شهري ورعاية يومية',
     publicLiveryDescription:'إيواء شهري ورعاية يومية للخيل مع خيارات الإسطبل الكامل أو المكيف وخدمات عناية إضافية.',
     publicLiveryPoint1:'إيواء كامل أو إيواء مكيف',publicLiveryPoint2:'تغذية وتنظيف وعناية يومية',publicLiveryPoint3:'خدمات استحمام وتدريب إضافية',
-    publicRequestLivery:'اطلب خدمة إيواء',publicLiveryPrice1:'إيواء كامل · شهريًا',publicLiveryPrice2:'إيواء مكيف · شهريًا',publicLiveryPrice3:'استحمام أو تنظيف',publicLiveryPrice4:'استحمام VIP',
+    publicRequestLivery:'اطلب خدمة إيواء',publicLiveryPrice1:'إيواء كامل · شهريًا',publicLiveryPrice2:'إيواء مكيف · شهريًا',
     publicLeaseTitle:'إيجار طويل الأمد',publicLeaseTag:'إيجار حصري طويل الأمد لخيل',
     publicLeaseDescription:'استأجر أحد خيول النادي لفترة طويلة باتفاقية شهرية مخصصة تغطي الإيواء وترتيب الحدادة والتدريب.',
     publicLeasePoint1:'حصان مخصص لاستخدامك الحصري',publicLeasePoint2:'سعر شهري مخصص يُتفق عليه مع فريقنا',publicLeasePoint3:'ترتيب الحدادة والتدريب بشكل منفصل',
@@ -5345,7 +5345,7 @@ let deferredPrompt = null;
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=20261229-4782', {scope:'./'})
+    navigator.serviceWorker.register('./sw.js?v=20261229-4783', {scope:'./'})
       .then(reg => {
 
         reg.update();

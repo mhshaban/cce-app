@@ -107,6 +107,9 @@
 .ph-t-navy .ph-go{background:var(--ph-gold)}
 .ph-go svg,.ph-tile-arrow svg{width:16px;height:16px}
 [dir="ltr"] .ph-go-arrow svg,[dir="ltr"] .ph-tile-arrow svg{transform:scaleX(-1)}
+/* A card with fewer price rows keeps its title on the same line as its neighbour:
+   hidden spacer rows take the missing rows' height (phones drop them and start at the top) */
+.ph-row-spacer{border-top-color:transparent;visibility:hidden}
 .ph-tile-wide{flex-direction:row;align-items:center;gap:14px;padding:10px 16px}
 .ph-tile-wide .ph-tile-bg{display:none}
 .ph-tile-wide .ph-tile-text{flex:1;min-width:0}
@@ -126,6 +129,9 @@
   .ph-card-big .ph-tile-bg{font-size:150px}
   .ph-card-big .ph-row{font-size:13.5px}
   .ph-card-big .ph-row b{font-size:14.5px}
+  .ph-row-spacer{display:none}
+  .ph-card-short .ph-card-top{margin-bottom:0}
+  .ph-card-short h3{margin-top:0!important}
 }
 
 /* Steps */
