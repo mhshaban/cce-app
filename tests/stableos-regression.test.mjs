@@ -2975,6 +2975,8 @@ test('v4.78.0 public home: prices sit inside the service cards on one full scree
   assert.equal(cards.length,3);
   assert.deepEqual(cards.map(card=>(card.match(/class="ph-row"/g)||[]).length),[4,4,2],'livery shows only the two monthly prices');
   assert.doesNotMatch(html,/publicLiveryPrice[34]/,'shower prices are not on the home page (v4.78.3)');
+  assert.equal((cards[2].match(/class="ph-row ph-row-spacer"/g)||[]).length,2,'two hidden spacer rows keep the livery title on the tours title line');
+  assert.match(css,/\.ph-row-spacer\{[^}]*visibility:hidden/);
   for(const key of ['publicTrainingPrice1','publicTourPrice1','publicLiveryPrice1']) assert.equal((html.match(new RegExp('data-i18n="'+key+'"','g'))||[]).length,1,key+' is shown once');
   assert.match(services,/ph-card ph-card-big ph-t-navy/);
   assert.doesNotMatch(html,/ph-price-card/);
