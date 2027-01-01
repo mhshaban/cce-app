@@ -604,7 +604,9 @@ function cleanLegacyPlaceholder(v){
 }
 function esc(v){return decodeLegacyEntities(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function escAttr(v){return esc(cleanLegacyPlaceholder(v));}
-function jsStr(v){return JSON.stringify(decodeLegacyEntities(v??''));}
+// jsStr output is only used inside double-quoted onclick="..." attributes, so it is
+// HTML-escaped as well; the browser decodes the entities back to the exact JS string.
+function jsStr(v){return JSON.stringify(decodeLegacyEntities(v??'')).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function userSafeError(e){
   const raw=String((e&&e.message)||e||'');
   const lower=raw.toLowerCase();
@@ -4686,10 +4688,10 @@ async function openEditSchedule(id){
       <div class="form-group"><label>Start Time</label><input type="time" id="sc-start" value="${r.start_time||''}"></div>
       <div class="form-group"><label>End Time</label><input type="time" id="sc-end" value="${r.end_time||''}"></div>
       <div class="form-group"><label>Horse</label><select id="sc-horse"><option value="">— Select —</option>${horses.map(h=>`<option value="${escAttr(h.horse_name)}" ${h.horse_name===r.horse_name?'selected':''}>${esc(h.horse_name)}</option>`).join('')}</select></div>
-      <div class="form-group"><label>Customer</label><input type="text" id="sc-customer" value="${r.customer_name||''}"></div>
+      <div class="form-group"><label>Customer</label><input type="text" id="sc-customer" value="${esc(r.customer_name||'')}"></div>
       <div class="form-group" id="sc-instructor-wrap"><label id="sc-instructor-label">Instructor</label><select id="sc-instructor-id">${activeInstructorOptions(selectedInstructorId,r.instructor||'')}</select><div id="sc-instructor-note" style="font-size:11px;color:var(--muted);margin-top:5px"></div></div>
       <div class="form-group"><label>Status</label><select id="sc-status"><option ${r.status==='Scheduled'?'selected':''}>Scheduled</option><option ${r.status==='Done'?'selected':''}>Done</option><option ${r.status==='Cancelled'?'selected':''}>Cancelled</option></select></div>
-      <div class="form-group" style="grid-column:1/-1"><label>Notes</label><input type="text" id="sc-notes" value="${r.notes||''}"></div>
+      <div class="form-group" style="grid-column:1/-1"><label>Notes</label><input type="text" id="sc-notes" value="${esc(r.notes||'')}"></div>
     </div>
     <div class="btn-row">
       <button class="btn btn-amber" onclick="updateSchedule('${r.id}')">&#128190; Save Changes</button>
